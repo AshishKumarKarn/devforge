@@ -6,7 +6,7 @@ objectives:
   - Explain why a thread may never see another thread's write
   - Distinguish atomicity, visibility and ordering with an example of each
   - Define data race and race condition, and show that neither implies the other
-related: [core-java/13-java-memory-model/happens-before.md, core-java/13-java-memory-model/safe-publication.md, core-java/13-java-memory-model/barriers.md, core-java/11-jvm/memory.md]
+related: [core-java/13-java-memory-model/happens-before.md, core-java/13-java-memory-model/safe-publication.md, core-java/13-java-memory-model/barriers.md, core-java/11-jvm/memory.md, core-java/17-concurrency/index.md]
 refs: [jls17, jsr133faq, shipilev-jmm, jcstress]
 ---
 # Why the memory model exists

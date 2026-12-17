@@ -5,7 +5,7 @@ objectives:
   - Design encryption and secrets management
   - Model threats and secure a multi-tenant system
 prereqs: [hld/13-security/index.md]
-related: [hld/04-load-balancing/rate-limiting.md, hld/14-famous-system-designs/payment-gateway.md]
+related: [hld/04-load-balancing/rate-limiting.md, hld/14-famous-system-designs/payment-gateway.md, hld/00-foundations/19-security-building-blocks/06-secrets-and-envelope-encryption.md]
 refs: [owasp-api, owasp-tm, owasp-secrets, owasp-ssrf, rfc8446, pci, stripe-idem]
 ---
 # API security, encryption and secrets

@@ -7,7 +7,7 @@ objectives:
   - Describe pinning before and after JDK 24
   - Use structured concurrency and scoped values, knowing what is still preview
 prereqs: [core-java/13-java-memory-model/index.md]
-related: [core-java/07-collections/iteration-and-concurrent.md, hld/11-reliability-patterns/index.md]
+related: [core-java/07-collections/iteration-and-concurrent.md, hld/11-reliability-patterns/index.md, core-java/17-concurrency/completablefuture.md]
 refs: [jep444, jep491, jep506, jep533, jep543, vt-guide, api-sts, api-scopedvalue]
 ---
 # Virtual threads and structured concurrency

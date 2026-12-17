@@ -5,7 +5,7 @@ objectives:
   - Compare vertical and horizontal scaling with their real limits
   - Find the bottleneck and apply the right scaling dimension
   - Explain why statelessness matters and where state goes
-related: [hld/02-scalability-reliability/availability-dr.md, hld/04-load-balancing/index.md, hld/06-databases/replication-sharding.md]
+related: [hld/02-scalability-reliability/availability-dr.md, hld/04-load-balancing/index.md, hld/06-databases/replication-sharding.md, hld/00-foundations/20-operating-at-scale/03-capacity-planning.md]
 refs: [tail, aws-cell, sre-nalsd]
 ---
 # Scalability

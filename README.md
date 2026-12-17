@@ -6,10 +6,13 @@ by GitHub Actions. No proprietary tools are needed.
 
 | Course | Status | Content |
 |---|---|---|
-| Core Java Masterclass | active | 16 chapters, 51 lessons |
-| High-Level Design Masterclass | active | Foundations (18 groups, 77 concept pages) plus 16 chapters, 61 lessons including 24 system designs |
+| Core Java Masterclass | active | 17 chapters, 56 lessons, including concurrency in practice |
+| High-Level Design Masterclass | active | Foundations (20 groups, 93 concept pages, including security building blocks and operating at scale) plus 16 chapters including 24 system designs |
+| Low-Level Design | active | SOLID, modelling, patterns, concurrency-safe design, 7 machine-coding problems solved as runnable Java |
+| AI Engineering | active | LLM internals, prompting, vector search, RAG, agents and MCP, evaluation, serving, safety, fine-tuning |
+| Behavioural Interviews | active | what is scored, STAR, story bank, conflict, failure, leadership, question bank |
 | Quick Revision Academy | active | 22 standalone refreshers (11 Java, 11 HLD) |
-| 19 further courses | planned | listed on the roadmap only; no placeholder lessons |
+| 16 further courses | planned | listed on the roadmap only; no placeholder lessons |
 
 ## Repository structure
 
@@ -32,6 +35,9 @@ by GitHub Actions. No proprietary tools are needed.
 │   ├── core-java/              Core Java Masterclass
 │   ├── hld/                    High-Level Design Masterclass
 │   │   └── 00-foundations/     concept deep dives, one folder per group (auto-generated nav)
+│   ├── lld/                    Low-Level Design (auto-generated nav: 01-foundations, 02-problems)
+│   ├── ai/                     AI Engineering (auto-generated nav)
+│   ├── behavioural/            Behavioural Interviews (auto-generated nav)
 │   ├── quick-revision/         Quick Revision Academy
 │   ├── planned/                roadmap page for planned courses
 │   ├── library.md              bookmarks and progress (stored in the browser)
@@ -189,7 +195,7 @@ reader:
 ## Launching a planned course
 
 1. Create `docs/<slug>/index.md` and its lessons.
-2. Add the course to `nav` in `mkdocs.yml`.
+2. Add the course to `nav` in `mkdocs.yml`, either page by page or as `- Title: auto:<slug>` so the sidebar follows the folder (`NN-` prefixes set the order).
 3. Move its entry in `data/courses.yml` from `planned` to `active` (add `tagline`, `accent`, `highlights`).
 
 The landing page, roadmap and sidebar update automatically.

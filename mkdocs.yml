@@ -159,14 +159,21 @@ nav:
           - core-java/13-java-memory-model/happens-before.md
           - core-java/13-java-memory-model/safe-publication.md
           - core-java/13-java-memory-model/barriers.md
-      - "14. Interview preparation":
+      # Chapter folder 17-concurrency is shown as chapter 14 so the folder URLs of 14-16 stay stable.
+      - "14. Concurrency in practice":
+          - core-java/17-concurrency/index.md
+          - core-java/17-concurrency/locks-and-synchronizers.md
+          - core-java/17-concurrency/atomics-and-cas.md
+          - core-java/17-concurrency/completablefuture.md
+          - core-java/17-concurrency/concurrency-bugs.md
+      - "15. Interview preparation":
           - core-java/14-interview-preparation/index.md
           - core-java/14-interview-preparation/jvm-gc-jmm.md
           - core-java/14-interview-preparation/output-puzzles.md
           - core-java/14-interview-preparation/scenarios.md
-      - "15. Quick revision sheets":
+      - "16. Quick revision sheets":
           - core-java/15-quick-revision/index.md
-      - "16. Practical exercises":
+      - "17. Practical exercises":
           - core-java/16-exercises/index.md
           - core-java/16-exercises/debugging.md
           - core-java/16-exercises/projects.md
@@ -251,6 +258,9 @@ nav:
           - hld/15-interview-preparation/questions-and-mocks.md
       - "16. Quick revision sheets":
           - hld/16-quick-revision/index.md
+  - Low-Level Design: auto:lld
+  - AI Engineering: auto:ai
+  - Behavioural Interviews: auto:behavioural
   - Quick Revision:
       - quick-revision/index.md
       - Core Java revision:

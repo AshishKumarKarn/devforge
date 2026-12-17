@@ -377,3 +377,81 @@ argo-rollouts: {title: "Argo Rollouts", url: "https://argoproj.github.io/argo-ro
 azure-sidecar: {title: "Azure Architecture Center: Sidecar pattern", url: "https://learn.microsoft.com/en-us/azure/architecture/patterns/sidecar", kind: official}
 istio-ambient: {title: "Istio: Ambient mode overview", url: "https://istio.io/latest/docs/ambient/overview/", kind: official}
 linkerd: {title: "Linkerd: Overview", url: "https://linkerd.io/2/overview/", kind: official}
+# Security building blocks
+owasp-session: {title: "OWASP Session Management Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html", kind: official}
+owasp-csrf: {title: "OWASP Cross-Site Request Forgery Prevention Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html", kind: official}
+owasp-pwstorage: {title: "OWASP Password Storage Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html", kind: official}
+owasp-jwt: {title: "OWASP JSON Web Token Cheat Sheet for Java", url: "https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html", kind: official}
+owasp-authz: {title: "OWASP Authorization Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html", kind: official}
+owasp-crypto: {title: "OWASP Cryptographic Storage Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html", kind: official}
+owasp-cred-stuffing: {title: "OWASP Credential Stuffing Prevention Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html", kind: official}
+rfc6265: {title: "RFC 6265: HTTP State Management Mechanism (cookies)", url: "https://www.rfc-editor.org/rfc/rfc6265.html", kind: official}
+rfc8693: {title: "RFC 8693: OAuth 2.0 Token Exchange", url: "https://www.rfc-editor.org/rfc/rfc8693.html", kind: official}
+rfc8628: {title: "RFC 8628: OAuth 2.0 Device Authorization Grant", url: "https://www.rfc-editor.org/rfc/rfc8628.html", kind: official}
+rfc7517: {title: "RFC 7517: JSON Web Key (JWK)", url: "https://www.rfc-editor.org/rfc/rfc7517.html", kind: official}
+rfc8705: {title: "RFC 8705: OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens", url: "https://www.rfc-editor.org/rfc/rfc8705.html", kind: official}
+opa: {title: "Open Policy Agent documentation", url: "https://www.openpolicyagent.org/docs/latest/", kind: official}
+spiffe: {title: "SPIFFE overview", url: "https://spiffe.io/docs/latest/spiffe-about/overview/", kind: official}
+aws-envelope: {title: "AWS KMS concepts: envelope encryption", url: "https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.html", kind: official}
+nist-gcm: {title: "NIST SP 800-38D: Galois/Counter Mode (GCM)", url: "https://csrc.nist.gov/pubs/sp/800/38/d/final", kind: official}
+nist-zta: {title: "NIST SP 800-207: Zero Trust Architecture", url: "https://csrc.nist.gov/pubs/sp/800/207/final", kind: official}
+beyondcorp: {title: "BeyondCorp: A New Approach to Enterprise Security (Google)", url: "https://research.google/pubs/beyondcorp-a-new-approach-to-enterprise-security/", kind: paper}
+aws-tenant: {title: "AWS whitepaper: SaaS Tenant Isolation Strategies", url: "https://docs.aws.amazon.com/whitepapers/latest/saas-tenant-isolation-strategies/saas-tenant-isolation-strategies.html", kind: official}
+pg-rls: {title: "PostgreSQL: Row Security Policies", url: "https://www.postgresql.org/docs/current/ddl-rowsecurity.html", kind: official}
+aws-sigv4: {title: "AWS Signature Version 4 for API requests", url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html", kind: official}
+# Operating at scale
+aws-multiregion: {title: "AWS whitepaper: AWS Multi-Region Fundamentals", url: "https://docs.aws.amazon.com/whitepapers/latest/aws-multi-region-fundamentals/aws-multi-region-fundamentals.html", kind: official}
+pg-pitr: {title: "PostgreSQL: Continuous Archiving and Point-in-Time Recovery", url: "https://www.postgresql.org/docs/current/continuous-archiving.html", kind: official}
+s3-object-lock: {title: "Amazon S3 Object Lock", url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html", kind: official}
+sre-managing-load: {title: "Google SRE Workbook: Managing Load", url: "https://sre.google/workbook/managing-load/", kind: official}
+little: {title: "Little's law (Wikipedia)", url: "https://en.wikipedia.org/wiki/Little%27s_law", kind: supplementary}
+aws-shuffle: {title: "Amazon Builders' Library: Workload isolation using shuffle-sharding", url: "https://aws.amazon.com/builders-library/workload-isolation-using-shuffle-sharding/", kind: official}
+gh-ost: {title: "gh-ost: GitHub's online schema migration tool for MySQL", url: "https://github.com/github/gh-ost", kind: supplementary}
+mysql-online-ddl: {title: "MySQL 8.4: Online DDL operations", url: "https://dev.mysql.com/doc/refman/8.4/en/innodb-online-ddl-operations.html", kind: official}
+principles-chaos: {title: "Principles of Chaos Engineering", url: "https://principlesofchaos.org/", kind: official}
+aws-fis: {title: "AWS Fault Injection Service user guide", url: "https://docs.aws.amazon.com/fis/latest/userguide/what-is.html", kind: official}
+# Java concurrency
+api-tpe: {title: "Java SE 27 API: util.concurrent.ThreadPoolExecutor", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html", kind: official}
+api-executors: {title: "Java SE 27 API: util.concurrent.Executors", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/concurrent/Executors.html", kind: official}
+api-locks: {title: "Java SE 27 API: java.util.concurrent.locks package", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/concurrent/locks/package-summary.html", kind: official}
+api-atomic: {title: "Java SE 27 API: java.util.concurrent.atomic package", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/concurrent/atomic/package-summary.html", kind: official}
+api-longadder: {title: "Java SE 27 API: util.concurrent.atomic.LongAdder", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/concurrent/atomic/LongAdder.html", kind: official}
+api-cf: {title: "Java SE 27 API: util.concurrent.CompletableFuture", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/concurrent/CompletableFuture.html", kind: official}
+api-threadmx: {title: "Java SE 27 API: lang.management.ThreadMXBean", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.management/java/lang/management/ThreadMXBean.html", kind: official}
+# Low-level design
+solid-uncle-bob: {title: "Robert C. Martin: The Principles of OOD", url: "http://butunclebob.com/ArticleS.UncleBob.PrinciplesOfOod", kind: supplementary}
+lsp-paper: {title: "Liskov and Wing: A Behavioral Notion of Subtyping (1994)", url: "https://dl.acm.org/doi/10.1145/197320.197383", kind: paper}
+ddd-fowler: {title: "Martin Fowler: Value Object", url: "https://martinfowler.com/bliki/ValueObject.html", kind: supplementary}
+mermaid-class: {title: "Mermaid: class diagrams", url: "https://mermaid.js.org/syntax/classDiagram.html", kind: supplementary}
+gof-refactoring-guru: {title: "Refactoring.Guru: Design patterns catalogue", url: "https://refactoring.guru/design-patterns/catalog", kind: supplementary}
+effective-java: {title: "Effective Java, 3rd edition (Joshua Bloch)", url: "https://www.oreilly.com/library/view/effective-java-3rd/9780134686097/", kind: supplementary}
+caffeine: {title: "Caffeine: high-performance Java caching library", url: "https://github.com/ben-manes/caffeine", kind: supplementary}
+# AI engineering
+attention-paper: {title: "Vaswani et al.: Attention Is All You Need (2017)", url: "https://arxiv.org/abs/1706.03762", kind: paper}
+bpe-paper: {title: "Sennrich et al.: Neural Machine Translation of Rare Words with Subword Units (BPE)", url: "https://arxiv.org/abs/1508.07909", kind: paper}
+instructgpt: {title: "Ouyang et al.: Training language models to follow instructions with human feedback", url: "https://arxiv.org/abs/2203.02155", kind: paper}
+nucleus-sampling: {title: "Holtzman et al.: The Curious Case of Neural Text Degeneration (top-p sampling)", url: "https://arxiv.org/abs/1904.09751", kind: paper}
+cot-paper: {title: "Wei et al.: Chain-of-Thought Prompting Elicits Reasoning in Large Language Models", url: "https://arxiv.org/abs/2201.11903", kind: paper}
+openai-structured: {title: "JSON Schema specification", url: "https://json-schema.org/specification", kind: official}
+owasp-llm: {title: "OWASP Top 10 for LLM Applications", url: "https://genai.owasp.org/llm-top-10/", kind: official}
+hnsw-paper: {title: "Malkov and Yashunin: Efficient and robust approximate nearest neighbor search using HNSW graphs", url: "https://arxiv.org/abs/1603.09320", kind: paper}
+faiss: {title: "FAISS wiki: indexes and trade-offs", url: "https://github.com/facebookresearch/faiss/wiki", kind: supplementary}
+pgvector: {title: "pgvector: vector similarity search for PostgreSQL", url: "https://github.com/pgvector/pgvector", kind: supplementary}
+rag-paper: {title: "Lewis et al.: Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks", url: "https://arxiv.org/abs/2005.11401", kind: paper}
+rrf-paper: {title: "Cormack et al.: Reciprocal Rank Fusion outperforms Condorcet and individual rank learning methods", url: "https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf", kind: paper}
+lost-in-middle: {title: "Liu et al.: Lost in the Middle: How Language Models Use Long Contexts", url: "https://arxiv.org/abs/2307.03172", kind: paper}
+react-paper: {title: "Yao et al.: ReAct: Synergizing Reasoning and Acting in Language Models", url: "https://arxiv.org/abs/2210.03629", kind: paper}
+mcp: {title: "Model Context Protocol: documentation and specification", url: "https://modelcontextprotocol.io/", kind: official}
+building-agents: {title: "Anthropic: Building effective agents", url: "https://www.anthropic.com/engineering/building-effective-agents", kind: supplementary}
+llm-judge: {title: "Zheng et al.: Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena", url: "https://arxiv.org/abs/2306.05685", kind: paper}
+ragas: {title: "Es et al.: RAGAS: Automated Evaluation of Retrieval Augmented Generation", url: "https://arxiv.org/abs/2309.15217", kind: paper}
+mrr: {title: "Mean reciprocal rank (Wikipedia)", url: "https://en.wikipedia.org/wiki/Mean_reciprocal_rank", kind: supplementary}
+paged-attention: {title: "Kwon et al.: Efficient Memory Management for LLM Serving with PagedAttention (vLLM)", url: "https://arxiv.org/abs/2309.06180", kind: paper}
+speculative-decoding: {title: "Leviathan et al.: Fast Inference from Transformers via Speculative Decoding", url: "https://arxiv.org/abs/2211.17192", kind: paper}
+nist-ai-rmf: {title: "NIST AI Risk Management Framework", url: "https://www.nist.gov/itl/ai-risk-management-framework", kind: official}
+lora-paper: {title: "Hu et al.: LoRA: Low-Rank Adaptation of Large Language Models", url: "https://arxiv.org/abs/2106.09685", kind: paper}
+# Behavioural
+amazon-lp: {title: "Amazon Leadership Principles", url: "https://www.amazon.jobs/content/en/our-workplace/leadership-principles", kind: official}
+amazon-star: {title: "Amazon Jobs: How we hire, the interview loop", url: "https://www.amazon.jobs/content/en/how-we-hire/interview-loop", kind: official}
+staffeng-archetypes: {title: "StaffEng: Staff engineer archetypes", url: "https://staffeng.com/guides/staff-archetypes/", kind: supplementary}
+google-hiring: {title: "Google Careers: How we hire", url: "https://www.google.com/about/careers/applications/how-we-hire/", kind: official}

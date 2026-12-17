@@ -5,7 +5,7 @@ objectives:
   - Separate authentication, authorization and session handling
   - Walk through OAuth 2.0 authorization code flow with PKCE and OpenID Connect
   - Choose between JWTs and opaque tokens
-related: [hld/13-security/api-and-data.md, hld/03-networking/index.md, hld/10-microservices/communication-deployment.md]
+related: [hld/13-security/api-and-data.md, hld/03-networking/index.md, hld/10-microservices/communication-deployment.md, hld/00-foundations/19-security-building-blocks/index.md]
 refs: [rfc6749, rfc9700, rfc7636, rfc7519, rfc8725, oidc, owasp-tm]
 ---
 # Authentication and authorization

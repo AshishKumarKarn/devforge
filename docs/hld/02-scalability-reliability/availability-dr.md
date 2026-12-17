@@ -6,7 +6,7 @@ objectives:
   - Distinguish availability, reliability, fault tolerance and resilience
   - Choose a disaster recovery strategy from RTO and RPO
 prereqs: [hld/02-scalability-reliability/index.md]
-related: [hld/11-reliability-patterns/index.md, hld/12-observability/slo-incidents.md, hld/06-databases/replication-sharding.md]
+related: [hld/11-reliability-patterns/index.md, hld/12-observability/slo-incidents.md, hld/06-databases/replication-sharding.md, hld/00-foundations/20-operating-at-scale/02-disaster-recovery-and-backups.md]
 refs: [aws-dr, sre-risk, sre-cascading, aws-cell]
 ---
 # Availability and disaster recovery
