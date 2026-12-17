@@ -9,6 +9,7 @@ Front matter understood by this hook (all optional):
   refs:       [key, ..]         -> references resolved from data/references.yml
 """
 import html
+import json
 import math
 import pathlib
 import posixpath
@@ -143,6 +144,7 @@ def on_files(files, config):
 
 def on_nav(nav, config, files):
     """Append one link per planned course to the Planned section (no empty pages are created)."""
+    _catalogue_from(nav)
     for item in nav.items:
         if item.is_section and any(c.is_page and c.file.src_uri == "planned/index.md"
                                    for c in item.children):
@@ -156,6 +158,42 @@ def on_nav(nav, config, files):
 def on_env(env, config, files):
     env.globals.update(df_courses=COURSES, df_stats=_stats)
     return env
+
+
+# --- Interview planner catalogue ---------------------------------------------------------
+# Every lesson in sidebar order, with what the planner needs. Written to assets/data/planner.json
+# together with data/planner.yml, and fetched by docs/assets/js/planner.js only when used.
+PLANNER = yaml.safe_load((ROOT / "data/planner.yml").read_text("utf-8"))
+_catalogue = []
+_SKIP = {"index.md", "library.md", "planned/index.md"}
+
+
+def _catalogue_from(nav):
+    _catalogue.clear()
+    slugs = {c["slug"] for c in COURSES["active"]}
+    for page in nav.pages:
+        src = page.file.src_uri
+        course = src.split("/")[0]
+        if src in _SKIP or course not in slugs or src == f"{course}/index.md":
+            continue
+        path = pathlib.Path(page.file.abs_src_path)
+        body = _body(path)
+        if TOPIC_MAP in body and src.endswith("/index.md") and len(body) < 2500:
+            continue  # group overview pages that are only a topic map
+        meta = _front(path)
+        focus = src.split("/")[1] if course == "quick-revision" else course
+        section = page.parent.title if page.parent else ""
+        _catalogue.append({"u": page.url, "t": _title(path), "c": course, "f": focus, "s": section,
+                           "m": _minutes(body), "p": 1 if meta.get("priority") == "critical" else 0})
+
+
+def on_post_build(config):
+    out = pathlib.Path(config["site_dir"]) / "assets/data/planner.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    courses = [{"slug": c["slug"], "title": c["title"], "accent": c.get("accent", "blue")}
+               for c in COURSES["active"] if c["slug"] != "quick-revision"]
+    out.write_text(json.dumps({"rules": PLANNER, "courses": courses, "items": _catalogue},
+                              ensure_ascii=False, separators=(",", ":")), "utf-8")
 
 
 def _minutes(markdown):

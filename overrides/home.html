@@ -90,6 +90,11 @@
   <p>Not written yet. They are listed so the direction is clear; see the <a href="{{ 'planned/' | url }}" style="color:var(--md-typeset-a-color)">roadmap</a> for scope.</p>
   <div class="df-soon">{% for c in df_courses.planned %}<span>{{ c.title }}</span>{% endfor %}</div>
 </section>
+<section class="df-sect df-planner-sect" id="interview-planner">
+  <h2>Interview planner</h2>
+  <p>Tell DevForge how long you have until your interview. It suggests a roadmap from these courses; remove or add topics, save it, and tick topics off as you go. Your plan is stored only in this browser and also appears in <a href="{{ 'library/' | url }}" style="color:var(--md-typeset-a-color)">My library</a>.</p>
+  <div class="df-planner" data-df-planner><noscript>The planner needs JavaScript.</noscript></div>
+</section>
 {% endblock %}
 {% block content %}{% endblock %}
 {% block site_nav %}{{ super() }}{% endblock %}

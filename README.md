@@ -46,7 +46,8 @@ by GitHub Actions. No proprietary tools are needed.
 │   ├── SnippetCheck.java       compiles and runs Java snippets in the docs
 │   ├── check_diagrams.py       renders every Mermaid diagram in headless Chrome
 │   ├── check_references.py     checks every reference URL and prints live titles
-│   └── check_reader.py         reads three pages with a simulated voice and checks the reader
+│   ├── check_reader.py         reads three pages with a simulated voice and checks the reader
+│   └── check_planner.py        drives the interview planner: suggest, edit, save, tick, budgets
 └── .github/workflows/deploy.yml  build, validate, deploy
 ```
 
@@ -191,6 +192,37 @@ reader:
 - Choosing Hindi changes the *voice*, not the words: English text read by a Hindi voice is still
   English, with a Hindi accent. Hindi content needs Hindi pages; when a page contains Devanagari,
   that text is read with a Hindi voice automatically.
+
+## Interview planner
+
+The home page ends with an **Interview planner**; the same component appears in My library.
+
+1. Choose the time until the interview (3 days to 6 months), the study time per day and the courses.
+2. **Suggest a roadmap** builds a draft from `data/planner.yml`: the first plan whose `max_days` covers the
+   horizon walks its `pick` rules in order and adds matching lessons while they fit the budget
+   (days x minutes per day; each lesson costs its reading time x `study_factor`). `share` caps a rule
+   at a fraction of the budget so short plans stay mixed. Lessons are scheduled learn, practise, revise and
+   grouped by day (up to two weeks) or by week.
+3. Remove topics, add any lesson from the searchable list, then **Done, save my plan**.
+4. The saved plan has its own checkboxes, stored in `localStorage` (`devforge.plan`), separate from each
+   lesson's Mark complete. Edit topics keeps existing ticks.
+
+The lesson catalogue (title, course, section, reading minutes, priority) is generated at build time from the
+navigation and written with the rules to `site/assets/data/planner.json`; the browser fetches it only when the
+planner is shown. Tune the roadmap by editing `data/planner.yml`; no code change is needed.
+
+**Extending it (for example with an agent):** roadmap generation sits behind a provider interface in
+`docs/assets/js/planner.js`:
+
+```js
+window.dfPlanner.register("agent", async (request, data) => {
+  // request: {days, minutesPerDay, focus: ["core-java", ...]}; data: {rules, courses, items}
+  // return [{u, t, f, s, min, phase: "learn" | "practise" | "revise", done: false}, ...]
+});
+window.dfPlanner.provider = "agent";
+```
+
+The editor, saving and tracking work unchanged with any provider.
 
 ## Launching a planned course
 

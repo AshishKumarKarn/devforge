@@ -1,0 +1,69 @@
+# Interview planner (home page). Pure data: the browser builds a roadmap from these rules and from
+# the lesson catalogue the build writes to assets/data/planner.json. See README "Interview planner".
+#
+# How a roadmap is built (docs/assets/js/planner.js, provider "rules"):
+#   budget  = days x minutes per day
+#   cost    = reading minutes of the page x study_factor (reading, exercises, recall)
+#   the first plan whose max_days >= days is used; its `pick` rules are walked in order and every
+#   matching lesson (in sidebar order, within the chosen courses) is added while it fits the budget.
+#   The schedule then orders the chosen lessons by phase: learn, practise, revise.
+# Rule fields: match (docs URL prefix), critical (only "priority: critical" pages), phase,
+#              share (optional: at most this fraction of the budget for the rule, so short plans stay mixed).
+
+study_factor: 4
+
+horizons:
+  - {days: 3, label: "3 days"}
+  - {days: 7, label: "1 week"}
+  - {days: 14, label: "2 weeks"}
+  - {days: 30, label: "1 month"}
+  - {days: 60, label: "2 months"}
+  - {days: 90, label: "3 months"}
+  - {days: 180, label: "6 months"}
+default_days: 30
+
+per_day:
+  - {minutes: 60, label: "1 hour a day"}
+  - {minutes: 120, label: "2 hours a day"}
+  - {minutes: 180, label: "3 hours a day"}
+  - {minutes: 300, label: "5 hours a day"}
+default_minutes: 120
+
+plans:
+  - max_days: 7          # cramming: revision sheets, interview drills, stories
+    pick:
+      - {match: quick-revision/, phase: revise, share: 0.55}
+      - {match: behavioural/02-star-method/, phase: practise}
+      - {match: hld/15-interview-preparation/, phase: practise, share: 0.15}
+      - {match: behavioural/03-building-a-story-bank/, phase: practise}
+      - {match: behavioural/07-question-bank/, phase: practise}
+      - {match: hld/15-interview-preparation/, phase: practise}
+      - {match: core-java/14-interview-preparation/, phase: practise}
+      - {match: lld/02-problems/, phase: practise}
+      - {match: ai/, critical: true, phase: learn}
+  - max_days: 31         # one month: the critical core of every course, then drills and revision
+    pick:
+      - {match: quick-revision/, phase: revise}
+      - {match: behavioural/, critical: true, phase: practise}
+      - {match: hld/15-interview-preparation/, phase: practise}
+      - {match: core-java/14-interview-preparation/, phase: practise}
+      - {match: hld/01-system-design-fundamentals/, phase: learn}
+      - {match: core-java/, critical: true, phase: learn}
+      - {match: hld/0, critical: true, phase: learn}
+      - {match: hld/1, critical: true, phase: learn}
+      - {match: lld/, critical: true, phase: practise}
+      - {match: ai/, critical: true, phase: learn}
+      - {match: hld/14-famous-system-designs/, phase: practise}
+  - max_days: 100000     # two months or more: everything, foundations first, drills and revision last
+    pick:
+      - {match: quick-revision/, phase: revise}
+      - {match: behavioural/, phase: practise}
+      - {match: hld/15-interview-preparation/, phase: practise}
+      - {match: core-java/14-interview-preparation/, phase: practise}
+      - {match: core-java/, critical: true, phase: learn}
+      - {match: hld/, critical: true, phase: learn}
+      - {match: lld/, phase: practise}
+      - {match: ai/, critical: true, phase: learn}
+      - {match: core-java/, phase: learn}
+      - {match: hld/, phase: learn}
+      - {match: ai/, phase: learn}
