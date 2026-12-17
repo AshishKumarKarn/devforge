@@ -62,6 +62,32 @@ w + r > n   ⇒   every read set overlaps every write set in at least one replic
 
 **Sloppy quorum**: during a partition, if the key's home replicas are unreachable, accept writes on other reachable nodes (with hints). This increases write availability but means a read quorum may not overlap the write quorum until the hints are delivered.
 
+## Detecting concurrent writes
+
+Replicas can receive concurrent writes to the same key in different orders. Last-write-wins makes them converge by **discarding** all but one write, including writes that were acknowledged to clients. To keep every write, the store must recognise which writes are **concurrent** (neither knew about the other) and which **supersede** earlier ones. A per-key version number does this on a single replica:
+
+1. The server keeps a version number per key, incremented on every write, stored with the value.
+2. A **read** returns all current values (siblings) and the latest version number.
+3. A client must **read before writing**, and send back the version it read plus the **merged** values.
+4. On a write with version v, the server overwrites all values with version ≤ v, but **keeps** values with a higher version as siblings: they were written concurrently.
+
+```mermaid
+sequenceDiagram
+    participant C1 as Client 1
+    participant S as Server (cart)
+    participant C2 as Client 2
+    C1->>S: write [milk], no prior version
+    S-->>C1: version 1
+    C2->>S: write [eggs], no prior version
+    S-->>C2: version 2, siblings [milk], [eggs]
+    C1->>S: write [milk, flour] based on version 1
+    S-->>C1: version 3, keeps [eggs] (concurrent), replaces [milk]
+    C2->>S: write [eggs, milk, ham] based on version 2 (merged siblings)
+    S-->>C2: version 4, keeps [milk, flour] (concurrent with 4)
+```
+
+No write is lost, but the application must **merge siblings** (a union for a cart, with tombstones so that removed items do not reappear), or use CRDTs that merge automatically. With several replicas, one version number per replica per key forms a **version vector** (see [logical clocks](../09-time-and-ordering/03-logical-clocks.md#version-vectors)); Riak sends it to clients as a "causal context".
+
 ## Partial writes: the problem
 
 A write is sent to three replicas with w = 2. Only one acknowledges before the timeout. The client is told **"failed"**, but:

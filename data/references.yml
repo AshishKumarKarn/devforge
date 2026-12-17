@@ -300,3 +300,15 @@ phi-accrual: {title: "Hayashibara et al.: The phi accrual failure detector (JAIS
 cassandra-gossip: {title: "Apache Cassandra: Dynamo architecture (gossip and failure detection)", url: "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html", kind: official}
 pg-prepare: {title: "PostgreSQL: PREPARE TRANSACTION", url: "https://www.postgresql.org/docs/current/sql-prepare-transaction.html", kind: official}
 pg-2pc: {title: "PostgreSQL: Two-phase transactions", url: "https://www.postgresql.org/docs/current/two-phase.html", kind: official}
+# --- DDIA-driven expansion ---
+pg-ssi: {title: "Ports & Grittner: Serializable Snapshot Isolation in PostgreSQL (VLDB 2012)", url: "https://vldb.org/pvldb/vol5/p1850_danrkports_vldb2012.pdf", kind: paper}
+hat: {title: "Bailis et al.: Highly Available Transactions, Virtues and Limitations (VLDB 2014)", url: "https://www.vldb.org/pvldb/vol7/p181-bailis.pdf", kind: paper}
+protobuf: {title: "Protocol Buffers: Language guide (proto3)", url: "https://protobuf.dev/programming-guides/proto3/", kind: official}
+avro: {title: "Apache Avro 1.12 specification", url: "https://avro.apache.org/docs/1.12.0/specification/", kind: official}
+parquet: {title: "Apache Parquet documentation", url: "https://parquet.apache.org/docs/", kind: official}
+mapreduce: {title: "MapReduce: Simplified Data Processing on Large Clusters (OSDI 2004)", url: "https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/", kind: paper}
+dataflow-model: {title: "The Dataflow Model (VLDB 2015)", url: "https://research.google/pubs/the-dataflow-model-a-practical-approach-to-balancing-correctness-latency-and-cost-in-massive-scale-unbounded-out-of-order-data-processing/", kind: paper}
+spark-rdd: {title: "Resilient Distributed Datasets (NSDI 2012)", url: "https://www.usenix.org/conference/nsdi12/technical-sessions/presentation/zaharia", kind: paper}
+cypher: {title: "Neo4j Cypher manual: Introduction", url: "https://neo4j.com/docs/cypher-manual/current/introduction/", kind: official}
+mongo-balancer: {title: "MongoDB: Sharded cluster balancer", url: "https://www.mongodb.com/docs/manual/core/sharding-balancer-administration/", kind: official}
+crdb-distribution: {title: "CockroachDB: Distribution layer (ranges and splits)", url: "https://www.cockroachlabs.com/docs/stable/architecture/distribution-layer", kind: official}

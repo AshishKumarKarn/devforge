@@ -15,6 +15,33 @@ refs: [aws-pricing, aws-wa-rel, ddia, aws-cell]
 
 A system is **scalable** if it can handle growth (more users, more data, more requests, more complex work) by adding resources, with cost growing roughly in proportion. Scalability is always relative to a **load parameter** you name: requests per second, concurrent users, writes per second, data volume, fan-out per write. "Is it scalable?" has no answer; "can it handle 10× the writes per second at the same p99?" does.
 
+## Describing load: load parameters
+
+Before asking "will it scale?", describe today's load with a few **load parameters**: requests per second, the ratio of reads to writes, concurrent users, cache hit rate, or the **distribution** of something (followers per user, items per order). Often a few extreme cases, not the average, decide the design.
+
+*Designing Data-Intensive Applications* uses Twitter's published figures from November 2012 as the standard example: posting a tweet averaged 4.6k requests per second (over 12k at peak), while reading home timelines ran at 300k requests per second. Writes were easy; the hard part was **fan-out**: delivering each tweet to every follower's timeline.
+
+```mermaid
+flowchart TB
+    subgraph read["Fan-out on read"]
+        P1["post: insert into tweets table"] --> T1[("tweets")]
+        R1["read timeline: join follows with tweets, merge by time"] --> T1
+    end
+    subgraph write["Fan-out on write"]
+        P2["post"] --> Q["for each follower"] --> C1[("timeline cache of follower 1")]
+        Q --> C2[("timeline cache of follower n")]
+        R2["read timeline: one cache lookup"] --> C1
+    end
+```
+
+| Approach | Writes | Reads | Breaks when |
+|---|---|---|---|
+| Fan-out on read | cheap | expensive join on every timeline load | read volume is high (300k/s) |
+| Fan-out on write | one cache write **per follower** | cheap | a user with tens of millions of followers posts |
+| Hybrid | fan out on write for most users; fetch celebrities' tweets at read time and merge | cheap | balanced |
+
+The load parameter that mattered was the **distribution of followers per user**, weighted by how often each user posts, not the tweet rate. See the [news feed](../../14-famous-system-designs/news-feed.md) and [Twitter](../../14-famous-system-designs/twitter.md) case studies.
+
 ## Vertical scaling (scale up)
 
 Use a bigger machine: more CPU cores, RAM, faster disks.

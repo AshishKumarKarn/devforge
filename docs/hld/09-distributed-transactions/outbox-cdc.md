@@ -13,6 +13,9 @@ refs: [outbox-ms, debezium, pg-wal, pg-lock]
 
 ## The dual-write problem
 
+!!! tip "Deep dive"
+    Systems of record versus derived data, the log as the backbone, CDC versus event sourcing, lambda and kappa: [Derived data and keeping systems in sync](../00-foundations/14-batch-and-stream-processing/03-derived-data.md).
+
 ```java
 @Transactional
 void place(Order o) {

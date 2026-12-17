@@ -64,6 +64,16 @@ All nodes deliver the same messages in the same order. Two classic implementatio
 - a database's replication log totally orders its transactions;
 - **state machine replication**: replicas that apply the same totally ordered log of deterministic commands stay identical.
 
+### Linearizable operations from a log
+
+Total order broadcast is equivalent to linearizable compare-and-set, which gives a practical recipe. To claim a unique username with only a replicated log:
+
+1. Append a message "claim `asha` for user 42" to the log.
+2. Read the log until your own message is delivered back.
+3. If the **first** claim for `asha` in the log is yours, you got it; otherwise abort.
+
+Every node reads the log in the same order, so all agree on the winner. Writes made this way are linearizable; for linearizable **reads**, either route the read through the log as well, or wait until the local replica has caught up to the log position at the time of the read (as etcd and ZooKeeper's `sync` do). The reverse also holds: a linearizable increment-and-get counter can assign gap-free sequence numbers that turn ordinary messages into a total order.
+
 ## Ordering and scale
 
 Total order requires a single point of sequencing per ordered stream, which limits throughput. Systems scale by **partitioning**: order only what must be ordered (per account, per conversation, per document) and process independent partitions in parallel. Causal order can often replace total order when users only need to see causes before effects.

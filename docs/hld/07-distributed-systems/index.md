@@ -33,6 +33,9 @@ The network is *not* reliable, latency *not* zero, bandwidth *not* unlimited, th
 
 ### Failure models
 
+!!! tip "Deep dive"
+    Unreliable networks, timeouts, process pauses, truth by majority and system models: [Partial failures and system models](../00-foundations/05-distributed-fundamentals/04-partial-failures-and-system-models.md).
+
 - **Crash-stop**: node stops for good. **Crash-recovery**: returns with what was on disk. The normal assumption.
 - **Omission**: messages lost.
 - **Gray failure**: the node is slow or fails for some. The hardest to detect, because its health check is green.

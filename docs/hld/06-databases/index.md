@@ -82,6 +82,9 @@ The second is a table of its own, maintained on writing. You exchange write effo
 
 ## Transactions and isolation
 
+!!! tip "Deep dive"
+    Every anomaly, how MVCC and snapshot isolation work (with a runnable model), and the three ways to implement serializability: [Foundations: Transactions and isolation](../00-foundations/11-transactions/index.md).
+
 | Level | Prevents | Still possible |
 |---|---|---|
 | Read Committed | dirty reads | non-repeatable reads, lost updates, write skew |

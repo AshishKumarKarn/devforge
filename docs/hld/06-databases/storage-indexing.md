@@ -33,6 +33,9 @@ flowchart TB
 
 ## B+ tree
 
+!!! tip "Deep dive"
+    Splits, crash safety, copy-on-write variants and a full comparison with LSM trees: [B-trees](../00-foundations/06-storage-engines/06-b-trees.md). For analytics workloads, see [column-oriented storage](../00-foundations/06-storage-engines/07-column-oriented-storage.md).
+
 ![B+ tree with a root, inner pages and linked leaves](../../assets/diagrams/bplus-tree.svg)
 
 - A node is a page with **hundreds** of keys. With fan-out 300, three levels address 27 million entries and four levels 8 billion. The upper levels are in memory, so a lookup usually costs one or two disk reads.

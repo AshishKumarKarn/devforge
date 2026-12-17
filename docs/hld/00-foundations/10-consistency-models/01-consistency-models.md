@@ -62,6 +62,17 @@ Reader 2 started after Reader 1 had already seen 1, so it must not see the older
 
 **Cost**: every linearizable operation coordinates with a majority or the leader; across regions that is a cross-region round trip, and during partitions the minority side cannot serve (CAP).
 
+### Which replication methods can be linearizable?
+
+| Replication | Linearizable? | Why |
+|---|---|---|
+| Single-leader, reads from the leader | potentially | only if the leader really is the leader (fenced) and reads are not served from snapshots or asynchronous followers |
+| Consensus (Raft, Paxos, ZAB) | yes | designed for it; used for locks and leader election (etcd, ZooKeeper) |
+| Multi-leader | no | concurrent writes on different leaders, resolved later |
+| Leaderless with quorums | usually not | last-write-wins with clock skew, sloppy quorums and partial writes break it; even strict quorums can return an older value after a newer one unless reads perform synchronous read repair |
+
+**It is slow even without faults.** Attiya and Welch proved that the response time of linearizable reads and writes is at least proportional to the uncertainty of network delay. Systems that drop linearizability do so mainly for **performance**, not only for availability during partitions.
+
 ## Linearizability is not serializability
 
 | | Linearizability | Serializability |

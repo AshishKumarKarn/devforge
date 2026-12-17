@@ -62,6 +62,9 @@ This is still *one* server. **Sharding** places partitions on several servers.
 
 ## Sharding
 
+!!! tip "Deep dive"
+    Key-range versus hash partitioning, secondary indexes across shards, rebalancing schemes and request routing: [Foundations: Partitioning](../00-foundations/12-partitioning/index.md).
+
 ### Strategies
 
 | Strategy | Advantage | Risk |

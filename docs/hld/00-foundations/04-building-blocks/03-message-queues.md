@@ -40,6 +40,18 @@ flowchart LR
 
 Kafka 4.2 added production-ready **share groups**, which give queue-style consumption (several consumers per partition, individual acknowledgements) on top of the log.
 
+### Log-based versus traditional brokers
+
+| | Traditional (AMQP/JMS: RabbitMQ, ActiveMQ, SQS) | Log-based (Kafka, Kinesis, Pulsar) |
+|---|---|---|
+| Consumption unit | individual message to one of many consumers | a whole partition to one consumer in the group |
+| Acknowledgement | per message; acknowledged messages are **deleted** | consumer commits an **offset**; messages stay until retention |
+| Replay | not possible | yes: rewind the offset |
+| Order | lost with parallel consumers and redelivery | preserved within a partition |
+| Parallelism | fine-grained, per message | at most the number of partitions |
+| A slow message | another consumer takes the next ones | blocks its partition (head-of-line blocking) |
+| Best for | task queues with expensive, independent jobs | high-throughput ordered streams, feeding derived data (CDC, event sourcing, analytics) |
+
 ## Mechanics you must know
 
 **Acknowledgement.** The broker removes a message (or advances the consumer's position) only after the consumer acknowledges it. If the consumer crashes before acknowledging, the message is delivered again. That gives **at-least-once** delivery, so consumers must be **idempotent**.
