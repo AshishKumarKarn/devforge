@@ -153,8 +153,8 @@
     const nodes = JSON.parse(host.querySelector("script").textContent);
     const canvas = host.querySelector("canvas"), label = host.querySelector(".df-graph__label");
     const ctx = canvas.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const hue = { java: "#4d8dff", hld: "#9b7bff" };
-    nodes.forEach((n, i) => {                         // Fibonacci sphere, one hemisphere per course
+    const hue = { java: "#4d8dff", hld: "#9b7bff", lld: "#f5b454", ai: "#3ecf8e", beh: "#f472b6", rev: "#22d3ee" };
+    nodes.forEach((n, i) => {                         // Fibonacci sphere, spread evenly
       const y = 1 - (2 * (i + .5)) / nodes.length, r = Math.sqrt(1 - y * y), t = i * 2.39996;
       n.p = [r * Math.cos(t), y, r * Math.sin(t)];
     });

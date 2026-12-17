@@ -5,12 +5,13 @@
   <div class="df-hero__in">
     <div>
       <h1>Forge the depth behind the&nbsp;title.</h1>
-      <p>DevForge is a personal engineering academy for experienced developers: how Java and distributed systems work underneath, why they were built that way, and how to defend a design when an interviewer pushes back.</p>
-      <a class="df-cta df-cta--main" href="{{ 'core-java/' | url }}">Start Core Java</a>
-      <a class="df-cta" href="{{ 'hld/' | url }}">Explore system design</a>
+      <p>DevForge is a personal engineering academy for experienced developers: how Java and distributed systems work underneath, how to design clean code and AI-powered products, and how to defend every decision when an interviewer pushes back.</p>
+      <nav class="df-hero__courses" aria-label="Courses">
+        {% for c in df_courses.active %}<a class="df-cta df-cta--course df-cta--{{ c.accent }}{% if loop.first %} df-cta--main{% endif %}" href="{{ (c.slug ~ '/') | url }}">{{ c.title | replace(' Masterclass', '') | replace(' Academy', '') }}</a>{% endfor %}
+      </nav>
     </div>
     <div class="df-graph">
-      <canvas role="img" aria-label="Rotating knowledge graph connecting Core Java and High-Level Design topics. The same topics are linked in the learning tracks below."></canvas>
+      <canvas role="img" aria-label="Rotating knowledge graph connecting topics from every course: Core Java, system design, low-level design, AI engineering, behavioural interviews and revision. The same courses are linked in the learning tracks below."></canvas>
       <div class="df-graph__label" data-hint="Drag to rotate. Select a topic to open it.">Drag to rotate. Select a topic to open it.</div>
       <script type="application/json">[
         {"id":"jvm","t":"JVM","c":"java","u":"core-java/11-jvm/","to":["gc","jmm","evo"]},
@@ -34,7 +35,20 @@
         {"id":"micro","t":"Microservices","c":"hld","u":"hld/10-microservices/","to":["rel","obs"]},
         {"id":"rel","t":"Resilience","c":"hld","u":"hld/11-reliability-patterns/","to":["obs"]},
         {"id":"obs","t":"Observability","c":"hld","u":"hld/12-observability/","to":[]},
-        {"id":"sec","t":"Security","c":"hld","u":"hld/13-security/","to":["micro"]}
+        {"id":"sec","t":"Security","c":"hld","u":"hld/13-security/","to":["micro"]},
+        {"id":"conc","t":"Concurrency","c":"java","u":"core-java/17-concurrency/","to":["jmm","vt","book"]},
+        {"id":"solid","t":"SOLID","c":"lld","u":"lld/01-foundations/01-solid-principles/","to":["oop","pat"]},
+        {"id":"pat","t":"Design patterns","c":"lld","u":"lld/01-foundations/03-design-patterns-essentials/","to":["lru"]},
+        {"id":"lru","t":"LRU cache","c":"lld","u":"lld/02-problems/02-lru-cache/","to":["coll","cache"]},
+        {"id":"book","t":"Ticket booking","c":"lld","u":"lld/02-problems/07-movie-ticket-booking/","to":["tx"]},
+        {"id":"llm","t":"How LLMs work","c":"ai","u":"ai/01-how-llms-work/","to":["rag"]},
+        {"id":"vec","t":"Vector search","c":"ai","u":"ai/03-embeddings-and-vector-search/","to":["db"]},
+        {"id":"rag","t":"RAG","c":"ai","u":"ai/04-retrieval-augmented-generation/","to":["vec"]},
+        {"id":"agent","t":"Agents and MCP","c":"ai","u":"ai/05-agents-tools-and-mcp/","to":["rag","sec"]},
+        {"id":"star","t":"STAR answers","c":"beh","u":"behavioural/02-star-method/","to":["story"]},
+        {"id":"story","t":"Story bank","c":"beh","u":"behavioural/03-building-a-story-bank/","to":["infl"]},
+        {"id":"infl","t":"Influence","c":"beh","u":"behavioural/04-conflict-and-influence/","to":["micro"]},
+        {"id":"rev","t":"Revision sheets","c":"rev","u":"quick-revision/","to":["jvm","star"]}
       ]</script>
     </div>
   </div>
