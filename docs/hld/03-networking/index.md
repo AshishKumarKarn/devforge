@@ -9,6 +9,10 @@ refs: [rfc9293, rfc1034, rfc8446, rfc9000, rfc9110]
 ---
 # Networking fundamentals
 
+
+!!! tip "Deep dive"
+    DNS, TLS 1.3, HTTP/1.1 to HTTP/3 with a head-of-line blocking simulation, polling versus SSE versus WebSockets with a working SSE server, and API styles: [Foundations: Networking for designers](../00-foundations/17-networking-for-designers/index.md).
+
 ## Why designers need networking
 
 Distributed systems consist of computers *and the network between them*, and the network is slow, unreliable and limited by the speed of light. A round trip between Mumbai and Virginia takes about 200 ms. No optimization of your service removes that. You can only make **fewer round trips** or move closer.

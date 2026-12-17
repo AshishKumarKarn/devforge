@@ -348,3 +348,32 @@ haystack: {title: "Finding a needle in Haystack: Facebook's photo storage (OSDI 
 k8s-cronjob: {title: "Kubernetes: CronJob", url: "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/", kind: official}
 pg-select: {title: "PostgreSQL: SELECT (locking clause, SKIP LOCKED)", url: "https://www.postgresql.org/docs/current/sql-select.html", kind: official}
 temporal: {title: "Temporal documentation: Workflows", url: "https://docs.temporal.io/workflows", kind: official}
+# --- Networking for designers, microservice data patterns ---
+rfc1035: {title: "RFC 1035: Domain Names, Implementation and Specification", url: "https://www.rfc-editor.org/rfc/rfc1035", kind: official}
+rfc8484: {title: "RFC 8484: DNS Queries over HTTPS (DoH)", url: "https://www.rfc-editor.org/rfc/rfc8484", kind: official}
+route53-routing: {title: "Amazon Route 53: Choosing a routing policy", url: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html", kind: official}
+rfc9112: {title: "RFC 9112: HTTP/1.1", url: "https://www.rfc-editor.org/rfc/rfc9112", kind: official}
+rfc7541: {title: "RFC 7541: HPACK, header compression for HTTP/2", url: "https://www.rfc-editor.org/rfc/rfc7541", kind: official}
+rfc8441: {title: "RFC 8441: Bootstrapping WebSockets with HTTP/2", url: "https://www.rfc-editor.org/rfc/rfc8441", kind: official}
+rfc9457: {title: "RFC 9457: Problem Details for HTTP APIs", url: "https://www.rfc-editor.org/rfc/rfc9457", kind: official}
+letsencrypt: {title: "Let's Encrypt documentation", url: "https://letsencrypt.org/docs/", kind: official}
+sse-spec: {title: "WHATWG HTML: Server-sent events", url: "https://html.spec.whatwg.org/multipage/server-sent-events.html", kind: official}
+mdn-sse: {title: "MDN: Using server-sent events", url: "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events", kind: official}
+mdn-ws: {title: "MDN: The WebSocket API", url: "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API", kind: official}
+graphql: {title: "GraphQL specification", url: "https://spec.graphql.org/", kind: official}
+ms-dbps: {title: "microservices.io: Database per service", url: "https://microservices.io/patterns/data/database-per-service.html", kind: article}
+ms-shareddb: {title: "microservices.io: Shared database", url: "https://microservices.io/patterns/data/shared-database.html", kind: article}
+ms-apicomp: {title: "microservices.io: API composition", url: "https://microservices.io/patterns/data/api-composition.html", kind: article}
+fowler-strangler: {title: "Martin Fowler: Strangler Fig Application", url: "https://martinfowler.com/bliki/StranglerFigApplication.html", kind: article}
+azure-strangler: {title: "Azure Architecture Center: Strangler Fig pattern", url: "https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig", kind: official}
+fowler-parallel: {title: "Martin Fowler: Parallel Change (expand and contract)", url: "https://martinfowler.com/bliki/ParallelChange.html", kind: article}
+fowler-bba: {title: "Martin Fowler: Branch By Abstraction", url: "https://martinfowler.com/bliki/BranchByAbstraction.html", kind: article}
+fowler-bluegreen: {title: "Martin Fowler: BlueGreenDeployment", url: "https://martinfowler.com/bliki/BlueGreenDeployment.html", kind: article}
+fowler-canary: {title: "Danilo Sato: CanaryRelease", url: "https://martinfowler.com/bliki/CanaryRelease.html", kind: article}
+feature-toggles: {title: "Pete Hodgson: Feature Toggles (aka Feature Flags)", url: "https://martinfowler.com/articles/feature-toggles.html", kind: article}
+k8s-deploy: {title: "Kubernetes: Deployments", url: "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/", kind: official}
+sre-canary: {title: "Google SRE Workbook: Canarying Releases", url: "https://sre.google/workbook/canarying-releases/", kind: official}
+argo-rollouts: {title: "Argo Rollouts", url: "https://argoproj.github.io/argo-rollouts/", kind: official}
+azure-sidecar: {title: "Azure Architecture Center: Sidecar pattern", url: "https://learn.microsoft.com/en-us/azure/architecture/patterns/sidecar", kind: official}
+istio-ambient: {title: "Istio: Ambient mode overview", url: "https://istio.io/latest/docs/ambient/overview/", kind: official}
+linkerd: {title: "Linkerd: Overview", url: "https://linkerd.io/2/overview/", kind: official}

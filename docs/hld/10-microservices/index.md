@@ -10,6 +10,10 @@ refs: [monofirst, bc, azure-patterns, saga-ms]
 ---
 # Service boundaries and decomposition
 
+
+!!! tip "Deep dive"
+    Database per service, cross-service queries, the strangler fig and expand-and-contract migrations, sidecars and meshes, and canary analysis: [Foundations: Microservice data patterns](../00-foundations/18-microservice-data-patterns/index.md).
+
 ## Why split a system
 
 Microservices solve an **organizational** problem: many teams want to release independently. Technical reasons exist too (different scaling, fault isolation, different technology), but they are often weaker than assumed. If one team owns everything, you pay the price without receiving the benefit.
