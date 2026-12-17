@@ -1,2 +1,8 @@
 {% extends "base.html" %}
 {% block announce %}{% endblock %}
+{% block extrahead %}
+  {{ super() }}
+  {% if config.extra.reader %}
+  <script id="df-reader-config" type="application/json">{{ config.extra.reader | tojson }}</script>
+  {% endif %}
+{% endblock %}

@@ -51,6 +51,9 @@ jobs:
       - name: Render every Mermaid diagram
         run: python tools/check_diagrams.py
 
+      - name: Read pages aloud with a simulated voice (page reader)
+        run: python tools/check_reader.py
+
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5

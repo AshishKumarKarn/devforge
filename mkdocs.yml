@@ -40,10 +40,36 @@ plugins:
 hooks:
   - hooks/devforge.py
 
-extra_css: [assets/css/devforge.css]
-extra_javascript: [assets/js/devforge.js]
+extra_css: [assets/css/devforge.css, assets/css/reader.css]
+extra_javascript: [assets/js/devforge.js, assets/js/reader.js]
 extra:
   generator: false
+  # Page reader (docs/assets/js/reader.js). Everything here is data; no code change needed.
+  #   languages: code, label, accents (BCP 47 code + label; add a dialect or accent as one
+  #     more entry), and optionally script: a regex for the language's writing system, so
+  #     text written in it is spoken with this language's voice whatever is selected.
+  #   voice_genders: browsers do not report a voice's gender, so it is inferred from the
+  #     voice name. Add names as you meet new voices (macOS, Windows, Edge, Chrome, Android).
+  reader:
+    languages:
+      - code: en
+        label: English
+        accents:
+          - {code: en-IN, label: Indian}
+          - {code: en-GB, label: British}
+          - {code: en-US, label: American}
+          - {code: en-AU, label: Australian}
+      - code: hi
+        label: "हिन्दी (Hindi)"
+        script: "[\\u0900-\\u097F]"
+        accents:
+          - {code: hi-IN, label: India}
+    voice_genders:
+      female: [Veena, Isha, Lekha, Heera, Kalpana, Neerja, Swara, Samantha, Karen, Moira, Tessa, Fiona,
+               Victoria, Zira, Hazel, Susan, Aria, Jenny, Sonia, Libby, Natasha, "Google US English",
+               "Google हिन्दी"]
+      male: [Rishi, Ravi, Hemant, Prabhat, Madhur, Daniel, Alex, Fred, Arthur, Aaron, Gordon, David,
+             Mark, George, Guy, Ryan, William]
 
 markdown_extensions:
   - admonition

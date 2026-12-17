@@ -45,6 +45,9 @@ Plot heap use **after** old collections:
 
 ```mermaid
 xychart-beta
+    %% narration: Chart of heap used after each marking cycle over 8 hours, in megabytes.
+    %% narration: The healthy service stays flat at around 1,400 to 1,520 megabytes.
+    %% narration: The leaking service rises steadily from 1,400 to 3,850 megabytes, about 350 more every hour.
     title "Heap after marking cycles (MB)"
     x-axis "hours" [1, 2, 3, 4, 5, 6, 7, 8]
     y-axis "MB" 0 --> 4000

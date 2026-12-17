@@ -1,0 +1,61 @@
+# Spoken descriptions of image diagrams for the page reader, keyed by file name under
+# docs/assets/diagrams/. Images without an entry are read from their alt text.
+# Mermaid diagrams are narrated automatically; override one with "%% narration:" lines.
+bathtub-curve.svg: >-
+  The bathtub curve. The upper chart plots failure rate against age. Early in life the failure
+  rate is high and falls quickly: infant mortality. In the long middle period, useful life, it is
+  low and constant, with random failures. At the end it rises again: wear-out.
+  The lower chart shows the chance that a component has failed by time t during its useful life,
+  1 minus e to the power of minus t over MTTF. With a mean time to failure of 4 years, about half
+  have failed by year 3 and most by year 10. With a mean time to failure of 10 years, the curve
+  rises more slowly, passing 50 percent at about year 7.
+bplus-tree.svg: >-
+  A B plus tree with three levels. The root page holds the keys 40 and 80 and points to three inner
+  pages. The left inner page holds 15 and 27, the middle one 55 and 68, the right one 90 and 97.
+  The leaf pages at the bottom hold the keys in sorted order, 3 and 9, 15 and 21, 27 and 33, 40 and
+  48, 55 and 61, 68 and 75, 80 and 86, and so on. Leaves hold the row data or row pointers and are
+  linked to their neighbours, so a range scan walks sideways along the leaves without going back to
+  the root. Real pages hold hundreds of keys.
+g1-regions.svg: >-
+  The G1 heap divided into a grid of equal-sized regions. Each region has one role at a time: eden
+  for new objects, survivor, old, humongous for very large objects that span several contiguous
+  regions, or free. The roles are scattered across the grid rather than in fixed areas, so G1 can
+  collect whichever regions hold the most garbage.
+generational-heap.svg: >-
+  The generational heap. On the left, the young generation: eden, where new objects are allocated
+  one thread-local buffer at a time, and two survivor spaces, S0 holding objects and S1 empty.
+  Step 1: at a young collection, surviving objects are copied to the other survivor space and their
+  age increases by one. Step 2: objects that reach the age threshold are promoted to the old
+  generation on the right, which holds long-lived objects. A card table marks each 512 bytes of the
+  old generation when a reference is stored there, so young collections can find old-to-young
+  references without scanning the whole old generation.
+hash-ring.svg: >-
+  A consistent hash ring with three nodes, A, B and C, and five keys, k1 to k5, placed around the
+  circle. Each key belongs to the next node clockwise: k1 and k2 belong to B, k3 belongs to C, and
+  k4 and k5 belong to A. If B fails, only B's arc changes owner: k1 and k2 move to C, while k3, k4
+  and k5 stay where they are. With virtual nodes, B would appear on the ring many times, so its keys
+  would spread over A and C instead of all moving to C.
+hashmap-structure.svg: >-
+  The internal structure of a Java HashMap. A table array of length 64, with slots numbered 0 to 63;
+  most slots are empty, null. One slot holds a linked list of nodes, for example a node with hash 65,
+  key K1, value V1, followed by a node with hash 129, key K2, value V2, because both hashes land in
+  the same slot. A bucket stays a linked list while it has 8 or fewer nodes; when it grows beyond 8,
+  and the table is large enough, it is converted into a red-black tree.
+jvm-architecture.svg: >-
+  The architecture of the Java virtual machine. At the top, the class loading subsystem: loading by
+  the bootstrap, platform and application class loaders, then linking, which verifies, prepares and
+  resolves, then initialization, which runs static initializers once, under a lock. In the middle,
+  the runtime data areas. Shared by all threads: the heap, holding objects, arrays, pooled strings
+  and class mirrors with static fields; metaspace, in native memory, holding class metadata and
+  constant pools; and the code cache, holding compiled methods. One set per thread: the program
+  counter, the JVM stack of frames with local variables and an operand stack, and the native method
+  stack. At the bottom, the execution engine: the interpreter, which runs code at once and collects
+  profiles, the C1 and C2 just-in-time compilers for hot methods, and the garbage collector. Beside
+  it, the native interface: JNI and the foreign function and memory API.
+kafka-topic.svg: >-
+  A Kafka topic named orders with three partitions and replication factor 3. Partition 0 holds
+  offsets 0 to 6, partition 1 offsets 0 to 4, partition 2 offsets 0 to 5; new records are appended
+  at the end of each partition. A consumer group named billing has two consumers: consumer 1 reads
+  partitions 0 and 1, consumer 2 reads partition 2. Each partition is replicated on three brokers,
+  with a different leader for each: broker 1 leads partition 0, broker 2 leads partition 1, and
+  broker 3 leads partition 2. The other copies are followers.

@@ -1,0 +1,220 @@
+#!/usr/bin/env python3
+"""Exercise the page reader (docs/assets/js/reader.js) in headless Chrome against the built site.
+
+Headless Chrome has no speech voices, so the test replaces speechSynthesis with a recording
+fake that has one English and one Hindi voice. It checks that the bar is mounted, what is read
+(no diagrams or code, closed answers skipped), that every sentence is spoken in order with the
+chosen speed and volume, that Devanagari text uses the Hindi voice, that the block and word
+highlights and auto-scroll happen, and that the reader finishes cleanly.
+
+Run after `mkdocs build`:  python tools/check_reader.py
+"""
+import functools, html, http.server, json, os, pathlib, re, shutil, subprocess, sys, tempfile, threading
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SITE = ROOT / "site"
+CHROME = os.environ.get("CHROME") or next((c for c in (
+    shutil.which("google-chrome"), shutil.which("chromium"), shutil.which("chromium-browser"),
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome") if c and pathlib.Path(c).exists()), None)
+PAGES = [
+    "hld/00-foundations/17-networking-for-designers/04-real-time-communication/index.html",
+    "hld/00-foundations/11-transactions/01-isolation-anomalies/index.html",
+    "core-java/index.html",
+]
+
+MOCK = r"""<script>
+(function () {
+  var voices = [
+    {name: "Rishi", lang: "en-IN", localService: true, default: true, voiceURI: "rishi"},
+    {name: "Veena", lang: "en-IN", localService: true, default: false, voiceURI: "veena"},
+    {name: "Daniel", lang: "en-GB", localService: true, default: false, voiceURI: "daniel"},
+    {name: "Lekha", lang: "hi-IN", localService: true, default: false, voiceURI: "lekha"}];
+  window.__auto = false;            // false: utterances wait, so the controls can be tested step by step
+  var pending = [];
+  window.__spoken = []; window.__wordHighlights = 0; window.__maxScroll = 0;
+  // record where the reader asks to scroll (smooth scrolling cannot finish in 5 ms sentences)
+  var scrollTo = window.scrollTo.bind(window);
+  window.scrollTo = function (o) {
+    if (o && typeof o.top === "number") window.__maxScroll = Math.max(window.__maxScroll, o.top);
+    return scrollTo(o);
+  };
+  var fake = {
+    speaking: false, pending: false, paused: false,
+    getVoices: function () { return voices; },
+    speak: function (u) {
+      window.__spoken.push({text: u.text, lang: u.lang, voice: u.voice && u.voice.name, rate: u.rate, volume: u.volume});
+      if (!window.__auto) return;
+      pending.push(setTimeout(function () {
+        var first = u.text.search(/\S/);
+        if (u.onboundary && first >= 0) {
+          var len = (u.text.slice(first).match(/^\S+/) || [""])[0].length;
+          u.onboundary({name: "word", charIndex: first, charLength: len});
+          if (window.CSS && CSS.highlights && CSS.highlights.has("df-reader-word")) window.__wordHighlights++;
+        }
+        if (u.onend) u.onend({});
+      }, 5));
+    },
+    cancel: function () { pending.forEach(clearTimeout); pending = []; },
+    pause: function () {}, resume: function () {},
+    addEventListener: function () {}, removeEventListener: function () {}
+  };
+  Object.defineProperty(window, "speechSynthesis", {value: fake, configurable: true});
+  // real utterances only accept real voice objects, so the test uses a plain stand-in
+  window.SpeechSynthesisUtterance = function (text) {
+    this.text = text; this.lang = ""; this.voice = null; this.rate = 1; this.volume = 1; this.pitch = 1;
+  };
+  localStorage.setItem("df-reader", JSON.stringify({rate: 1.5, volume: 0.4, lang: "en", gender: "male"}));
+})();
+</script>"""
+
+PROBE = r"""<script>
+(function () {
+  function done(result) {
+    var pre = document.createElement("pre"); pre.id = "df-test-result";
+    pre.textContent = JSON.stringify(result); document.body.appendChild(pre);
+  }
+  function last() { return window.__spoken[window.__spoken.length - 1] || {}; }
+  setTimeout(function () {
+    var article = document.querySelector(".md-content article");
+    var hindi = document.createElement("p");
+    hindi.textContent = "यह पंक्ति हिन्दी में है।";
+    article.appendChild(hindi);
+    var bar = article.querySelector(".df-reader");
+    if (!bar) return done({error: "reader bar not mounted"});
+    var segments = window.dfReader.segments();
+    var q = function (a) { return bar.querySelector('[data-reader="' + a + '"]'); };
+    var set = function (a, v) { var el = q(a); el.value = v; el.dispatchEvent(new Event("change", {bubbles: true})); };
+    var st = function () { return window.dfReader.state(); };
+    var steps = {};
+    window.scrollTo(0, 0);
+
+    // controls, step by step (utterances do not end on their own yet)
+    q("toggle").click();
+    steps.started = st().status;
+    steps.firstVoice = last().voice;                       // saved preference: male, Indian English
+    q("play").click();  steps.paused = st().status + "|" + q("play").getAttribute("aria-label");
+    var at = st().seg;
+    q("play").click();  steps.resumed = st().status + "|" + (st().seg === at);
+    q("next").click();  steps.next = st().seg === at + 1;
+    window.scrollTo(0, 2000);
+    q("restart").click(); steps.restart = st().status + "|" + st().seg;
+    set("accent", "en-GB"); steps.british = last().voice;
+    set("accent", "en-IN");
+    set("gender", "female"); steps.female = last().voice;
+    q("stop").click();  steps.stopped = st().status + "|" + document.querySelectorAll(".df-reading").length;
+
+    // full read from the top with the female voice
+    window.__spoken.length = 0; window.__auto = true;
+    window.scrollTo(0, 0);
+    q("restart").click();
+    var started = Date.now();
+    (function wait() {
+      var status = bar.querySelector(".df-reader__status").textContent;
+      if (status === "Finished" || Date.now() - started > 120000) {
+        done({
+          status: status, segments: segments, spoken: window.__spoken, steps: steps,
+          highlightedLeft: document.querySelectorAll(".df-reading").length,
+          wordHighlights: window.__wordHighlights, maxScroll: window.__maxScroll,
+          voiceOptions: q("voice").querySelectorAll("option").length,
+          panelOpen: !bar.querySelector(".df-reader__panel").hidden
+        });
+      } else setTimeout(wait, 50);
+    })();
+  }, 300);
+})();
+</script>"""
+
+
+def run_page(rel, port, tmp):
+    page = SITE / rel
+    src = page.read_text("utf-8")
+    test = page.with_name("__reader_test__.html")
+    test.write_text(src.replace("<head>", "<head>" + MOCK, 1).replace("</body>", PROBE + "</body>", 1), "utf-8")
+    try:
+        url = f"http://127.0.0.1:{port}/{test.relative_to(SITE).as_posix()}"
+        out = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox", f"--user-data-dir={tmp}/p",
+                              "--window-size=1280,900", "--virtual-time-budget=300000", "--dump-dom", url],
+                             capture_output=True, text=True, timeout=300).stdout
+    finally:
+        test.unlink()
+    m = re.search(r'<pre id="df-test-result">(.*?)</pre>', out, re.S)
+    return json.loads(html.unescape(m.group(1))) if m else {"error": "no result from browser"}
+
+
+def check(rel, r):
+    errors = []
+    if "error" in r:
+        return [r["error"]]
+    joined = " ".join(r["segments"])
+    for banned in ("sequenceDiagram", "participant ", "import java", "public class", "flowchart"):
+        if banned in joined:
+            errors.append(f"diagram or code text was read: {banned!r}")
+    if not r["segments"]:
+        errors.append("nothing to read")
+    spoken = r["spoken"]
+    if r["status"] != "Finished":
+        errors.append(f"did not finish, status {r['status']!r}")
+    if not spoken:
+        errors.append("nothing was spoken")
+    if any(abs(s["rate"] - 1.5) > 1e-6 or abs(s["volume"] - 0.4) > 1e-6 for s in spoken):
+        errors.append("saved speed or volume not applied")
+    text = "".join(s["text"] for s in spoken)
+    if re.sub(r"\s+", "", text) != re.sub(r"\s+", "", "".join(r["segments"])):
+        errors.append("spoken text does not match the readable text in order")
+    hindi = [s for s in spoken if re.search("[\u0900-\u097F]", s["text"])]
+    if not hindi or any(s["voice"] != "Lekha" for s in hindi):
+        errors.append("Devanagari text was not spoken with the Hindi voice")
+    if any(s["voice"] != "Veena" for s in spoken if s not in hindi):
+        errors.append("English text was not spoken with the chosen female Indian English voice")
+    expected = {"started": "playing", "firstVoice": "Rishi", "paused": "paused|Resume", "resumed": "playing|true",
+                "next": True, "restart": "playing|0", "british": "Daniel", "female": "Veena", "stopped": "idle|0"}
+    for k, v in expected.items():
+        got = r["steps"].get(k)
+        if str(got) != str(v):
+            errors.append(f"control step {k}: expected {v!r}, got {got!r}")
+    diagrams = [s for s in r["segments"] if s.startswith("Diagram.")]
+    if "df-mermaid" in (SITE / rel).read_text("utf-8") and not diagrams:
+        errors.append("diagrams were not narrated")
+    if any(s == "Diagram." or not s.endswith("End of diagram.") for s in diagrams):
+        errors.append("a diagram has an empty or truncated narration")
+    if r["highlightedLeft"]:
+        errors.append("block highlight left behind after finishing")
+    specials = [" ".join(s.split()) for s in r["segments"] if s.startswith(("Diagram.", "Image.", "Code example"))]
+    on_screen = [s for s in spoken if not any(" ".join(s["text"].split()) in x for x in specials)]
+    if r["wordHighlights"] < len(on_screen) * 0.9:
+        errors.append(f"word highlight set for only {r['wordHighlights']} of {len(on_screen)} on-screen sentences")
+    if r["maxScroll"] <= 0:
+        errors.append("page did not scroll while reading")
+    if r["voiceOptions"] < 1 or not r["panelOpen"]:
+        errors.append("controls not rendered")
+    return errors
+
+
+def main():
+    if not CHROME:
+        sys.exit("Chrome or Chromium not found; set CHROME=/path/to/browser")
+    if not (SITE / PAGES[0]).exists():
+        sys.exit("site/ not built; run mkdocs build first")
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(SITE))
+    handler.log_message = lambda *a: None
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    failures = 0
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            for rel in PAGES:
+                r = run_page(rel, server.server_address[1], tmp)
+                errors = check(rel, r)
+                failures += bool(errors)
+                n = len(r.get("spoken", []))
+                print(("FAIL " if errors else "ok   ") + f"{rel}: {len(r.get('segments', []))} blocks, {n} sentences spoken")
+                for e in errors:
+                    print("     " + e)
+    finally:
+        server.shutdown()
+    print(f"{len(PAGES)} pages checked, {failures} failures")
+    sys.exit(1 if failures else 0)
+
+
+if __name__ == "__main__":
+    main()

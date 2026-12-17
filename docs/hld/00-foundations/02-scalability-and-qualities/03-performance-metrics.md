@@ -64,6 +64,9 @@ Response times form a distribution with a long tail. The average hides it.
 
 ```mermaid
 xychart-beta
+    %% narration: Chart of response time against utilisation for one server with a 10 millisecond service time.
+    %% narration: Response time is 11 milliseconds at 10 percent utilisation, 20 at 50 percent and 33 at 70 percent.
+    %% narration: Then it climbs steeply: 50 at 80 percent, 100 at 90 percent and 200 at 95 percent, so queues explode as utilisation approaches 100 percent.
     title "Response time versus utilisation (single server, service time 10 ms)"
     x-axis "utilisation %" [10, 30, 50, 70, 80, 90, 95]
     y-axis "response time ms" 0 --> 210

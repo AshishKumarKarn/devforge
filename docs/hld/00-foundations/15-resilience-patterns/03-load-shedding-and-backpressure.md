@@ -16,6 +16,10 @@ Retries and breakers protect the **caller**. The **server** needs its own protec
 
 ```mermaid
 xychart-beta
+    %% narration: Chart of useful throughput against offered load, both as a percentage of capacity.
+    %% narration: Both servers keep up until load reaches capacity, serving about 98 percent at 100 percent load.
+    %% narration: Beyond that, the server without load shedding collapses: 60 percent at 125 percent load, 25 at 150, and 5 at 200.
+    %% narration: The server that sheds load stays near capacity: 97, 96 and 95 percent at the same loads.
     title "Goodput under overload: with and without shedding"
     x-axis "offered load (% of capacity)" [50, 75, 100, 125, 150, 200]
     y-axis "useful throughput (% of capacity)" 0 --> 110

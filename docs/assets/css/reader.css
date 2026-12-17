@@ -1,0 +1,51 @@
+/* DevForge page reader (docs/assets/js/reader.js) */
+.df-reader {
+  position: sticky; top: 2.6rem; z-index: 3;
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem;
+  margin: 0 0 1.2rem; padding: .35rem .5rem;
+  background: var(--df-surface, var(--md-default-bg-color));
+  border: 1px solid var(--df-line, var(--md-default-fg-color--lightest));
+  border-radius: var(--df-radius, 12px);
+  box-shadow: var(--md-shadow-z1);
+  font-size: .68rem;
+}
+.df-reader svg { width: 1.15em; height: 1.15em; fill: currentColor; flex: none; }
+.df-reader__listen, .df-reader__btn {
+  display: inline-flex; align-items: center; gap: .35rem; cursor: pointer;
+  color: var(--md-default-fg-color); background: transparent;
+  border: 1px solid transparent; border-radius: 8px; padding: .3rem .55rem; font: inherit;
+}
+.df-reader__listen { font-weight: 600; }
+.df-reader__listen:hover, .df-reader__btn:hover { border-color: var(--df-line, currentColor); }
+.df-reader__listen:focus-visible, .df-reader__btn:focus-visible,
+.df-reader select:focus-visible, .df-reader input:focus-visible { outline: 2px solid var(--md-accent-fg-color); outline-offset: 1px; }
+.df-reader--active .df-reader__listen { color: var(--md-accent-fg-color); }
+.df-reader__panel { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; flex: 1; }
+.df-reader__panel[hidden] { display: none; }
+.df-reader__group { display: inline-flex; gap: .1rem; }
+.df-reader__btn { padding: .3rem; }
+.df-reader__field { display: inline-flex; align-items: center; gap: .35rem; color: var(--df-soft, var(--md-default-fg-color--light)); }
+.df-reader select {
+  font: inherit; color: var(--md-default-fg-color); background: var(--df-surface-2, transparent);
+  border: 1px solid var(--df-line, currentColor); border-radius: 6px; padding: .15rem .3rem; max-width: 11rem;
+}
+.df-reader input[type="range"] { width: 6rem; accent-color: var(--md-accent-fg-color); }
+.df-reader__check input { accent-color: var(--md-accent-fg-color); }
+.df-reader__status { margin-left: auto; color: var(--df-soft, var(--md-default-fg-color--light)); font-variant-numeric: tabular-nums; }
+
+/* the block being read, and the word, where the voice reports word boundaries */
+.md-typeset .df-reading {
+  background: color-mix(in srgb, var(--md-accent-fg-color) 16%, transparent);
+  box-shadow: 0 0 0 .25rem color-mix(in srgb, var(--md-accent-fg-color) 16%, transparent);
+  border-radius: 4px; transition: background .2s, box-shadow .2s;
+}
+.md-typeset .df-mermaid.df-reading, .md-typeset .highlight.df-reading, .md-typeset img.df-reading {
+  background: transparent; box-shadow: 0 0 0 .2rem var(--md-accent-fg-color);
+}
+::highlight(df-reader-word) { background-color: color-mix(in srgb, var(--md-accent-fg-color) 45%, transparent); color: inherit; }
+
+@media screen and (max-width: 44.9375em) {
+  .df-reader { top: 2.4rem; }
+  .df-reader__status { flex-basis: 100%; margin-left: 0; }
+}
+@media print { .df-reader { display: none; } .md-typeset .df-reading { background: none; box-shadow: none; } }

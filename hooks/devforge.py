@@ -18,6 +18,11 @@ import yaml
 from mkdocs.exceptions import PluginError
 from mkdocs.structure.nav import Link
 
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from narrate import narrate  # noqa: E402  (spoken descriptions of diagrams for the page reader)
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 COURSES = yaml.safe_load((ROOT / "data/courses.yml").read_text("utf-8"))
 REFS = yaml.safe_load((ROOT / "data/references.yml").read_text("utf-8"))
@@ -233,3 +238,31 @@ def on_page_markdown(markdown, page, config, files):
     if meta.get("refs"):
         markdown += "\n" + _references(meta["refs"], page)
     return markdown
+
+
+# ---------------------------------------------------------------- page reader narrations
+
+MERMAID_DIV = re.compile(r'<div class="df-mermaid">(.*?)</div>', re.S)
+IMG = re.compile(r'<img\b([^>]*?)\bsrc="([^"]+)"([^>]*)>')
+IMAGE_NARRATIONS = yaml.safe_load((ROOT / "data/narrations.yml").read_text("utf-8")) or {}
+
+
+def _narration_attr(text):
+    return ' data-df-narration="' + html.escape(text, quote=True) + '"'
+
+
+def on_page_content(html_text, page, config, files):
+    """Adds spoken descriptions for the page reader: every Mermaid diagram, and images listed
+    in data/narrations.yml (other images are read from their alt text)."""
+    html_text = MERMAID_DIV.sub(
+        lambda m: '<div class="df-mermaid"' + _narration_attr(narrate(m.group(1))) + ">" + m.group(1) + "</div>",
+        html_text)
+
+    def image(m):
+        name = posixpath.basename(m.group(2))
+        text = IMAGE_NARRATIONS.get(name)
+        if not text or "data-df-narration" in m.group(0):
+            return m.group(0)
+        return "<img" + m.group(1) + 'src="' + m.group(2) + '"' + _narration_attr(" ".join(text.split())) + m.group(3) + ">"
+
+    return IMG.sub(image, html_text)

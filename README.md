@@ -19,10 +19,12 @@ by GitHub Actions. No proprietary tools are needed.
 ├── requirements.txt            pinned Python toolchain
 ├── data/
 │   ├── courses.yml             active and planned courses (drives landing page, roadmap, sidebar)
-│   └── references.yml          every external reference, keyed; lessons cite keys
+│   ├── references.yml          every external reference, keyed; lessons cite keys
+│   └── narrations.yml          spoken descriptions of the SVG diagrams, for the page reader
 ├── hooks/devforge.py           turns lesson front matter into meta bar, objectives,
 │                               prerequisites, related topics and references; expands
 │                               auto: nav entries and <!-- topic-map --> markers
+├── hooks/narrate.py            turns Mermaid source into a spoken description (page reader)
 ├── templates/topic.md          starting point for a new Foundations topic
 ├── overrides/                  Material theme overrides: home.html, planned.html, main.html
 ├── docs/
@@ -37,7 +39,8 @@ by GitHub Actions. No proprietary tools are needed.
 ├── tools/
 │   ├── SnippetCheck.java       compiles and runs Java snippets in the docs
 │   ├── check_diagrams.py       renders every Mermaid diagram in headless Chrome
-│   └── check_references.py     checks every reference URL and prints live titles
+│   ├── check_references.py     checks every reference URL and prints live titles
+│   └── check_reader.py         reads three pages with a simulated voice and checks the reader
 └── .github/workflows/deploy.yml  build, validate, deploy
 ```
 
@@ -59,6 +62,7 @@ mkdocs build --strict             # production build into site/, fails on any wa
 java tools/SnippetCheck.java [path-filter]      # e.g. core-java/07  (single-file source launch)
 python tools/check_diagrams.py [path-filter]     # set CHROME=/path/to/chrome if not found
 python tools/check_references.py [-v]            # network access required
+python tools/check_reader.py                     # after mkdocs build; needs Chrome
 ```
 
 `SnippetCheck` conventions inside Markdown:
@@ -112,6 +116,68 @@ list of the pages below its folder, with each page's title, `level` and `summary
 - **Reorder**: rename the prefixes. Update any links that point to renamed files (the strict build reports them).
 - **New references**: add a key to `data/references.yml`, then cite it in `refs:`.
 - The same `auto:` mechanism works for any other folder, so a future course can use it too.
+
+## Page reader
+
+Every page has a **Listen** bar above the title (`docs/assets/js/reader.js`, `docs/assets/css/reader.css`).
+It uses the browser's built-in speech (Web Speech API), so nothing is sent to a server and there is no cost.
+
+- Controls: play, pause, resume, restart from the top, stop, previous and next block; speed, volume,
+  language, accent, female or male voice, a specific voice, and auto-scroll. Settings are kept in the browser.
+- The block being read is highlighted and the page scrolls with it; the current word is highlighted
+  when the voice reports word positions (most local voices do; some online voices do not).
+- Code examples are announced by file name and skipped. Program output blocks are skipped.
+- **Diagrams are narrated.** At build time `hooks/narrate.py` turns each Mermaid diagram into
+  sentences ("Client to Server: GET /app.js. Server replies to Client: 200 app.js."), stored in a
+  `data-df-narration` attribute. When the generated text is not clear enough, write the narration
+  yourself; it replaces the generated one:
+
+  ````markdown
+  ```mermaid
+  xychart-beta
+      %% narration: Response time stays near 10 ms until about 70 percent utilisation,
+      %% narration: then doubles with every halving of the remaining headroom.
+      title "Response time versus utilisation"
+      ...
+  ```
+  ````
+
+- **Images** are read from `data/narrations.yml` (keyed by file name), or else their alt text.
+- Add `class="df-reader-skip"` to anything the reader should ignore.
+
+### Languages, accents and voices
+
+All of it is configuration in `mkdocs.yml` under `extra.reader`:
+
+```yaml
+reader:
+  languages:
+    - code: en
+      label: English
+      accents:
+        - {code: en-IN, label: Indian}
+        - {code: en-GB, label: British}
+    - code: hi
+      label: "हिन्दी (Hindi)"
+      script: "[\\u0900-\\u097F]"     # text in this script always uses a Hindi voice
+      accents:
+        - {code: hi-IN, label: India}
+  voice_genders:
+    female: [Veena, Lekha, Samantha]
+    male: [Rishi, Daniel]
+```
+
+- **A new language or dialect** is one more entry (for example `{code: ta, label: "தமிழ் (Tamil)",
+  script: "[\\u0B80-\\u0BFF]", accents: [{code: ta-IN, label: India}]}`), and **a new accent** is one more
+  line under `accents` (`{code: en-AU, label: Australian}`).
+- Browsers do not say whether a voice is female or male, so the reader infers it from the voice name.
+  When a voice shows without "female" or "male" in the voice list, add its name to `voice_genders`.
+- Voices come from the reader's device. If a language or accent has no voice installed, the reader
+  says so and uses the nearest one. On macOS: System Settings, Accessibility, Spoken Content,
+  System voice, Manage voices. On Windows: Settings, Time and language, Speech.
+- Choosing Hindi changes the *voice*, not the words: English text read by a Hindi voice is still
+  English, with a Hindi accent. Hindi content needs Hindi pages; when a page contains Devanagari,
+  that text is read with a Hindi voice automatically.
 
 ## Launching a planned course
 
@@ -168,3 +234,6 @@ For a custom domain, add `docs/CNAME` and configure the domain in **Settings →
 - Material for MkDocs announced end of life for May 2027, with Zensical as its successor.
   The site builds with pinned versions; plan a migration before then.
 - Progress and bookmarks live in one browser and are not synchronised.
+- The page reader depends on the voices installed on the reader's device and browser; generated
+  diagram narrations describe structure and can be clumsy for dense diagrams (override them with
+  `%% narration:` lines).
