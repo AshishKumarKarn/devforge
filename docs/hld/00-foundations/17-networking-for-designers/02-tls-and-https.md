@@ -50,6 +50,23 @@ Round trips before the first response byte (excluding DNS):
 
 At 150 ms intercontinental RTT, the difference between 4 and 2 round trips is 300 ms: one reason to terminate connections close to users at a [CDN](../04-building-blocks/08-cdn.md) or edge.
 
+A Java client restricted to TLS 1.3 that shows what was negotiated:
+
+```java
+SSLParameters tls = new SSLParameters();
+tls.setProtocols(new String[] {"TLSv1.3"});                  // refuse anything older
+
+HttpClient client = HttpClient.newBuilder()
+        .sslParameters(tls)
+        .connectTimeout(Duration.ofSeconds(2))
+        .build();
+
+HttpResponse<Void> res = client.send(HttpRequest.newBuilder(URI.create("https://api.example.com/health")).build(),
+        HttpResponse.BodyHandlers.discarding());
+res.sslSession().ifPresent(s -> System.out.println(s.getProtocol() + " " + s.getCipherSuite()));
+// TLSv1.3 TLS_AES_128_GCM_SHA256 (for example)
+```
+
 ## Certificates
 
 A **certificate** binds a public key to names (`api.example.com`, wildcards), signed by a **certificate authority**. Clients trust a set of root CAs; servers send their certificate plus **intermediate** certificates, forming a chain up to a trusted root. The client checks the signatures, the validity dates, the name, and (with varying strictness) revocation.

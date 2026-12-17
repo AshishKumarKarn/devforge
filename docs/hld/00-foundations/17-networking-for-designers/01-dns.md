@@ -61,6 +61,20 @@ DNS traditionally uses UDP on port 53 (TCP for large responses); DNS over HTTPS 
 
 **Before a migration**, lower the TTL well in advance (at least one old TTL earlier), switch, then raise it again. Remember that DNS changes never take effect instantly everywhere: some caches and long-lived connections keep using old addresses.
 
+The JVM caches lookups too. In OpenJDK, when the property is not set, successful lookups are cached for 30 seconds, but some base images and older configurations set it to cache forever. For services that follow DNS-based failover, set it explicitly:
+
+```java
+// at startup, before the first lookup (or in the java.security file)
+java.security.Security.setProperty("networkaddress.cache.ttl", "30");          // successful lookups
+java.security.Security.setProperty("networkaddress.cache.negative.ttl", "5");  // failed lookups
+
+for (InetAddress address : InetAddress.getAllByName("api.example.com")) {
+    System.out.println(address.getHostAddress());    // every A/AAAA record, as resolved through the OS
+}
+```
+
+Connection pools hold connections to old addresses after DNS changes, so also give pooled connections a **maximum lifetime** (minutes), so clients re-resolve eventually.
+
 ## DNS-based routing
 
 Authoritative DNS can return **different answers to different clients**:

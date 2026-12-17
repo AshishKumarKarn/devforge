@@ -20,7 +20,7 @@ import javax.tools.*;
  */
 public class SnippetCheck {
     static final Pattern BLOCK = Pattern.compile(
-        "^([ ]*)```java([^\\n]*)\\n(.*?)^\\1```[ ]*\\n(?:\\s*\\1```text title=\"Output\"[^\\n]*\\n(.*?)^\\1```)?",
+        "^([ ]*)```java(?!\\w)([^\\n]*)\\n(.*?)^\\1```[ ]*\\n(?:\\s*\\1```text title=\"Output\"[^\\n]*\\n(.*?)^\\1```)?",
         Pattern.MULTILINE | Pattern.DOTALL);
     static final JavaCompiler JAVAC = ToolProvider.getSystemJavaCompiler();
     static final String RELEASE = String.valueOf(Runtime.version().feature());

@@ -38,6 +38,65 @@ HTTP/3 (RFC 9114) runs over **QUIC** (RFC 9000), a transport built on UDP:
 - **Connection migration**: a connection is identified by a connection ID, not by the IP and port, so it survives a phone switching from Wi-Fi to mobile data.
 - Runs in user space, so it evolves faster than kernel TCP; costs more CPU, and some networks block or throttle UDP, so clients fall back to HTTP/2.
 
+## The same three requests, on the wire
+
+**HTTP/1.1** on one keep-alive connection: each request waits for the previous response.
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant S as Server
+    C->>S: TCP + TLS handshake
+    C->>S: GET /app.js
+    S-->>C: 200 app.js (whole body)
+    C->>S: GET /style.css
+    S-->>C: 200 style.css
+    C->>S: GET /logo.png
+    S-->>C: 200 logo.png
+    Note over C,S: three request-response round trips, in order
+```
+
+**HTTP/2**: all three requests go out at once as streams 1, 3 and 5 (client streams use odd numbers), and response frames from different streams are interleaved on the same connection.
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant S as Server
+    C->>S: TCP + TLS handshake, ALPN selects h2
+    C->>S: HEADERS stream 1 GET /app.js
+    C->>S: HEADERS stream 3 GET /style.css
+    C->>S: HEADERS stream 5 GET /logo.png
+    S-->>C: HEADERS stream 3 (200)
+    S-->>C: DATA stream 3 (style.css, END_STREAM)
+    S-->>C: HEADERS stream 1 (200)
+    S-->>C: DATA stream 5 (first part of logo.png)
+    S-->>C: DATA stream 1 (app.js, END_STREAM)
+    S-->>C: DATA stream 5 (rest of logo.png, END_STREAM)
+    Note over C,S: one round trip for all three, responses in any order
+```
+
+**HTTP/3** sends the same streams as independent QUIC streams over UDP, so a lost packet in stream 5 does not delay streams 1 and 3.
+
+With the JDK's `HttpClient`, HTTP/2 is negotiated through TLS ALPN, and asynchronous requests share one connection:
+
+```java
+HttpClient client = HttpClient.newBuilder()
+        .version(HttpClient.Version.HTTP_2)              // falls back to HTTP/1.1 if the server cannot do h2
+        .connectTimeout(Duration.ofSeconds(2))
+        .build();
+
+List<CompletableFuture<HttpResponse<String>>> responses = Stream.of("/app.js", "/style.css", "/logo.png")
+        .map(path -> HttpRequest.newBuilder(URI.create("https://static.example.com" + path))
+                .timeout(Duration.ofSeconds(5)).build())
+        .map(req -> client.sendAsync(req, HttpResponse.BodyHandlers.ofString()))   // multiplexed as streams
+        .toList();
+
+responses.forEach(f -> {
+    HttpResponse<String> r = f.join();
+    System.out.println(r.uri().getPath() + " " + r.statusCode() + " over " + r.version());   // HTTP_2
+});
+```
+
 ## Simulation: one lost packet
 
 Six resources of 10 packets each; one packet per millisecond on the link; 50 ms RTT. One packet in the last round, carrying the final part of resource 0, is lost and arrives one RTT late.

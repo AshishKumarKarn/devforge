@@ -31,6 +31,30 @@ refs: [rfc9110, grpc, graphql, rfc9457, owasp-api]
 - **Idempotency**: GET, PUT, DELETE are idempotent by definition; give POSTs an [idempotency key](../15-resilience-patterns/04-idempotency.md).
 - **Caching**: `Cache-Control` and `ETag` on reads; conditional updates with `If-Match` prevent lost updates.
 
+A well-behaved REST client call combines several of these: a timeout, an idempotency key reused across retries, and respect for `Retry-After`:
+
+```java
+String idempotencyKey = UUID.randomUUID().toString();        // one key for every attempt of this payment
+HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.example.com/v1/payments"))
+        .timeout(Duration.ofSeconds(3))
+        .header("Content-Type", "application/json")
+        .header("Idempotency-Key", idempotencyKey)
+        .POST(HttpRequest.BodyPublishers.ofString("{\"orderId\":42,\"amount\":1250,\"currency\":\"INR\"}"))
+        .build();
+
+for (int attempt = 1; attempt <= 3; attempt++) {
+    HttpResponse<String> res = client.send(request, HttpResponse.BodyHandlers.ofString());
+    if (res.statusCode() == 201 || res.statusCode() == 200) return parsePayment(res.body());
+    if (res.statusCode() == 429 || res.statusCode() == 503) {
+        long wait = res.headers().firstValue("Retry-After").map(Long::parseLong).orElse(1L << attempt);
+        Thread.sleep(Duration.ofSeconds(wait));
+        continue;
+    }
+    throw new ApiException(res.statusCode(), res.body());      // 4xx: a Problem Details body, do not retry
+}
+throw new ApiException(503, "payments unavailable after 3 attempts");
+```
+
 ### Pagination
 
 | Style | Example | Pros | Cons |

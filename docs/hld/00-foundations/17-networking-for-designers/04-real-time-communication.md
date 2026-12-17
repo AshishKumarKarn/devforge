@@ -49,6 +49,243 @@ sequenceDiagram
 
 Over HTTP/1.1, browsers allow only about **6 connections per domain**, which also limits SSE streams across tabs; over HTTP/2 this limit does not bite.
 
+## Each mechanism, step by step
+
+### Short polling
+
+The client asks on a fixed interval. Use `ETag` and `If-None-Match` so unchanged answers cost a `304` with no body.
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant S as Server
+    C->>S: GET /orders/42/status
+    S-->>C: 200 status=PLACED, ETag "v1"
+    Note over C: wait 5 s
+    C->>S: GET /orders/42/status, If-None-Match "v1"
+    S-->>C: 304 Not Modified (no body)
+    Note over C: wait 5 s
+    C->>S: GET /orders/42/status, If-None-Match "v1"
+    S-->>C: 200 status=SHIPPED, ETag "v2"
+```
+
+```java
+// short polling with conditional requests (HttpClient, ScheduledExecutorService)
+String[] etag = {null};
+scheduler.scheduleWithFixedDelay(() -> {
+    HttpRequest.Builder req = HttpRequest.newBuilder(URI.create("https://api.example.com/orders/42/status"))
+            .timeout(Duration.ofSeconds(3));
+    if (etag[0] != null) req.header("If-None-Match", etag[0]);
+    try {
+        HttpResponse<String> res = client.send(req.build(), HttpResponse.BodyHandlers.ofString());
+        if (res.statusCode() == 200) {
+            etag[0] = res.headers().firstValue("ETag").orElse(null);
+            render(res.body());
+        }                                            // 304: nothing changed
+    } catch (Exception e) {
+        log.warn("poll failed, will retry on the next tick", e);
+    }
+}, 0, 5, TimeUnit.SECONDS);
+```
+
+### Long polling
+
+The server **holds** the request until there is news or a timeout (typically 20 to 30 seconds, below proxy idle timeouts); the client immediately polls again. The client passes the last version it has, so nothing is missed between polls.
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant S as Server
+    C->>S: GET /events?after=17 (held open)
+    Note over S: nothing new yet, request waits
+    S-->>C: 200 event 18 (as soon as it happens)
+    C->>S: GET /events?after=18 (held open)
+    Note over S: no event within 25 s
+    S-->>C: 204 No Content (timeout)
+    C->>S: GET /events?after=18 (held open)
+```
+
+The program below runs a long-polling server and client in one process: the first poll is held until an event is published 300 ms later; the second poll finds nothing and times out with 204.
+
+```java title="LongPollDemo.java"
+import com.sun.net.httpserver.HttpServer;
+import java.net.InetSocketAddress;
+import java.net.URI;
+import java.net.http.*;
+import java.nio.charset.StandardCharsets;
+import java.util.*;
+import java.util.concurrent.*;
+
+public class LongPollDemo {
+    static final List<String> events = new CopyOnWriteArrayList<>();
+    static final Object signal = new Object();
+
+    public static void main(String[] args) throws Exception {
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.setExecutor(Executors.newVirtualThreadPerTaskExecutor());
+        server.createContext("/events", exchange -> {
+            int after = Integer.parseInt(exchange.getRequestURI().getQuery().split("=")[1]);
+            long deadline = System.currentTimeMillis() + 1_000;             // hold for up to 1 s (25 s in production)
+            synchronized (signal) {
+                while (events.size() <= after && System.currentTimeMillis() < deadline) {
+                    try { signal.wait(Math.max(1, deadline - System.currentTimeMillis())); }
+                    catch (InterruptedException e) { Thread.currentThread().interrupt(); break; }
+                }
+            }
+            if (events.size() > after) {
+                byte[] body = (after + 1 + ":" + events.get(after)).getBytes(StandardCharsets.UTF_8);
+                exchange.sendResponseHeaders(200, body.length);
+                exchange.getResponseBody().write(body);
+            } else exchange.sendResponseHeaders(204, -1);                   // timeout: nothing new
+            exchange.close();
+        });
+        server.start();
+        String base = "http://127.0.0.1:" + server.getAddress().getPort() + "/events?after=";
+
+        Thread.ofVirtual().start(() -> {                                     // an event happens 300 ms from now
+            try { Thread.sleep(300); } catch (InterruptedException ignored) { }
+            synchronized (signal) { events.add("order shipped"); signal.notifyAll(); }
+        });
+
+        try (HttpClient client = HttpClient.newHttpClient()) {
+            int lastSeen = 0;
+            for (int poll = 1; poll <= 2; poll++) {
+                HttpResponse<String> res = client.send(HttpRequest.newBuilder(URI.create(base + lastSeen)).build(),
+                        HttpResponse.BodyHandlers.ofString());
+                if (res.statusCode() == 200) {
+                    lastSeen = Integer.parseInt(res.body().split(":")[0]);
+                    System.out.println("poll " + poll + ": 200, event " + res.body() + " (the request was held until it happened)");
+                } else {
+                    System.out.println("poll " + poll + ": " + res.statusCode() + ", no news before the hold timeout, poll again");
+                }
+            }
+        } finally {
+            server.stop(0);
+        }
+    }
+}
+```
+
+```text title="Output"
+poll 1: 200, event 1:order shipped (the request was held until it happened)
+poll 2: 204, no news before the hold timeout, poll again
+```
+
+### Server-sent events
+
+One long HTTP response whose body is a stream of events. The browser's `EventSource` parses it, reconnects automatically (after the `retry:` delay the server suggests) and sends `Last-Event-ID`.
+
+```mermaid
+sequenceDiagram
+    participant B as Browser (EventSource)
+    participant S as Server
+    B->>S: GET /orders/42/events, Accept: text/event-stream
+    S-->>B: 200, Content-Type: text/event-stream (response stays open)
+    S-->>B: id: 0, event: status, data: order placed
+    S-->>B: id: 1, event: status, data: payment captured
+    S-->>B: ": ping" comment every 15 s keeps proxies from closing it
+    Note over B,S: connection drops (deploy, network change)
+    B->>S: GET /orders/42/events, Last-Event-ID: 1 (after the retry delay)
+    S-->>B: 200, replays from id 2
+    S-->>B: id: 2, event: status, data: order shipped
+```
+
+On the wire, each event is a few `field: value` lines ended by a blank line:
+
+```text
+retry: 3000
+
+id: 2
+event: status
+data: {"orderId": 42, "status": "SHIPPED"}
+
+: ping
+
+```
+
+In the browser:
+
+```js
+const source = new EventSource("/orders/42/events");      // reconnects by itself, sends Last-Event-ID
+source.addEventListener("status", (e) => render(JSON.parse(e.data)));
+source.onerror = () => showBanner("Reconnecting...");
+```
+
+### WebSockets
+
+The connection starts as an HTTP/1.1 request asking to **upgrade**; after `101 Switching Protocols`, both sides exchange framed messages over the same TCP connection until one sends a close frame.
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant S as Server
+    C->>S: GET /chat, Upgrade: websocket, Connection: Upgrade, Sec-WebSocket-Key: dGhl...
+    S-->>C: 101 Switching Protocols, Sec-WebSocket-Accept: s3pP...
+    Note over C,S: no more HTTP, only WebSocket frames
+    C->>S: text frame: join room 7
+    S-->>C: text frame: Asha joined
+    S-->>C: text frame: message from Ravi
+    S->>C: ping frame
+    C-->>S: pong frame
+    C->>S: close frame (1000 normal closure)
+    S-->>C: close frame
+```
+
+The server proves it understood the WebSocket handshake by hashing the client's key with a fixed GUID from RFC 6455. This program reproduces the example from the RFC:
+
+```java title="WebSocketAccept.java"
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.util.Base64;
+
+public class WebSocketAccept {
+    static final String GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11";   // fixed by RFC 6455
+
+    public static void main(String[] args) throws Exception {
+        String key = "dGhlIHNhbXBsZSBub25jZQ==";                        // the sample key from the RFC
+        byte[] sha1 = MessageDigest.getInstance("SHA-1").digest((key + GUID).getBytes(StandardCharsets.US_ASCII));
+        System.out.println("Sec-WebSocket-Key:    " + key);
+        System.out.println("Sec-WebSocket-Accept: " + Base64.getEncoder().encodeToString(sha1));
+    }
+}
+```
+
+```text title="Output"
+Sec-WebSocket-Key:    dGhlIHNhbXBsZSBub25jZQ==
+Sec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=
+```
+
+A Java client with the JDK's built-in `java.net.http.WebSocket`:
+
+```java
+WebSocket ws = HttpClient.newHttpClient().newWebSocketBuilder()
+        .connectTimeout(Duration.ofSeconds(5))
+        .buildAsync(URI.create("wss://chat.example.com/rooms/7"), new WebSocket.Listener() {
+            @Override
+            public CompletionStage<?> onText(WebSocket webSocket, CharSequence data, boolean last) {
+                System.out.println("received: " + data);
+                webSocket.request(1);                        // backpressure: ask for the next message
+                return null;
+            }
+
+            @Override
+            public CompletionStage<?> onClose(WebSocket webSocket, int status, String reason) {
+                scheduleReconnectWithJitter();               // resume from the last message ID on reconnect
+                return null;
+            }
+        }).join();
+ws.sendText("{\"type\":\"join\",\"room\":7,\"lastSeen\":1042}", true);
+```
+
+And in the browser:
+
+```js
+const ws = new WebSocket("wss://chat.example.com/rooms/7");
+ws.onopen = () => ws.send(JSON.stringify({ type: "join", room: 7, lastSeen: 1042 }));
+ws.onmessage = (e) => render(JSON.parse(e.data));
+ws.onclose = () => setTimeout(connect, 1000 + Math.random() * 4000);   // jittered reconnect
+```
+
 ## Server-sent events in practice
 
 The format is plain text: lines `id:`, `event:`, `data:` and a blank line per event. If the connection drops, the browser's `EventSource` reconnects automatically and sends the last ID it received in a `Last-Event-ID` header, so the server can resume.
