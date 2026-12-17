@@ -2,7 +2,9 @@ site_name: DevForge
 site_description: The Personal Engineering Academy. Core Java and system design at senior engineering depth.
 # CI sets SITE_URL from the repository's Pages settings, so project subpaths need no manual edit.
 site_url: !ENV [SITE_URL, "http://127.0.0.1:8000/"]
-copyright: DevForge, a personal engineering knowledge base
+copyright: >-
+  DevForge, a personal engineering knowledge base ·
+  Developed by <a class="df-author" href="https://ashishkumarkarn.github.io/profile-and-blogs/" target="_blank" rel="noopener">Ashish Karn</a>
 
 theme:
   name: material

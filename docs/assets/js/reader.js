@@ -946,7 +946,8 @@
     hideHere();
     document.querySelectorAll(".df-reader").forEach(function (b) { b.remove(); });
     var root = document.querySelector(".md-content article");
-    if (!root || document.querySelector(".df-reader-off")) {
+    // no bar where there is nothing to read (the landing page keeps its content outside the article)
+    if (!root || document.querySelector(".df-reader-off") || !collectSegments(root).length) {
       state = null;
       if (fab) fab.hidden = true;
       return;
