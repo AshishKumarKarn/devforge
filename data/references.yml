@@ -312,3 +312,39 @@ spark-rdd: {title: "Resilient Distributed Datasets (NSDI 2012)", url: "https://w
 cypher: {title: "Neo4j Cypher manual: Introduction", url: "https://neo4j.com/docs/cypher-manual/current/introduction/", kind: official}
 mongo-balancer: {title: "MongoDB: Sharded cluster balancer", url: "https://www.mongodb.com/docs/manual/core/sharding-balancer-administration/", kind: official}
 crdb-distribution: {title: "CockroachDB: Distribution layer (ranges and splits)", url: "https://www.cockroachlabs.com/docs/stable/architecture/distribution-layer", kind: official}
+# --- Resilience, data structures at scale, building blocks ---
+fowler-cb: {title: "Martin Fowler: CircuitBreaker", url: "https://martinfowler.com/bliki/CircuitBreaker.html", kind: article}
+aws-idem: {title: "Amazon Builders' Library: Making retries safe with idempotent APIs", url: "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/", kind: official}
+idem-header: {title: "IETF draft: The Idempotency-Key HTTP Header Field", url: "https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/", kind: official}
+reactive-streams: {title: "Reactive Streams specification", url: "https://www.reactive-streams.org/", kind: official}
+hll-google: {title: "Heule, Nunkesser, Hall: HyperLogLog in Practice (EDBT 2013)", url: "https://research.google/pubs/hyperloglog-in-practice-algorithmic-engineering-of-a-state-of-the-art-cardinality-estimation-algorithm/", kind: paper}
+count-min: {title: "Cormode & Muthukrishnan: An Improved Data Stream Summary, the Count-Min Sketch and its Applications (Journal of Algorithms, 2005)", url: "https://doi.org/10.1016/j.jalgor.2003.12.001", kind: paper}
+redis-cms: {title: "Redis docs: Count-min sketch", url: "https://redis.io/docs/latest/develop/data-types/probabilistic/count-min-sketch/", kind: official}
+redis-topk: {title: "Redis docs: Top-K", url: "https://redis.io/docs/latest/develop/data-types/probabilistic/top-k/", kind: official}
+s2: {title: "S2 Geometry library", url: "https://s2geometry.io/", kind: official}
+geohash: {title: "Wikipedia: Geohash", url: "https://en.wikipedia.org/wiki/Geohash", kind: article}
+es-suggest: {title: "Elasticsearch: Suggesters (completion)", url: "https://www.elastic.co/guide/en/elasticsearch/reference/current/search-suggesters.html", kind: official}
+es-nrt: {title: "Elasticsearch: Near real-time search", url: "https://www.elastic.co/guide/en/elasticsearch/reference/current/near-real-time.html", kind: official}
+lucene: {title: "Apache Lucene Core", url: "https://lucene.apache.org/core/", kind: official}
+rfc9562: {title: "RFC 9562: Universally Unique IDentifiers (UUIDs), including UUIDv7", url: "https://www.rfc-editor.org/rfc/rfc9562", kind: official}
+snowflake: {title: "Twitter Snowflake (2010 release, ID layout in README)", url: "https://github.com/twitter-archive/snowflake/tree/snowflake-2010", kind: official}
+ulid: {title: "ULID specification", url: "https://github.com/ulid/spec", kind: official}
+chubby: {title: "Burrows: The Chubby lock service for loosely-coupled distributed systems (OSDI 2006)", url: "https://research.google/pubs/the-chubby-lock-service-for-loosely-coupled-distributed-systems/", kind: paper}
+zk-recipes: {title: "ZooKeeper recipes and solutions (3.9)", url: "https://zookeeper.apache.org/doc/r3.9.4/recipes.html", kind: official}
+etcd-api: {title: "etcd v3 API: leases, revisions and transactions", url: "https://etcd.io/docs/v3.5/learning/api/", kind: official}
+redis-set: {title: "Redis command: SET (NX, PX options)", url: "https://redis.io/docs/latest/commands/set/", kind: official}
+ms-apigw: {title: "microservices.io: API gateway pattern", url: "https://microservices.io/patterns/apigateway.html", kind: article}
+ms-csd: {title: "microservices.io: Client-side service discovery", url: "https://microservices.io/patterns/client-side-discovery.html", kind: article}
+ms-ssd: {title: "microservices.io: Server-side service discovery", url: "https://microservices.io/patterns/server-side-discovery.html", kind: article}
+k8s-svc: {title: "Kubernetes: Service", url: "https://kubernetes.io/docs/concepts/services-networking/service/", kind: official}
+k8s-gateway: {title: "Kubernetes: Gateway API", url: "https://kubernetes.io/docs/concepts/services-networking/gateway/", kind: official}
+envoy: {title: "Envoy: What is Envoy", url: "https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy", kind: official}
+aws-cdn: {title: "AWS: What is a CDN?", url: "https://aws.amazon.com/what-is/cdn/", kind: official}
+cloudfront: {title: "Amazon CloudFront developer guide: Introduction", url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html", kind: official}
+mdn-caching: {title: "MDN: HTTP caching", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching", kind: official}
+s3-consistency: {title: "Amazon S3 strong consistency", url: "https://aws.amazon.com/s3/consistency/", kind: official}
+s3-durability: {title: "Amazon S3: Data durability", url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html", kind: official}
+haystack: {title: "Finding a needle in Haystack: Facebook's photo storage (OSDI 2010)", url: "https://www.usenix.org/conference/osdi10/finding-needle-haystack-facebooks-photo-storage", kind: paper}
+k8s-cronjob: {title: "Kubernetes: CronJob", url: "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/", kind: official}
+pg-select: {title: "PostgreSQL: SELECT (locking clause, SKIP LOCKED)", url: "https://www.postgresql.org/docs/current/sql-select.html", kind: official}
+temporal: {title: "Temporal documentation: Workflows", url: "https://docs.temporal.io/workflows", kind: official}

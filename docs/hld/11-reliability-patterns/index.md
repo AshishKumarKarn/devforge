@@ -10,6 +10,10 @@ refs: [aws-retries, aws-jitter, aws-shed, sre-cascading, sre-overload, resilienc
 ---
 # Reliability patterns
 
+
+!!! tip "Deep dive"
+    Timeouts and retries with a jitter simulation, circuit breakers and bulkheads with a working breaker, load shedding and backpressure, and idempotency keys: [Foundations: Resilience patterns](../00-foundations/15-resilience-patterns/index.md).
+
 ## Why slowness is worse than failure
 
 A dependency that refuses connections costs you a millisecond. One that takes 30 s holds a thread, a connection and memory for 30 s. At 200 requests per second and 200 threads, your service stops after **one second**, although 95% of your functions do not need that dependency. Then your callers wait for you. That is a **cascading failure**.
