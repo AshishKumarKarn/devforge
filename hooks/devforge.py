@@ -40,6 +40,88 @@ def _lessons(files, slug):
             if f.src_uri.startswith(slug + "/") and f.src_uri != f"{slug}/index.md"]
 
 
+# --- Auto-generated navigation and topic maps -------------------------------------------
+# In mkdocs.yml, a nav entry whose value is "auto:<docs-relative folder>" expands into that
+# folder's pages: index.md first, then files and sub-folders sorted by name (use NN- prefixes).
+# Sub-folders become sections titled by their index.md heading. Names starting with "_" are skipped.
+# A page containing <!-- topic-map --> gets a generated list of every page below its folder.
+AUTO = "auto:"
+TOPIC_MAP = "<!-- topic-map -->"
+
+
+def _front(path):
+    m = FRONT.match(path.read_text("utf-8"))
+    return (yaml.safe_load(m.group(0).strip("-\n")) or {}) if m else {}
+
+
+def _title(path):
+    m = re.search(r"^# (.+)$", _body(path), re.M)
+    return m.group(1).strip() if m else path.stem.split("-", 1)[-1].replace("-", " ").capitalize()
+
+
+def _children(folder):
+    return sorted(p for p in folder.iterdir()
+                  if not p.name.startswith(("_", ".")) and p.name != "index.md"
+                  and (p.is_dir() or p.suffix == ".md"))
+
+
+def _auto_nav(folder, docs):
+    items = []
+    if (folder / "index.md").exists():
+        items.append((folder / "index.md").relative_to(docs).as_posix())
+    for p in _children(folder):
+        if p.is_dir():
+            items.append({_title(p / "index.md") if (p / "index.md").exists() else p.name: _auto_nav(p, docs)})
+        else:
+            items.append(p.relative_to(docs).as_posix())
+    return items
+
+
+def _expand(nav, docs):
+    if isinstance(nav, list):
+        return [_expand(i, docs) for i in nav]
+    if isinstance(nav, dict):
+        return {k: _expand(v, docs) for k, v in nav.items()}
+    if isinstance(nav, str) and nav.startswith(AUTO):
+        folder = docs / nav[len(AUTO):].strip("/")
+        if not folder.is_dir():
+            raise PluginError(f"nav: auto folder '{folder}' does not exist")
+        return _auto_nav(folder, docs)
+    return nav
+
+
+def on_config(config):
+    config["nav"] = _expand(config["nav"], pathlib.Path(config["docs_dir"]))
+    return config
+
+
+def _topic_map(page, root):
+    """Markdown list of every page below the folder of `page`, grouped by sub-folder."""
+    folder = pathlib.Path(page.file.abs_src_path).parent
+    base = posixpath.dirname(page.file.src_uri)
+
+    def link(p):
+        return posixpath.relpath(p.relative_to(root).as_posix(), base)
+
+    def rows(where):
+        out = []
+        for p in (c for c in _children(where) if c.is_file()):
+            meta = _front(p)
+            level = f" `{meta['level']}`" if meta.get("level") else ""
+            summary = f" — {meta['summary']}" if meta.get("summary") else ""
+            out.append(f"- [{_title(p)}]({link(p)}){level}{summary}")
+        return out
+
+    lines = rows(folder)
+    for sub in (c for c in _children(folder) if c.is_dir()):
+        idx = sub / "index.md"
+        lines += ["", f"### [{_title(idx)}]({link(idx)})" if idx.exists() else f"### {sub.name}", ""]
+        if idx.exists() and _front(idx).get("summary"):
+            lines += [_front(idx)["summary"], ""]
+        lines += rows(sub)
+    return "\n".join(lines) + "\n"
+
+
 def on_files(files, config):
     per_course, diagrams, questions = {}, 0, 0
     for course in COURSES["active"]:
@@ -139,6 +221,8 @@ def on_page_markdown(markdown, page, config, files):
         bar = (f'<div class="df-course-progress" data-course="{slug}" '
                f'data-total="{_stats["per_course"][slug]}"></div>')
         return re.sub(r"^(# .+)$", lambda m: m.group(1) + "\n\n" + bar, markdown, count=1, flags=re.M)
+    if TOPIC_MAP in markdown:
+        markdown = markdown.replace(TOPIC_MAP, _topic_map(page, pathlib.Path(config["docs_dir"])))
     if slug not in _stats.get("per_course", {}) or "/" not in src:
         return markdown
     head = _meta_bar(meta, markdown, page) + "\n\n" + _panel(meta, page, files)

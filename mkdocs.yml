@@ -144,6 +144,8 @@ nav:
           - core-java/16-exercises/projects.md
   - High-Level Design:
       - hld/index.md
+      # Generated from the folder: add a page by dropping NN-name.md into a group folder.
+      - "00. Foundations": auto:hld/00-foundations
       - "01. System design fundamentals":
           - hld/01-system-design-fundamentals/index.md
           - hld/01-system-design-fundamentals/estimation.md

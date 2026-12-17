@@ -7,7 +7,7 @@ by GitHub Actions. No proprietary tools are needed.
 | Course | Status | Content |
 |---|---|---|
 | Core Java Masterclass | active | 16 chapters, 51 lessons |
-| High-Level Design Masterclass | active | 16 chapters, 61 lessons including 24 system designs |
+| High-Level Design Masterclass | active | Foundations (10 groups, 35 concept pages) plus 16 chapters, 61 lessons including 24 system designs |
 | Quick Revision Academy | active | 22 standalone refreshers (11 Java, 11 HLD) |
 | 19 further courses | planned | listed on the roadmap only; no placeholder lessons |
 
@@ -21,12 +21,15 @@ by GitHub Actions. No proprietary tools are needed.
 │   ├── courses.yml             active and planned courses (drives landing page, roadmap, sidebar)
 │   └── references.yml          every external reference, keyed; lessons cite keys
 ├── hooks/devforge.py           turns lesson front matter into meta bar, objectives,
-│                               prerequisites, related topics and references
+│                               prerequisites, related topics and references; expands
+│                               auto: nav entries and <!-- topic-map --> markers
+├── templates/topic.md          starting point for a new Foundations topic
 ├── overrides/                  Material theme overrides: home.html, planned.html, main.html
 ├── docs/
 │   ├── index.md                landing page (layout in overrides/home.html)
 │   ├── core-java/              Core Java Masterclass
 │   ├── hld/                    High-Level Design Masterclass
+│   │   └── 00-foundations/     concept deep dives, one folder per group (auto-generated nav)
 │   ├── quick-revision/         Quick Revision Academy
 │   ├── planned/                roadmap page for planned courses
 │   ├── library.md              bookmarks and progress (stored in the browser)
@@ -88,6 +91,27 @@ two sections by hand. Unknown paths or reference keys fail the build. Interview 
 
 Add the page to `nav` in `mkdocs.yml`. Diagrams: Mermaid fences, or original SVG in `docs/assets/diagrams/`.
 Never hotlink external images.
+
+## Adding HLD Foundations topics (no configuration needed)
+
+`docs/hld/00-foundations/` is generated from its folder structure. In `mkdocs.yml` it is a single entry:
+
+```yaml
+- "00. Foundations": auto:hld/00-foundations
+```
+
+The hook expands any `auto:<folder>` nav value into that folder's pages: `index.md` first, then files and
+sub-folders sorted by name. Sub-folders become sidebar sections titled by their `index.md` heading. Names
+starting with `_` are ignored (useful for drafts). Any page containing `<!-- topic-map -->` gets a generated
+list of the pages below its folder, with each page's title, `level` and `summary` from front matter.
+
+- **New topic in an existing group**: copy `templates/topic.md` to
+  `docs/hld/00-foundations/<NN-group>/<NN-topic>.md`, fill it in, build. The `NN-` prefix sets the order.
+- **New group**: create `docs/hld/00-foundations/<NN-group>/index.md` with a `# Title`, a `summary:` in
+  front matter and `<!-- topic-map -->` in the body, then add topics to it.
+- **Reorder**: rename the prefixes. Update any links that point to renamed files (the strict build reports them).
+- **New references**: add a key to `data/references.yml`, then cite it in `refs:`.
+- The same `auto:` mechanism works for any other folder, so a future course can use it too.
 
 ## Launching a planned course
 

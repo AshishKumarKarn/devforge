@@ -260,3 +260,31 @@ bloom: {title: "Redis docs: Bloom filter", url: "https://redis.io/docs/latest/de
 hll: {title: "Redis docs: HyperLogLog", url: "https://redis.io/docs/latest/develop/data-types/probabilistic/hyperloglogs/", kind: official}
 kafka42: {title: "Apache Kafka 4.2.0 release announcement (share groups production-ready)", url: "https://kafka.apache.org/blog/2026/02/17/apache-kafka-4.2.0-release-announcement/", kind: official}
 zanzibar: {title: "Zanzibar: Google's Consistent, Global Authorization System (USENIX ATC 2019)", url: "https://www.usenix.org/conference/atc19/presentation/pang", kind: paper}
+# --- HLD Foundations ---
+rfc5905: {title: "RFC 5905: Network Time Protocol Version 4", url: "https://www.rfc-editor.org/rfc/rfc5905.html", kind: official}
+rfc8915: {title: "RFC 8915: Network Time Security for NTP", url: "https://www.rfc-editor.org/rfc/rfc8915.html", kind: official}
+bipm-time: {title: "BIPM: Time metrology (TAI and UTC)", url: "https://www.bipm.org/en/time-metrology", kind: official}
+iers-c: {title: "IERS Bulletin C: UTC-TAI and leap second announcements", url: "https://datacenter.iers.org/data/latestVersion/bulletinC.txt", kind: official}
+nist-utc: {title: "NIST: How UTC(NIST) relates to UTC, TAI, GPS time and others", url: "https://www.nist.gov/pml/time-and-frequency-division/how-utcnist-related-coordinated-universal-time-utc-international", kind: official}
+google-smear: {title: "Google Public NTP: Leap smear", url: "https://developers.google.com/time/smear", kind: official}
+cf-leap: {title: "Cloudflare: How and why the leap second affected Cloudflare DNS", url: "https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/", kind: supplementary}
+meta-ptp: {title: "Meta Engineering: Precision Time Protocol at Meta", url: "https://engineering.fb.com/2022/11/21/production-engineering/precision-time-protocol-at-meta/", kind: supplementary}
+aws-ptp: {title: "AWS Compute Blog: Microsecond-accurate clocks on Amazon EC2 instances", url: "https://aws.amazon.com/blogs/compute/its-about-time-microsecond-accurate-clocks-on-amazon-ec2-instances/", kind: supplementary}
+paxos-simple: {title: "Leslie Lamport: Paxos Made Simple (2001)", url: "https://lamport.azurewebsites.net/pubs/paxos-simple.pdf", kind: paper}
+smr: {title: "Fred Schneider: Implementing Fault-Tolerant Services Using the State Machine Approach (1990)", url: "https://www.cs.cornell.edu/fbs/publications/ibmFault.sm.pdf", kind: paper}
+bitcask: {title: "Bitcask: A Log-Structured Hash Table for Fast Key/Value Data (Basho)", url: "https://riak.com/assets/bitcask-intro.pdf", kind: paper}
+bigtable: {title: "Bigtable: A Distributed Storage System for Structured Data (OSDI 2006)", url: "https://research.google/pubs/bigtable-a-distributed-storage-system-for-structured-data/", kind: paper}
+rocksdb: {title: "RocksDB wiki: Overview", url: "https://github.com/facebook/rocksdb/wiki/RocksDB-Overview", kind: official}
+skiplist: {title: "William Pugh: Skip Lists, a Probabilistic Alternative to Balanced Trees (CACM 1990)", url: "https://15721.courses.cs.cmu.edu/spring2018/papers/08-oltpindexes1/pugh-skiplists-cacm1990.pdf", kind: paper}
+disk-failures: {title: "Failure Trends in a Large Disk Drive Population (FAST 2007)", url: "https://research.google/pubs/failure-trends-in-a-large-disk-drive-population/", kind: paper}
+bathtub: {title: "Wikipedia: Bathtub curve", url: "https://en.wikipedia.org/wiki/Bathtub_curve", kind: supplementary}
+rendezvous: {title: "Wikipedia: Rendezvous hashing", url: "https://en.wikipedia.org/wiki/Rendezvous_hashing", kind: supplementary}
+cosmos-consistency: {title: "Azure Cosmos DB: Consistency levels", url: "https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels", kind: official}
+aws-wa-rel: {title: "AWS Well-Architected Framework: Reliability pillar", url: "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html", kind: official}
+aws-pricing: {title: "AWS whitepaper: How AWS pricing works", url: "https://docs.aws.amazon.com/whitepapers/latest/how-aws-pricing-works/how-aws-pricing-works.html", kind: official}
+aws-smaller: {title: "Amazon Builders' Library: Putting the smaller service in control", url: "https://aws.amazon.com/builders-library/avoiding-overload-in-distributed-systems-by-putting-the-smaller-service-in-control/", kind: official}
+ddia: {title: "Martin Kleppmann: Designing Data-Intensive Applications (book site)", url: "https://dataintensive.net/", kind: supplementary}
+cassandra-repair: {title: "Apache Cassandra: Repair (anti-entropy with Merkle trees)", url: "https://cassandra.apache.org/doc/latest/cassandra/managing/operating/repair.html", kind: official}
+pg-logical: {title: "PostgreSQL: Logical replication", url: "https://www.postgresql.org/docs/current/logical-replication.html", kind: official}
+pg-standby: {title: "PostgreSQL: Log-shipping standby servers", url: "https://www.postgresql.org/docs/current/warm-standby.html", kind: official}
+nginx-proxy: {title: "NGINX: ngx_http_proxy_module", url: "https://nginx.org/en/docs/http/ngx_http_proxy_module.html", kind: official}
