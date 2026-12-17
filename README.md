@@ -124,6 +124,8 @@ It uses the browser's built-in speech (Web Speech API), so nothing is sent to a 
 
 - Controls: play, pause, resume, restart from the top, stop, previous and next block; speed, volume,
   language, accent, female or male voice, a specific voice, and auto-scroll. Settings are kept in the browser.
+- **Read from here**: select any text (double-click a word, or long-press on a phone) and a button
+  appears over it; reading starts at the beginning of that word and continues down the page.
 - The block being read is highlighted and the page scrolls with it; the current word is highlighted
   when the voice reports word positions (most local voices do; some online voices do not).
 - Code examples are announced by file name and skipped. Program output blocks are skipped.

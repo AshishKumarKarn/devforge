@@ -85,7 +85,7 @@ PROBE = r"""<script>
     var q = function (a) { return bar.querySelector('[data-reader="' + a + '"]'); };
     var set = function (a, v) { var el = q(a); el.value = v; el.dispatchEvent(new Event("change", {bubbles: true})); };
     var st = function () { return window.dfReader.state(); };
-    var steps = {};
+    var steps = window.__steps = {};
     window.scrollTo(0, 0);
 
     // controls, step by step (utterances do not end on their own yet)
@@ -103,6 +103,36 @@ PROBE = r"""<script>
     set("gender", "female"); steps.female = last().voice;
     q("stop").click();  steps.stopped = st().status + "|" + document.querySelectorAll(".df-reading").length;
 
+    // read from a selected word: pick the 5th word of a paragraph well down the page
+    var para = Array.prototype.filter.call(article.querySelectorAll("p"), function (x) {
+      return x.closest(".df-reader") === null && x.firstChild && x.firstChild.nodeType === 3 &&
+        x.firstChild.nodeValue.split(/\s+/).length > 8 && x.getBoundingClientRect().top > 1500;
+    })[0];
+    var tn = para.firstChild, words = tn.nodeValue.split(/(\s+)/);
+    var wi = 8;
+    while (words[wi] && words[wi].length < 4) wi += 2;        // even indexes are words, odd are spaces
+    var word = words[wi], at = words.slice(0, wi).join("").length;
+    var range = document.createRange();
+    range.setStart(tn, at + 2); range.setEnd(tn, at + 3);    // inside the word: reading starts at its beginning
+    window.getSelection().removeAllRanges(); window.getSelection().addRange(range);
+    window.__spoken.length = 0;
+    setTimeout(function () {
+      var here = document.querySelector(".df-reader-here");
+      steps.hereShown = !!here && !here.hidden;
+      if (here) here.click();
+      steps.hereWord = (last().text || "").split(/\s+/)[0] === word.replace(/^\s+/, "");
+      steps.hereBlock = document.querySelector(".df-reading") === para;
+      steps.hereStatus = st().status;
+      q("stop").click();
+      fullRead();
+    }, 600);
+  }, 300);
+
+  function fullRead() {
+    var bar = document.querySelector(".df-reader");
+    var q = function (a) { return bar.querySelector('[data-reader="' + a + '"]'); };
+    var segments = window.dfReader.segments();
+    var steps = window.__steps;
     // full read from the top with the female voice
     window.__spoken.length = 0; window.__auto = true;
     window.scrollTo(0, 0);
@@ -120,7 +150,7 @@ PROBE = r"""<script>
         });
       } else setTimeout(wait, 50);
     })();
-  }, 300);
+  }
 })();
 </script>"""
 
@@ -167,7 +197,8 @@ def check(rel, r):
     if any(s["voice"] != "Veena" for s in spoken if s not in hindi):
         errors.append("English text was not spoken with the chosen female Indian English voice")
     expected = {"started": "playing", "firstVoice": "Rishi", "paused": "paused|Resume", "resumed": "playing|true",
-                "next": True, "restart": "playing|0", "british": "Daniel", "female": "Veena", "stopped": "idle|0"}
+                "next": True, "restart": "playing|0", "british": "Daniel", "female": "Veena", "stopped": "idle|0",
+                "hereShown": True, "hereWord": True, "hereBlock": True, "hereStatus": "playing"}
     for k, v in expected.items():
         got = r["steps"].get(k)
         if str(got) != str(v):

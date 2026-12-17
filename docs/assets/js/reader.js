@@ -11,6 +11,8 @@
  * Controls
  *   Play, pause and resume, restart from the top, stop, previous and next block, speed,
  *   volume, language, accent, female or male voice, a specific voice, and auto-scroll.
+ *   Select any text on the page (double-click a word, or long-press on a phone) and a
+ *   "Read from here" button starts reading at that word.
  *   The block being read is highlighted (and the word, where the voice reports word
  *   boundaries), and the page scrolls to follow it. Settings persist in localStorage.
  *
@@ -47,6 +49,7 @@
     prev: "M6,18V6H8V18H6M9.5,12L18,6V18L9.5,12Z",
     next: "M16,18H18V6H16M6,18L14.5,12L6,6V18Z",
     volume: "M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.84 14,18.7V20.77C18,19.86 21,16.28 21,12C21,7.72 18,4.14 14,3.23M16.5,12C16.5,10.23 15.5,8.71 14,7.97V16C15.5,15.29 16.5,13.76 16.5,12M3,9V15H7L12,20V4L7,9H3Z",
+    here: "M8,5.14V19.14L19,12.14L8,5.14Z",
     listen: "M12,1C7,1 3,5 3,10V17A3,3 0 0,0 6,20H9V12H5V10A7,7 0 0,1 12,3A7,7 0 0,1 19,10V12H15V20H18A3,3 0 0,0 21,17V10C21,5 16.97,1 12,1Z"
   };
   var SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
@@ -351,7 +354,11 @@
     var s = state.segments[state.seg];
     if (!s) { stop(true); return; }
     var c = s.chunks[state.chunk];
-    var text = s.text.slice(c.start, c.end);
+    var from = c.start;
+    if (state.startAt != null && state.startAt > c.start && state.startAt < c.end) from = state.startAt;
+    state.startAt = null;
+    state.chunkFrom = from;                                    // a restart (speed, voice, resume) begins here again
+    var text = s.text.slice(from, c.end);
     var token = ++state.token;
     var lang = languageForChunk(text);
     var u = new SpeechSynthesisUtterance(text);
@@ -363,7 +370,7 @@
     u.onboundary = function (e) {
       if (token !== state.token || e.name === "sentence") return;
       var len = e.charLength || ((text.slice(e.charIndex).match(/^\S+/) || [""])[0].length);
-      highlightWord(s, c.start + e.charIndex, len);
+      highlightWord(s, from + e.charIndex, len);
     };
     u.onend = function () {
       if (token !== state.token || state.status !== "playing") return;
@@ -393,6 +400,7 @@
 
   function restartChunk() {
     if (!state || state.status !== "playing") return;
+    state.startAt = state.chunkFrom;
     state.token++;
     synth.cancel();
     speakCurrent();
@@ -424,6 +432,7 @@
 
   function pause() {
     state.status = "paused";
+    state.startAt = state.chunkFrom;
     state.token++;
     synth.cancel();                                            // resume restarts the current sentence
     clearWord();
@@ -439,6 +448,7 @@
   function stop(finished) {
     if (!state) return;
     state.status = "idle";
+    state.startAt = null;
     state.token++;
     synth.cancel();
     clearWord();
@@ -449,6 +459,7 @@
 
   function jump(step) {
     if (state.status === "idle") return;
+    state.startAt = null;
     state.seg = Math.min(state.segments.length - 1, Math.max(0, state.seg + step));
     state.chunk = 0;
     state.token++;
@@ -456,6 +467,97 @@
     markBlock();
     if (state.status === "playing") speakCurrent();
   }
+
+  /* ---------- read from a selected word ---------- */
+
+  var hereBtn = null;
+
+  function firstTextNode(node, offset) {
+    if (node.nodeType === 3) return { node: node, offset: offset };
+    var start = node.childNodes[offset] || node;
+    var walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+    walker.currentNode = start;
+    var t = start.nodeType === 3 ? start : walker.nextNode();
+    return t ? { node: t, offset: 0 } : null;
+  }
+
+  /** Where a selection starts, as a segment index and a text offset (at the start of the word). */
+  function locate(range, segments) {
+    var at = firstTextNode(range.startContainer, range.startOffset);
+    if (!at) return null;
+    for (var i = 0; i < segments.length; i++) {
+      var s = segments[i];
+      for (var j = 0; j < s.map.length; j++) {
+        if (s.map[j].node === at.node) {
+          var offset = s.map[j].start + Math.min(at.offset, s.map[j].end - s.map[j].start);
+          while (offset > 0 && /[\p{L}\p{N}'’_-]/u.test(s.text.charAt(offset - 1))) offset--;
+          return { seg: i, offset: offset };
+        }
+      }
+    }
+    for (var k = 0; k < segments.length; k++) {               // a diagram or a block without a word map
+      if (segments[k].el.contains(at.node)) return { seg: k, offset: 0 };
+    }
+    return null;
+  }
+
+  function hideHere() {
+    if (hereBtn) hereBtn.hidden = true;
+  }
+
+  function showHere() {
+    if (!state) return hideHere();
+    var sel = window.getSelection();
+    if (!sel || sel.isCollapsed || !sel.rangeCount || !/\S/.test(sel.toString())) return hideHere();
+    var range = sel.getRangeAt(0);
+    var node = range.startContainer.nodeType === 3 ? range.startContainer.parentElement : range.startContainer;
+    if (!node || !state.root.contains(node) || node.closest(".df-reader")) return hideHere();
+    if (!hereBtn) {
+      hereBtn = document.createElement("button");
+      hereBtn.type = "button";
+      hereBtn.className = "df-reader-here";
+      hereBtn.innerHTML = icon("here") + "<span>Read from here</span>";
+      hereBtn.addEventListener("mousedown", function (e) { e.preventDefault(); });   // keep the selection
+      hereBtn.addEventListener("click", function () { playFromSelection(); });
+      document.body.appendChild(hereBtn);
+    }
+    var rects = range.getClientRects();
+    var r = rects.length ? rects[0] : range.getBoundingClientRect();
+    hereBtn.hidden = false;
+    var below = r.top < 150 || window.matchMedia("(pointer: coarse)").matches;      // phones show their own menu above
+    var top = below ? r.bottom + 8 : r.top - hereBtn.offsetHeight - 8;
+    var left = Math.min(Math.max(8, r.left), document.documentElement.clientWidth - hereBtn.offsetWidth - 8);
+    hereBtn.style.top = (top + window.scrollY) + "px";
+    hereBtn.style.left = (left + window.scrollX) + "px";
+  }
+
+  function playFromSelection() {
+    var sel = window.getSelection();
+    if (!state || !sel || !sel.rangeCount) return;
+    var range = sel.getRangeAt(0);
+    var segments = state.status === "idle" ? collectSegments(state.root) : state.segments;
+    var spot = locate(range, segments);
+    hideHere();
+    if (!spot) { setStatus("That part of the page is not read aloud"); return; }
+    sel.removeAllRanges();
+    state.token++;
+    synth.cancel();
+    state.segments = segments;
+    state.seg = spot.seg;
+    var chunksOf = segments[spot.seg].chunks;
+    state.chunk = 0;
+    for (var i = 0; i < chunksOf.length; i++) if (chunksOf[i].start <= spot.offset) state.chunk = i;
+    state.startAt = spot.offset;
+    openPanel();
+    state.status = "paused";                                   // play() resumes from the spot set above
+    play(false);
+  }
+
+  var selectionTimer = 0;
+  document.addEventListener("selectionchange", function () {
+    clearTimeout(selectionTimer);
+    selectionTimer = setTimeout(showHere, 250);               // wait until the selection settles
+  });
 
   /* ---------- UI ---------- */
 
@@ -528,6 +630,14 @@
     if (state.status === "idle") setStatus(c.note);
   }
 
+  function openPanel() {
+    var panel = state.bar.querySelector(".df-reader__panel");
+    if (!panel.hidden) return;
+    panel.hidden = false;
+    state.bar.querySelector('[data-reader="toggle"]').setAttribute("aria-expanded", "true");
+    fillLanguageControls();
+  }
+
   function updateButtons() {
     if (!state) return;
     var playBtn = state.bar.querySelector('[data-reader="play"]');
@@ -551,10 +661,8 @@
       if (!b || b.tagName !== "BUTTON") return;
       var action = b.getAttribute("data-reader");
       if (action === "toggle") {
-        var open = panel.hidden;
-        panel.hidden = !open;
-        toggle.setAttribute("aria-expanded", String(open));
-        if (open) { fillLanguageControls(); if (state.status === "idle") play(false); }
+        if (panel.hidden) { openPanel(); if (state.status === "idle") play(false); }
+        else { panel.hidden = true; toggle.setAttribute("aria-expanded", "false"); }
       } else if (action === "play") {
         state.status === "playing" ? pause() : play(false);
       } else if (action === "restart") {
@@ -592,7 +700,8 @@
   /* ---------- lifecycle ---------- */
 
   function mount() {
-    if (state) stop();                                         // instant navigation: leave the old page silently
+    if (state) stop();
+    hideHere();                                         // instant navigation: leave the old page silently
     document.querySelectorAll(".df-reader").forEach(function (b) { b.remove(); });
     var root = document.querySelector(".md-content article");
     if (!root || document.querySelector(".df-reader-off")) { state = null; return; }
@@ -622,6 +731,7 @@
       return root ? collectSegments(root).map(function (s) { return s.text.replace(/\s+/g, " ").trim(); }) : [];
     },
     state: function () { return state ? { status: state.status, seg: state.seg, chunk: state.chunk } : null; },
+    playFromSelection: function () { playFromSelection(); },
     stop: function () { stop(); }
   };
 
