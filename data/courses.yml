@@ -1,0 +1,39 @@
+# Drives the landing page, the roadmap page and the "Planned" sidebar section.
+# To launch a planned course: create docs/<slug>/, add it to `nav` in mkdocs.yml,
+# then move its entry from `planned` to `active`. See README.md.
+active:
+  - slug: core-java
+    title: Core Java Masterclass
+    tagline: From bytecode to the memory model, at the depth senior interviews actually probe.
+    accent: blue
+    highlights: [JVM internals, Garbage collection, Java Memory Model, Collections internals, Java 1.0 to 27]
+  - slug: hld
+    title: High-Level Design Masterclass
+    tagline: Distributed systems from first principles, then 24 end-to-end design walkthroughs.
+    accent: violet
+    highlights: [Capacity estimation, Consistency, Kafka, Reliability patterns, 24 case studies]
+  - slug: quick-revision
+    title: Quick Revision Academy
+    tagline: Self-contained 5 to 20 minute refreshers for the days before an interview.
+    accent: cyan
+    highlights: [Cheat sheets, Comparison tables, Common traps, Rapid-fire questions]
+planned:
+  - {slug: java-concurrency, title: Java Concurrency, scope: "Executors, locks, atomics, fork/join, virtual threads and structured concurrency in depth"}
+  - {slug: jvm-performance, title: JVM Performance Engineering, scope: "Profiling, JMH, JFR, JIT analysis, allocation tuning"}
+  - {slug: spring-boot, title: Spring Framework and Spring Boot, scope: "Container internals, auto-configuration, MVC and WebFlux, testing"}
+  - {slug: spring-security, title: Spring Security, scope: "Filter chain, OAuth2 resource server, method security"}
+  - {slug: hibernate-jpa, title: Hibernate and JPA, scope: "Persistence context, fetching, locking, batching"}
+  - {slug: low-level-design, title: Low-Level Design, scope: "Object modelling, concurrency-safe designs, machine-coding problems"}
+  - {slug: design-patterns, title: Design Patterns, scope: "GoF and enterprise patterns in modern Java"}
+  - {slug: microservices, title: Microservices, scope: "Decomposition, contracts, testing and operations in practice"}
+  - {slug: kafka, title: Kafka and Messaging, scope: "Broker internals, Streams, Connect, operations"}
+  - {slug: redis, title: Redis and Caching, scope: "Data structures, clustering, persistence, scripting"}
+  - {slug: databases, title: SQL and Database Engineering, scope: "Query planning, indexing, isolation, PostgreSQL and MySQL internals"}
+  - {slug: aws, title: AWS and Cloud Architecture, scope: "Compute, storage, networking and well-architected design"}
+  - {slug: kubernetes, title: Docker and Kubernetes, scope: "Images, scheduling, networking, operators"}
+  - {slug: devops, title: DevOps and CI/CD, scope: "Pipelines, release strategies, infrastructure as code"}
+  - {slug: generative-ai, title: AI and Generative AI, scope: "Transformers, prompting, evaluation, Spring AI"}
+  - {slug: llm-rag-mcp, title: "LLM, RAG and MCP", scope: "Embeddings, vector search, retrieval quality, agents and tool protocols"}
+  - {slug: frontend, title: "JavaScript, React and Angular", scope: "Language internals, rendering models, state and performance"}
+  - {slug: dsa, title: Data Structures and Algorithms, scope: "Pattern-driven problem solving and contest technique"}
+  - {slug: leadership, title: Software Engineering and Technical Leadership, scope: "Design docs, influence, staff-level scope and execution"}

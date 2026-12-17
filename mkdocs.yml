@@ -1,0 +1,252 @@
+site_name: DevForge
+site_description: The Personal Engineering Academy. Core Java and system design at senior engineering depth.
+# CI sets SITE_URL from the repository's Pages settings, so project subpaths need no manual edit.
+site_url: !ENV [SITE_URL, "http://127.0.0.1:8000/"]
+copyright: DevForge, a personal engineering knowledge base
+
+theme:
+  name: material
+  custom_dir: overrides
+  font: false            # Inter and JetBrains Mono are self-hosted
+  logo: assets/images/favicon.svg
+  favicon: assets/images/favicon.svg
+  palette:
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle: {icon: material/weather-sunny, name: Switch to light mode}
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle: {icon: material/weather-night, name: Switch to dark mode}
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.indexes
+    - navigation.path
+    - navigation.footer
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - toc.follow
+
+plugins:
+  - search
+
+hooks:
+  - hooks/devforge.py
+
+extra_css: [assets/css/devforge.css]
+extra_javascript: [assets/js/devforge.js]
+extra:
+  generator: false
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+  - toc: {permalink: true, toc_depth: 3}
+  - pymdownx.details
+  - pymdownx.highlight: {anchor_linenums: true}
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed: {alternate_style: true}
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: df-mermaid
+          format: !!python/name:pymdownx.superfences.fence_div_format
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+  not_found: warn
+
+watch: [hooks, data, overrides]
+
+nav:
+  - Home: index.md
+  - Core Java:
+      - core-java/index.md
+      - "01. Introduction to Java":
+          - core-java/01-introduction/index.md
+          - core-java/01-introduction/bytecode.md
+      - "02. Java fundamentals":
+          - core-java/02-fundamentals/index.md
+          - core-java/02-fundamentals/control-arrays-methods.md
+      - "03. Object-oriented programming":
+          - core-java/03-oop/index.md
+          - core-java/03-oop/abstraction-composition.md
+          - core-java/03-oop/object-contracts.md
+      - "04. Strings and immutability":
+          - core-java/04-strings/index.md
+          - core-java/04-strings/immutability.md
+      - "05. Exception handling":
+          - core-java/05-exceptions/index.md
+      - "06. Generics":
+          - core-java/06-generics/index.md
+          - core-java/06-generics/wildcards-erasure.md
+      - "07. Collections and internals":
+          - core-java/07-collections/index.md
+          - core-java/07-collections/arraylist-linkedlist.md
+          - core-java/07-collections/hashmap.md
+          - core-java/07-collections/sorted-and-heaps.md
+          - core-java/07-collections/iteration-and-concurrent.md
+      - "08. Functional programming":
+          - core-java/08-functional-programming/index.md
+          - core-java/08-functional-programming/streams.md
+          - core-java/08-functional-programming/optional-datetime.md
+      - "09. Java version evolution":
+          - core-java/09-java-evolution/index.md
+          - core-java/09-java-evolution/java-1-to-8.md
+          - core-java/09-java-evolution/java-9-to-17.md
+          - core-java/09-java-evolution/java-18-to-27.md
+      - "10. Modern Java features":
+          - core-java/10-modern-java/index.md
+          - core-java/10-modern-java/modules.md
+          - core-java/10-modern-java/virtual-threads.md
+      - "11. JVM architecture":
+          - core-java/11-jvm/index.md
+          - core-java/11-jvm/class-loading.md
+          - core-java/11-jvm/memory.md
+          - core-java/11-jvm/execution-engine.md
+          - core-java/11-jvm/troubleshooting.md
+      - "12. Garbage collection":
+          - core-java/12-garbage-collection/index.md
+          - core-java/12-garbage-collection/references.md
+          - core-java/12-garbage-collection/collectors.md
+          - core-java/12-garbage-collection/g1.md
+          - core-java/12-garbage-collection/low-latency.md
+          - core-java/12-garbage-collection/tuning.md
+          - core-java/12-garbage-collection/troubleshooting.md
+      - "13. Java Memory Model":
+          - core-java/13-java-memory-model/index.md
+          - core-java/13-java-memory-model/happens-before.md
+          - core-java/13-java-memory-model/safe-publication.md
+          - core-java/13-java-memory-model/barriers.md
+      - "14. Interview preparation":
+          - core-java/14-interview-preparation/index.md
+          - core-java/14-interview-preparation/jvm-gc-jmm.md
+          - core-java/14-interview-preparation/output-puzzles.md
+          - core-java/14-interview-preparation/scenarios.md
+      - "15. Quick revision sheets":
+          - core-java/15-quick-revision/index.md
+      - "16. Practical exercises":
+          - core-java/16-exercises/index.md
+          - core-java/16-exercises/debugging.md
+          - core-java/16-exercises/projects.md
+  - High-Level Design:
+      - hld/index.md
+      - "01. System design fundamentals":
+          - hld/01-system-design-fundamentals/index.md
+          - hld/01-system-design-fundamentals/estimation.md
+      - "02. Scalability and reliability":
+          - hld/02-scalability-reliability/index.md
+          - hld/02-scalability-reliability/availability-dr.md
+      - "03. Networking":
+          - hld/03-networking/index.md
+          - hld/03-networking/protocols.md
+      - "04. Load balancing and traffic":
+          - hld/04-load-balancing/index.md
+          - hld/04-load-balancing/consistent-hashing.md
+          - hld/04-load-balancing/rate-limiting.md
+      - "05. Caching architecture":
+          - hld/05-caching/index.md
+          - hld/05-caching/failure-modes.md
+          - hld/05-caching/redis.md
+      - "06. Database architecture":
+          - hld/06-databases/index.md
+          - hld/06-databases/storage-indexing.md
+          - hld/06-databases/replication-sharding.md
+          - hld/06-databases/dynamodb.md
+      - "07. Distributed systems":
+          - hld/07-distributed-systems/index.md
+          - hld/07-distributed-systems/consistency-models.md
+          - hld/07-distributed-systems/consensus.md
+          - hld/07-distributed-systems/clocks.md
+      - "08. Messaging and events":
+          - hld/08-messaging/index.md
+          - hld/08-messaging/kafka.md
+          - hld/08-messaging/delivery-semantics.md
+      - "09. Distributed transactions":
+          - hld/09-distributed-transactions/index.md
+          - hld/09-distributed-transactions/outbox-cdc.md
+          - hld/09-distributed-transactions/cqrs-event-sourcing.md
+      - "10. Microservices":
+          - hld/10-microservices/index.md
+          - hld/10-microservices/communication-deployment.md
+      - "11. Reliability patterns":
+          - hld/11-reliability-patterns/index.md
+      - "12. Observability":
+          - hld/12-observability/index.md
+          - hld/12-observability/slo-incidents.md
+      - "13. Security":
+          - hld/13-security/index.md
+          - hld/13-security/api-and-data.md
+      - "14. Famous system designs":
+          - hld/14-famous-system-designs/index.md
+          - hld/14-famous-system-designs/url-shortener.md
+          - hld/14-famous-system-designs/whatsapp.md
+          - hld/14-famous-system-designs/instagram.md
+          - hld/14-famous-system-designs/twitter.md
+          - hld/14-famous-system-designs/youtube.md
+          - hld/14-famous-system-designs/netflix.md
+          - hld/14-famous-system-designs/uber.md
+          - hld/14-famous-system-designs/amazon.md
+          - hld/14-famous-system-designs/google-drive.md
+          - hld/14-famous-system-designs/dropbox.md
+          - hld/14-famous-system-designs/ticket-booking.md
+          - hld/14-famous-system-designs/food-delivery.md
+          - hld/14-famous-system-designs/payment-gateway.md
+          - hld/14-famous-system-designs/notification-service.md
+          - hld/14-famous-system-designs/rate-limiter.md
+          - hld/14-famous-system-designs/search-engine.md
+          - hld/14-famous-system-designs/chat-application.md
+          - hld/14-famous-system-designs/news-feed.md
+          - hld/14-famous-system-designs/web-crawler.md
+          - hld/14-famous-system-designs/job-scheduler.md
+          - hld/14-famous-system-designs/realtime-analytics.md
+          - hld/14-famous-system-designs/ride-matching.md
+          - hld/14-famous-system-designs/inventory.md
+          - hld/14-famous-system-designs/banking.md
+      - "15. Interview preparation":
+          - hld/15-interview-preparation/index.md
+          - hld/15-interview-preparation/questions-and-mocks.md
+      - "16. Quick revision sheets":
+          - hld/16-quick-revision/index.md
+  - Quick Revision:
+      - quick-revision/index.md
+      - Core Java revision:
+          - quick-revision/core-java/fundamentals.md
+          - quick-revision/core-java/oop.md
+          - quick-revision/core-java/strings.md
+          - quick-revision/core-java/collections.md
+          - quick-revision/core-java/generics.md
+          - quick-revision/core-java/java8.md
+          - quick-revision/core-java/versions.md
+          - quick-revision/core-java/jvm.md
+          - quick-revision/core-java/gc.md
+          - quick-revision/core-java/jmm.md
+          - quick-revision/core-java/interview.md
+      - HLD revision:
+          - quick-revision/hld/framework.md
+          - quick-revision/hld/estimation.md
+          - quick-revision/hld/load-balancing.md
+          - quick-revision/hld/caching.md
+          - quick-revision/hld/databases.md
+          - quick-revision/hld/cap-consistency.md
+          - quick-revision/hld/kafka.md
+          - quick-revision/hld/transactions.md
+          - quick-revision/hld/microservices.md
+          - quick-revision/hld/reliability.md
+          - quick-revision/hld/famous-designs.md
+  - Planned courses:
+      - planned/index.md
+  - My library: library.md

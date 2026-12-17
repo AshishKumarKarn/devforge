@@ -1,0 +1,81 @@
+{% extends "main.html" %}
+{% block tabs %}
+{{ super() }}
+<section class="df-hero">
+  <div class="df-hero__in">
+    <div>
+      <h1>Forge the depth behind the&nbsp;title.</h1>
+      <p>DevForge is a personal engineering academy for experienced developers: how Java and distributed systems work underneath, why they were built that way, and how to defend a design when an interviewer pushes back.</p>
+      <a class="df-cta df-cta--main" href="{{ 'core-java/' | url }}">Start Core Java</a>
+      <a class="df-cta" href="{{ 'hld/' | url }}">Explore system design</a>
+    </div>
+    <div class="df-graph">
+      <canvas role="img" aria-label="Rotating knowledge graph connecting Core Java and High-Level Design topics. The same topics are linked in the learning tracks below."></canvas>
+      <div class="df-graph__label" data-hint="Drag to rotate. Select a topic to open it.">Drag to rotate. Select a topic to open it.</div>
+      <script type="application/json">[
+        {"id":"jvm","t":"JVM","c":"java","u":"core-java/11-jvm/","to":["gc","jmm","evo"]},
+        {"id":"gc","t":"Garbage collection","c":"java","u":"core-java/12-garbage-collection/","to":["obs"]},
+        {"id":"jmm","t":"Memory model","c":"java","u":"core-java/13-java-memory-model/","to":["cons","coll"]},
+        {"id":"coll","t":"Collections","c":"java","u":"core-java/07-collections/","to":["gen","cache"]},
+        {"id":"gen","t":"Generics","c":"java","u":"core-java/06-generics/","to":["fp"]},
+        {"id":"fp","t":"Streams","c":"java","u":"core-java/08-functional-programming/streams/","to":["modern"]},
+        {"id":"modern","t":"Modern Java","c":"java","u":"core-java/10-modern-java/","to":["evo","vt"]},
+        {"id":"vt","t":"Virtual threads","c":"java","u":"core-java/10-modern-java/virtual-threads/","to":["jmm","rel"]},
+        {"id":"evo","t":"Java evolution","c":"java","u":"core-java/09-java-evolution/","to":[]},
+        {"id":"oop","t":"OOP","c":"java","u":"core-java/03-oop/","to":["gen","coll","micro"]},
+        {"id":"scale","t":"Scalability","c":"hld","u":"hld/02-scalability-reliability/","to":["lb","db","cache"]},
+        {"id":"lb","t":"Load balancing","c":"hld","u":"hld/04-load-balancing/","to":["net"]},
+        {"id":"net","t":"Networking","c":"hld","u":"hld/03-networking/","to":["sec"]},
+        {"id":"cache","t":"Caching","c":"hld","u":"hld/05-caching/","to":["db"]},
+        {"id":"db","t":"Databases","c":"hld","u":"hld/06-databases/","to":["cons"]},
+        {"id":"cons","t":"Consistency","c":"hld","u":"hld/07-distributed-systems/","to":["tx","kafka"]},
+        {"id":"kafka","t":"Kafka","c":"hld","u":"hld/08-messaging/","to":["tx","micro"]},
+        {"id":"tx","t":"Sagas","c":"hld","u":"hld/09-distributed-transactions/","to":["micro"]},
+        {"id":"micro","t":"Microservices","c":"hld","u":"hld/10-microservices/","to":["rel","obs"]},
+        {"id":"rel","t":"Resilience","c":"hld","u":"hld/11-reliability-patterns/","to":["obs"]},
+        {"id":"obs","t":"Observability","c":"hld","u":"hld/12-observability/","to":[]},
+        {"id":"sec","t":"Security","c":"hld","u":"hld/13-security/","to":["micro"]}
+      ]</script>
+    </div>
+  </div>
+</section>
+<section class="df-sect">
+  <h2>Learning tracks</h2>
+  <p>{{ df_stats.lessons }} lessons, {{ df_stats.diagrams }} diagrams and {{ df_stats.questions }} worked interview questions, all in plain Markdown under version control.</p>
+  <div class="df-tracks">
+    {% for c in df_courses.active %}
+    <a class="df-track df-track--{{ c.accent }}" href="{{ (c.slug ~ '/') | url }}">
+      <h3>{{ c.title }}</h3>
+      <p>{{ c.tagline }}</p>
+      <ul>{% for h in c.highlights %}<li>{{ h }}</li>{% endfor %}</ul>
+      <small>{{ df_stats.per_course[c.slug] }} lessons</small>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+<section class="df-sect">
+  <h2>Where to start</h2>
+  <p>Pick the route that matches your deadline.</p>
+  <div class="df-paths">
+    <div><h3>Interview this week</h3><ol>
+      <li><a href="{{ 'quick-revision/core-java/jvm/' | url }}">JVM revision</a></li>
+      <li><a href="{{ 'quick-revision/core-java/jmm/' | url }}">Memory model revision</a></li>
+      <li><a href="{{ 'quick-revision/hld/framework/' | url }}">System design framework</a></li></ol></div>
+    <div><h3>Deepen the JVM</h3><ol>
+      <li><a href="{{ 'core-java/11-jvm/' | url }}">JVM architecture</a></li>
+      <li><a href="{{ 'core-java/12-garbage-collection/' | url }}">Garbage collection</a></li>
+      <li><a href="{{ 'core-java/13-java-memory-model/' | url }}">Java Memory Model</a></li></ol></div>
+    <div><h3>Design at staff level</h3><ol>
+      <li><a href="{{ 'hld/01-system-design-fundamentals/' | url }}">Design methodology</a></li>
+      <li><a href="{{ 'hld/07-distributed-systems/' | url }}">Distributed systems</a></li>
+      <li><a href="{{ 'hld/14-famous-system-designs/' | url }}">24 case studies</a></li></ol></div>
+  </div>
+</section>
+<section class="df-sect">
+  <h2>Planned courses</h2>
+  <p>Not written yet. They are listed so the direction is clear; see the <a href="{{ 'planned/' | url }}" style="color:var(--md-typeset-a-color)">roadmap</a> for scope.</p>
+  <div class="df-soon">{% for c in df_courses.planned %}<span>{{ c.title }}</span>{% endfor %}</div>
+</section>
+{% endblock %}
+{% block content %}{% endblock %}
+{% block site_nav %}{{ super() }}{% endblock %}

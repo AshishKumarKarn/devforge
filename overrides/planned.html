@@ -1,0 +1,9 @@
+{% extends "main.html" %}
+{% block content %}
+{{ super() }}
+<div class="md-typeset df-grid">
+{% for c in df_courses.planned %}
+  <section class="df-plan" id="{{ c.slug }}"><span class="df-plan__tag">Planned</span><h3>{{ c.title }}</h3><p>{{ c.scope }}</p></section>
+{% endfor %}
+</div>
+{% endblock %}

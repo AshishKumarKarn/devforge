@@ -1,0 +1,41 @@
+# Quick Revision Academy
+
+Short, self-contained refreshers for the day before an interview or a design review. Each one takes **5 to 20 minutes** and stands on its own: the essential model, the facts worth memorising, the traps, and answers you can say out loud. These are not summaries of the chapters. They are written for recall, and each one links to the full lesson for depth.
+
+## How to use them
+
+1. Read the sheet once without notes.
+2. Cover the answers to the rapid-fire questions and answer them aloud.
+3. For every question you hesitated on, open the linked lesson.
+
+## Core Java
+
+| Sheet | Minutes | Focus |
+|---|---|---|
+| [Fundamentals](core-java/fundamentals.md) | 8 | primitives, numeric traps, pass-by-value |
+| [OOP](core-java/oop.md) | 8 | overloading vs overriding, equals and hashCode, immutability |
+| [Strings](core-java/strings.md) | 6 | pool, compact strings, concatenation |
+| [Collections](core-java/collections.md) | 12 | HashMap internals, choosing a collection, concurrency |
+| [Generics](core-java/generics.md) | 7 | erasure, wildcards, PECS |
+| [Java 8 and streams](core-java/java8.md) | 9 | lambdas, laziness, collectors, Optional |
+| [Versions 9 to 27](core-java/versions.md) | 10 | what arrived when, preview vs final |
+| [JVM](core-java/jvm.md) | 12 | class loading, memory areas, JIT |
+| [Garbage collection](core-java/gc.md) | 15 | generations, G1, ZGC, tuning checklist |
+| [Java Memory Model](core-java/jmm.md) | 12 | happens-before, volatile, safe publication |
+| [Interview checklist](core-java/interview.md) | 10 | the questions asked most, with crisp answers |
+
+## High-Level Design
+
+| Sheet | Minutes | Focus |
+|---|---|---|
+| [Interview framework](hld/framework.md) | 6 | the 45-minute plan |
+| [Estimation](hld/estimation.md) | 8 | numbers and formulas |
+| [Load balancing](hld/load-balancing.md) | 7 | algorithms, health checks, hashing, limits |
+| [Caching](hld/caching.md) | 8 | patterns, invalidation, failure modes |
+| [Databases](hld/databases.md) | 12 | choice, indexes, replication, sharding |
+| [CAP and consistency](hld/cap-consistency.md) | 10 | CAP, PACELC, models, quorums, consensus |
+| [Kafka](hld/kafka.md) | 9 | partitions, ISR, delivery semantics |
+| [Distributed transactions](hld/transactions.md) | 8 | 2PC, saga, outbox |
+| [Microservices](hld/microservices.md) | 8 | boundaries, communication, deployment |
+| [Reliability](hld/reliability.md) | 9 | timeouts, retries, breakers, SLOs |
+| [24 designs on one page](hld/famous-designs.md) | 20 | the core idea of each famous design |

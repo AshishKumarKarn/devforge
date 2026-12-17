@@ -1,0 +1,72 @@
+name: Build, validate and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install MkDocs toolchain
+        run: pip install -r requirements.txt
+
+      - name: Resolve Pages base URL
+        id: pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v6
+
+      # --strict turns every warning into a failure: broken internal links,
+      # missing anchors, unknown reference keys, invalid front matter.
+      - name: Build site (strict)
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url && format('{0}/', steps.pages.outputs.base_url) || 'https://example.invalid/preview/' }}
+          NO_MKDOCS_2_WARNING: "1"
+        run: mkdocs build --strict
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: corretto
+          java-version: "26"
+
+      - name: Compile and run Java snippets
+        run: java tools/SnippetCheck.java
+
+      - name: Render every Mermaid diagram
+        run: python tools/check_diagrams.py
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

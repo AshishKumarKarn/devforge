@@ -1,0 +1,262 @@
+# Single source of truth for external references.
+# Lessons cite keys in front matter (refs: [jls17, ...]); hooks/devforge.py renders them.
+# kind: official | paper | supplementary.  Verify with: python tools/check_references.py
+jls: {title: "Java Language Specification, Java SE 27", url: "https://docs.oracle.com/javase/specs/jls/se27/html/index.html", kind: official}
+jls4: {title: "JLS Chapter 4: Types, Values, and Variables", url: "https://docs.oracle.com/javase/specs/jls/se27/html/jls-4.html", kind: official}
+jls5: {title: "JLS Chapter 5: Conversions and Contexts", url: "https://docs.oracle.com/javase/specs/jls/se27/html/jls-5.html", kind: official}
+jls8: {title: "JLS Chapter 8: Classes", url: "https://docs.oracle.com/javase/specs/jls/se27/html/jls-8.html", kind: official}
+jls9: {title: "JLS Chapter 9: Interfaces", url: "https://docs.oracle.com/javase/specs/jls/se27/html/jls-9.html", kind: official}
+jls11: {title: "JLS Chapter 11: Exceptions", url: "https://docs.oracle.com/javase/specs/jls/se27/html/jls-11.html", kind: official}
+jls12: {title: "JLS Chapter 12: Execution", url: "https://docs.oracle.com/javase/specs/jls/se27/html/jls-12.html", kind: official}
+jls14: {title: "JLS Chapter 14: Blocks, Statements, and Patterns", url: "https://docs.oracle.com/javase/specs/jls/se27/html/jls-14.html", kind: official}
+jls15: {title: "JLS Chapter 15: Expressions", url: "https://docs.oracle.com/javase/specs/jls/se27/html/jls-15.html", kind: official}
+jls17: {title: "JLS Chapter 17: Threads and Locks (the Java Memory Model)", url: "https://docs.oracle.com/javase/specs/jls/se27/html/jls-17.html", kind: official}
+jvms2: {title: "JVMS Chapter 2: The Structure of the JVM", url: "https://docs.oracle.com/javase/specs/jvms/se27/html/jvms-2.html", kind: official}
+jvms4: {title: "JVMS Chapter 4: The class File Format", url: "https://docs.oracle.com/javase/specs/jvms/se27/html/jvms-4.html", kind: official}
+jvms5: {title: "JVMS Chapter 5: Loading, Linking, and Initializing", url: "https://docs.oracle.com/javase/specs/jvms/se27/html/jvms-5.html", kind: official}
+jvms6: {title: "JVMS Chapter 6: The JVM Instruction Set", url: "https://docs.oracle.com/javase/specs/jvms/se27/html/jvms-6.html", kind: official}
+api-string: {title: "Java SE 27 API: lang.String", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/String.html", kind: official}
+api-object: {title: "Java SE 27 API: lang.Object", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/Object.html", kind: official}
+api-thread: {title: "Java SE 27 API: lang.Thread", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/Thread.html", kind: official}
+api-record: {title: "Java SE 27 API: lang.Record", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/Record.html", kind: official}
+api-arraylist: {title: "Java SE 27 API: util.ArrayList", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/ArrayList.html", kind: official}
+api-linkedlist: {title: "Java SE 27 API: util.LinkedList", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/LinkedList.html", kind: official}
+api-arraydeque: {title: "Java SE 27 API: util.ArrayDeque", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/ArrayDeque.html", kind: official}
+api-hashmap: {title: "Java SE 27 API: util.HashMap", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/HashMap.html", kind: official}
+api-linkedhashmap: {title: "Java SE 27 API: util.LinkedHashMap", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/LinkedHashMap.html", kind: official}
+api-treemap: {title: "Java SE 27 API: util.TreeMap", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/TreeMap.html", kind: official}
+api-priorityqueue: {title: "Java SE 27 API: util.PriorityQueue", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/PriorityQueue.html", kind: official}
+api-comparator: {title: "Java SE 27 API: util.Comparator", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/Comparator.html", kind: official}
+api-optional: {title: "Java SE 27 API: util.Optional", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/Optional.html", kind: official}
+api-chm: {title: "Java SE 27 API: util.concurrent.ConcurrentHashMap", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html", kind: official}
+api-cowal: {title: "Java SE 27 API: util.concurrent.CopyOnWriteArrayList", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/concurrent/CopyOnWriteArrayList.html", kind: official}
+api-varhandle: {title: "Java SE 27 API: lang.invoke.VarHandle", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/invoke/VarHandle.html", kind: official}
+api-sts: {title: "Java SE 27 API: util.concurrent.StructuredTaskScope", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/concurrent/StructuredTaskScope.html", kind: official}
+api-scopedvalue: {title: "Java SE 27 API: lang.ScopedValue", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/ScopedValue.html", kind: official}
+api-cleaner: {title: "Java SE 27 API: lang.ref.Cleaner", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/ref/Cleaner.html", kind: official}
+api-classloader: {title: "Java SE 27 API: lang.ClassLoader", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/ClassLoader.html", kind: official}
+api-collectors: {title: "Java SE 27 API: util.stream.Collectors", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/stream/Collectors.html", kind: official}
+api-gatherers: {title: "Java SE 27 API: util.stream.Gatherers", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/stream/Gatherers.html", kind: official}
+api-stream: {title: "Java SE 27 API: java.util.stream package", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/stream/package-summary.html", kind: official}
+api-jucpkg: {title: "Java SE 27 API: java.util.concurrent (memory consistency properties)", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/concurrent/package-summary.html", kind: official}
+api-refpkg: {title: "Java SE 27 API: java.lang.ref (reachability)", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/ref/package-summary.html", kind: official}
+api-time: {title: "Java SE 27 API: java.time package", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/time/package-summary.html", kind: official}
+gctuning: {title: "HotSpot GC Tuning Guide, Java SE 27", url: "https://docs.oracle.com/en/java/javase/27/gctuning/index.html", kind: official}
+gc-g1: {title: "GC Tuning Guide: Garbage-First (G1) collector", url: "https://docs.oracle.com/en/java/javase/27/gctuning/garbage-first-g1-garbage-collector.html", kind: official}
+gc-g1tune: {title: "GC Tuning Guide: G1 tuning", url: "https://docs.oracle.com/en/java/javase/27/gctuning/garbage-first-garbage-collector-tuning.html", kind: official}
+gc-zgc: {title: "GC Tuning Guide: The Z Garbage Collector", url: "https://docs.oracle.com/en/java/javase/27/gctuning/z-garbage-collector.html", kind: official}
+gc-impl: {title: "GC Tuning Guide: Garbage collector implementation", url: "https://docs.oracle.com/en/java/javase/27/gctuning/garbage-collector-implementation.html", kind: official}
+gc-avail: {title: "GC Tuning Guide: Available collectors", url: "https://docs.oracle.com/en/java/javase/27/gctuning/available-collectors.html", kind: official}
+gc-ref: {title: "GC Tuning Guide: Other considerations (finalization, references, metaspace)", url: "https://docs.oracle.com/en/java/javase/27/gctuning/other-considerations.html", kind: official}
+java-cmd: {title: "The java command, JDK 27", url: "https://docs.oracle.com/en/java/javase/27/docs/specs/man/java.html", kind: official}
+jcmd: {title: "The jcmd command, JDK 27", url: "https://docs.oracle.com/en/java/javase/27/docs/specs/man/jcmd.html", kind: official}
+troubleshoot: {title: "Java SE Troubleshooting Guide", url: "https://docs.oracle.com/en/java/javase/27/troubleshoot/index.html", kind: official}
+troubleshoot-mem: {title: "Troubleshooting Guide: Memory leaks", url: "https://docs.oracle.com/en/java/javase/27/troubleshoot/troubleshooting-memory-leaks.html", kind: official}
+vt-guide: {title: "Java Core Libraries: Virtual threads", url: "https://docs.oracle.com/en/java/javase/27/core/virtual-threads.html", kind: official}
+langchanges: {title: "Java Language Changes by release", url: "https://docs.oracle.com/en/java/javase/27/language/java-language-changes-release.html", kind: official}
+migrate: {title: "JDK Migration Guide", url: "https://docs.oracle.com/en/java/javase/27/migrate/index.html", kind: official}
+roadmap: {title: "Oracle Java SE Support Roadmap", url: "https://www.oracle.com/java/technologies/java-se-support-roadmap.html", kind: official}
+jdk9: {title: "OpenJDK: JDK 9 release page", url: "https://openjdk.org/projects/jdk9/", kind: official}
+jdk11: {title: "OpenJDK: JDK 11 release page", url: "https://openjdk.org/projects/jdk/11/", kind: official}
+jdk17: {title: "OpenJDK: JDK 17 release page", url: "https://openjdk.org/projects/jdk/17/", kind: official}
+jdk21: {title: "OpenJDK: JDK 21 release page", url: "https://openjdk.org/projects/jdk/21/", kind: official}
+jdk25: {title: "OpenJDK: JDK 25 release page", url: "https://openjdk.org/projects/jdk/25/", kind: official}
+jdk26: {title: "OpenJDK: JDK 26 release page", url: "https://openjdk.org/projects/jdk/26/", kind: official}
+jdk27: {title: "OpenJDK: JDK 27 release page", url: "https://openjdk.org/projects/jdk/27/", kind: official}
+jdk28: {title: "OpenJDK: JDK 28 release page", url: "https://openjdk.org/projects/jdk/28/", kind: official}
+jdk7: {title: "OpenJDK: JDK 7 release page", url: "https://openjdk.org/projects/jdk7/", kind: official}
+jdk8: {title: "OpenJDK: JDK 8 release page", url: "https://openjdk.org/projects/jdk8/", kind: official}
+jeps: {title: "JEP index", url: "https://openjdk.org/jeps/0", kind: official}
+jep12: {title: "JEP 12: Preview Features", url: "https://openjdk.org/jeps/12", kind: official}
+jep122: {title: "JEP 122: Remove the Permanent Generation", url: "https://openjdk.org/jeps/122", kind: official}
+jep126: {title: "JEP 126: Lambda Expressions & Virtual Extension Methods", url: "https://openjdk.org/jeps/126", kind: official}
+jep180: {title: "JEP 180: Handle Frequent HashMap Collisions with Balanced Trees", url: "https://openjdk.org/jeps/180", kind: official}
+jep181: {title: "JEP 181: Nest-Based Access Control", url: "https://openjdk.org/jeps/181", kind: official}
+jep197: {title: "JEP 197: Segmented Code Cache", url: "https://openjdk.org/jeps/197", kind: official}
+jep248: {title: "JEP 248: Make G1 the Default Garbage Collector", url: "https://openjdk.org/jeps/248", kind: official}
+jep254: {title: "JEP 254: Compact Strings", url: "https://openjdk.org/jeps/254", kind: official}
+jep261: {title: "JEP 261: Module System", url: "https://openjdk.org/jeps/261", kind: official}
+jep269: {title: "JEP 269: Convenience Factory Methods for Collections", url: "https://openjdk.org/jeps/269", kind: official}
+jep280: {title: "JEP 280: Indify String Concatenation", url: "https://openjdk.org/jeps/280", kind: official}
+jep286: {title: "JEP 286: Local-Variable Type Inference", url: "https://openjdk.org/jeps/286", kind: official}
+jep310: {title: "JEP 310: Application Class-Data Sharing", url: "https://openjdk.org/jeps/310", kind: official}
+jep321: {title: "JEP 321: HTTP Client", url: "https://openjdk.org/jeps/321", kind: official}
+jep361: {title: "JEP 361: Switch Expressions", url: "https://openjdk.org/jeps/361", kind: official}
+jep363: {title: "JEP 363: Remove CMS", url: "https://openjdk.org/jeps/363", kind: official}
+jep374: {title: "JEP 374: Deprecate and Disable Biased Locking", url: "https://openjdk.org/jeps/374", kind: official}
+jep378: {title: "JEP 378: Text Blocks", url: "https://openjdk.org/jeps/378", kind: official}
+jep387: {title: "JEP 387: Elastic Metaspace", url: "https://openjdk.org/jeps/387", kind: official}
+jep394: {title: "JEP 394: Pattern Matching for instanceof", url: "https://openjdk.org/jeps/394", kind: official}
+jep395: {title: "JEP 395: Records", url: "https://openjdk.org/jeps/395", kind: official}
+jep403: {title: "JEP 403: Strongly Encapsulate JDK Internals", url: "https://openjdk.org/jeps/403", kind: official}
+jep409: {title: "JEP 409: Sealed Classes", url: "https://openjdk.org/jeps/409", kind: official}
+jep421: {title: "JEP 421: Deprecate Finalization for Removal", url: "https://openjdk.org/jeps/421", kind: official}
+jep431: {title: "JEP 431: Sequenced Collections", url: "https://openjdk.org/jeps/431", kind: official}
+jep439: {title: "JEP 439: Generational ZGC", url: "https://openjdk.org/jeps/439", kind: official}
+jep440: {title: "JEP 440: Record Patterns", url: "https://openjdk.org/jeps/440", kind: official}
+jep441: {title: "JEP 441: Pattern Matching for switch", url: "https://openjdk.org/jeps/441", kind: official}
+jep444: {title: "JEP 444: Virtual Threads", url: "https://openjdk.org/jeps/444", kind: official}
+jep456: {title: "JEP 456: Unnamed Variables & Patterns", url: "https://openjdk.org/jeps/456", kind: official}
+jep485: {title: "JEP 485: Stream Gatherers", url: "https://openjdk.org/jeps/485", kind: official}
+jep490: {title: "JEP 490: ZGC: Remove the Non-Generational Mode", url: "https://openjdk.org/jeps/490", kind: official}
+jep491: {title: "JEP 491: Synchronize Virtual Threads without Pinning", url: "https://openjdk.org/jeps/491", kind: official}
+jep500: {title: "JEP 500: Prepare to Make Final Mean Final", url: "https://openjdk.org/jeps/500", kind: official}
+jep506: {title: "JEP 506: Scoped Values", url: "https://openjdk.org/jeps/506", kind: official}
+jep512: {title: "JEP 512: Compact Source Files and Instance Main Methods", url: "https://openjdk.org/jeps/512", kind: official}
+jep513: {title: "JEP 513: Flexible Constructor Bodies", url: "https://openjdk.org/jeps/513", kind: official}
+jep514: {title: "JEP 514: Ahead-of-Time Command-Line Ergonomics", url: "https://openjdk.org/jeps/514", kind: official}
+jep519: {title: "JEP 519: Compact Object Headers", url: "https://openjdk.org/jeps/519", kind: official}
+jep521: {title: "JEP 521: Generational Shenandoah", url: "https://openjdk.org/jeps/521", kind: official}
+jep522: {title: "JEP 522: G1: Improve Throughput by Reducing Synchronization", url: "https://openjdk.org/jeps/522", kind: official}
+jep523: {title: "JEP 523: Make G1 the Default in All Environments", url: "https://openjdk.org/jeps/523", kind: official}
+jep531: {title: "JEP 531: Lazy Constants (Third Preview)", url: "https://openjdk.org/jeps/531", kind: official}
+jep532: {title: "JEP 532: Primitive Types in Patterns (Fifth Preview)", url: "https://openjdk.org/jeps/532", kind: official}
+jep533: {title: "JEP 533: Structured Concurrency (Seventh Preview)", url: "https://openjdk.org/jeps/533", kind: official}
+jep534: {title: "JEP 534: Compact Object Headers by Default", url: "https://openjdk.org/jeps/534", kind: official}
+jep535: {title: "JEP 535: Shenandoah: Generational Mode by Default", url: "https://openjdk.org/jeps/535", kind: official}
+jep543: {title: "JEP 543: Structured Concurrency", url: "https://openjdk.org/jeps/543", kind: official}
+jep401: {title: "JEP 401: Value Objects (Preview)", url: "https://openjdk.org/jeps/401", kind: official}
+jep318: {title: "JEP 318: Epsilon: A No-Op Garbage Collector", url: "https://openjdk.org/jeps/318", kind: official}
+hashmap-src: {title: "OpenJDK source: HashMap.java", url: "https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/java/util/HashMap.java", kind: official}
+chm-src: {title: "OpenJDK source: ConcurrentHashMap.java", url: "https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/java/util/concurrent/ConcurrentHashMap.java", kind: official}
+arraylist-src: {title: "OpenJDK source: ArrayList.java", url: "https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/java/util/ArrayList.java", kind: official}
+jol: {title: "OpenJDK Java Object Layout (JOL)", url: "https://github.com/openjdk/jol", kind: official}
+jcstress: {title: "OpenJDK jcstress concurrency stress tests", url: "https://github.com/openjdk/jcstress", kind: official}
+jmh: {title: "OpenJDK JMH", url: "https://github.com/openjdk/jmh", kind: official}
+zgc-wiki: {title: "OpenJDK wiki: ZGC", url: "https://wiki.openjdk.org/display/zgc/Main", kind: official}
+shen-wiki: {title: "OpenJDK wiki: Shenandoah", url: "https://wiki.openjdk.org/display/shenandoah/Main", kind: official}
+cookbook: {title: "Doug Lea: The JSR-133 Cookbook for Compiler Writers", url: "https://gee.cs.oswego.edu/dl/jmm/cookbook.html", kind: supplementary}
+opaque: {title: "Doug Lea: Using JDK 9 Memory Order Modes", url: "https://gee.cs.oswego.edu/dl/html/j9mm.html", kind: supplementary}
+jsr133faq: {title: "Manson & Goetz: JSR 133 (Java Memory Model) FAQ", url: "https://www.cs.umd.edu/~pugh/java/memoryModel/jsr-133-faq.html", kind: supplementary}
+dcl: {title: 'Pugh et al.: The "Double-Checked Locking is Broken" Declaration', url: "https://www.cs.umd.edu/~pugh/java/memoryModel/DoubleCheckedLocking.html", kind: supplementary}
+shipilev-jmm: {title: "Shipilev: Close Encounters of the Java Memory Model Kind", url: "https://shipilev.net/blog/2016/close-encounters-of-jmm-kind/", kind: supplementary}
+mat: {title: "Eclipse Memory Analyzer (MAT)", url: "https://eclipse.dev/mat/", kind: supplementary}
+dop: {title: "Brian Goetz: Data Oriented Programming in Java", url: "https://www.infoq.com/articles/data-oriented-programming-java/", kind: supplementary}
+devjava: {title: "dev.java learning portal", url: "https://dev.java/learn/", kind: official}
+rfc9110: {title: "RFC 9110: HTTP Semantics", url: "https://www.rfc-editor.org/rfc/rfc9110.html", kind: official}
+rfc9113: {title: "RFC 9113: HTTP/2", url: "https://www.rfc-editor.org/rfc/rfc9113.html", kind: official}
+rfc9114: {title: "RFC 9114: HTTP/3", url: "https://www.rfc-editor.org/rfc/rfc9114.html", kind: official}
+rfc9000: {title: "RFC 9000: QUIC", url: "https://www.rfc-editor.org/rfc/rfc9000.html", kind: official}
+rfc9293: {title: "RFC 9293: Transmission Control Protocol", url: "https://www.rfc-editor.org/rfc/rfc9293.html", kind: official}
+rfc8446: {title: "RFC 8446: TLS 1.3", url: "https://www.rfc-editor.org/rfc/rfc8446.html", kind: official}
+rfc6455: {title: "RFC 6455: The WebSocket Protocol", url: "https://www.rfc-editor.org/rfc/rfc6455.html", kind: official}
+rfc1034: {title: "RFC 1034: Domain Names: Concepts", url: "https://www.rfc-editor.org/rfc/rfc1034.html", kind: official}
+rfc6749: {title: "RFC 6749: OAuth 2.0 Authorization Framework", url: "https://www.rfc-editor.org/rfc/rfc6749.html", kind: official}
+rfc9700: {title: "RFC 9700: OAuth 2.0 Security Best Current Practice", url: "https://www.rfc-editor.org/rfc/rfc9700.html", kind: official}
+rfc7636: {title: "RFC 7636: PKCE", url: "https://www.rfc-editor.org/rfc/rfc7636.html", kind: official}
+rfc7519: {title: "RFC 7519: JSON Web Token", url: "https://www.rfc-editor.org/rfc/rfc7519.html", kind: official}
+rfc8725: {title: "RFC 8725: JWT Best Current Practices", url: "https://www.rfc-editor.org/rfc/rfc8725.html", kind: official}
+rfc9309: {title: "RFC 9309: Robots Exclusion Protocol", url: "https://www.rfc-editor.org/rfc/rfc9309.html", kind: official}
+rfc9111: {title: "RFC 9111: HTTP Caching", url: "https://www.rfc-editor.org/rfc/rfc9111.html", kind: official}
+rfc6585: {title: "RFC 6585: Additional HTTP Status Codes (429)", url: "https://www.rfc-editor.org/rfc/rfc6585.html", kind: official}
+oidc: {title: "OpenID Connect Core 1.0", url: "https://openid.net/specs/openid-connect-core-1_0.html", kind: official}
+grpc: {title: "gRPC: Core concepts", url: "https://grpc.io/docs/what-is-grpc/core-concepts/", kind: official}
+owasp-api: {title: "OWASP API Security Top 10 (2023)", url: "https://owasp.org/API-Security/editions/2023/en/0x11-t10/", kind: official}
+owasp-tm: {title: "OWASP Threat Modeling Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html", kind: official}
+owasp-secrets: {title: "OWASP Secrets Management Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html", kind: official}
+owasp-ssrf: {title: "OWASP SSRF Prevention Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html", kind: official}
+sre-slo: {title: "Google SRE Book: Service Level Objectives", url: "https://sre.google/sre-book/service-level-objectives/", kind: official}
+sre-risk: {title: "Google SRE Book: Embracing Risk (error budgets)", url: "https://sre.google/sre-book/embracing-risk/", kind: official}
+sre-monitoring: {title: "Google SRE Book: Monitoring Distributed Systems", url: "https://sre.google/sre-book/monitoring-distributed-systems/", kind: official}
+sre-cascading: {title: "Google SRE Book: Addressing Cascading Failures", url: "https://sre.google/sre-book/addressing-cascading-failures/", kind: official}
+sre-overload: {title: "Google SRE Book: Handling Overload", url: "https://sre.google/sre-book/handling-overload/", kind: official}
+sre-lbfe: {title: "Google SRE Book: Load Balancing at the Frontend", url: "https://sre.google/sre-book/load-balancing-frontend/", kind: official}
+sre-lbdc: {title: "Google SRE Book: Load Balancing in the Datacenter", url: "https://sre.google/sre-book/load-balancing-datacenter/", kind: official}
+sre-consensus: {title: "Google SRE Book: Managing Critical State: Distributed Consensus", url: "https://sre.google/sre-book/managing-critical-state/", kind: official}
+sre-cron: {title: "Google SRE Book: Distributed Periodic Scheduling with Cron", url: "https://sre.google/sre-book/distributed-periodic-scheduling/", kind: official}
+sre-incident: {title: "Google SRE Book: Managing Incidents", url: "https://sre.google/sre-book/managing-incidents/", kind: official}
+sre-alerting: {title: "Google SRE Workbook: Alerting on SLOs", url: "https://sre.google/workbook/alerting-on-slos/", kind: official}
+sre-nalsd: {title: "Google SRE Workbook: Non-Abstract Large System Design", url: "https://sre.google/workbook/non-abstract-design/", kind: official}
+aws-retries: {title: "Amazon Builders' Library: Timeouts, retries, and backoff with jitter", url: "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/", kind: official}
+aws-shed: {title: "Amazon Builders' Library: Using load shedding to avoid overload", url: "https://aws.amazon.com/builders-library/using-load-shedding-to-avoid-overload/", kind: official}
+aws-cache: {title: "Amazon Builders' Library: Caching challenges and strategies", url: "https://aws.amazon.com/builders-library/caching-challenges-and-strategies/", kind: official}
+aws-health: {title: "Amazon Builders' Library: Implementing health checks", url: "https://aws.amazon.com/builders-library/implementing-health-checks/", kind: official}
+aws-queue: {title: "Amazon Builders' Library: Avoiding insurmountable queue backlogs", url: "https://aws.amazon.com/builders-library/avoiding-insurmountable-queue-backlogs/", kind: official}
+aws-dr: {title: "AWS whitepaper: Disaster Recovery of Workloads on AWS", url: "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html", kind: official}
+aws-jitter: {title: "AWS Architecture Blog: Exponential Backoff and Jitter", url: "https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/", kind: official}
+aws-cell: {title: "AWS Well-Architected: Reducing the Scope of Impact with Cell-Based Architecture", url: "https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/reducing-scope-of-impact-with-cell-based-architecture.html", kind: official}
+ddb-pk: {title: "DynamoDB: Designing partition keys", url: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html", kind: official}
+ddb-core: {title: "DynamoDB: Core components", url: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html", kind: official}
+ddb-cons: {title: "DynamoDB: Read consistency", url: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html", kind: official}
+ddb-gsi: {title: "DynamoDB: Global secondary indexes", url: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html", kind: official}
+ddb-limits: {title: "DynamoDB: Burst and adaptive capacity", url: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/burst-adaptive-capacity.html", kind: official}
+ddb-paper: {title: "Amazon DynamoDB (USENIX ATC 2022)", url: "https://www.usenix.org/conference/atc22/presentation/elhemali", kind: paper}
+dynamo: {title: "Dynamo: Amazon's Highly Available Key-value Store (SOSP 2007)", url: "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf", kind: paper}
+s3-presign: {title: "Amazon S3: Presigned URLs", url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html", kind: official}
+s3-mpu: {title: "Amazon S3: Multipart upload", url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html", kind: official}
+kafka: {title: "Apache Kafka documentation", url: "https://kafka.apache.org/documentation/", kind: official}
+kafka-design: {title: "Apache Kafka: Design", url: "https://kafka.apache.org/documentation/#design", kind: official}
+pg-index: {title: "PostgreSQL docs: Indexes", url: "https://www.postgresql.org/docs/current/indexes.html", kind: official}
+pg-explain: {title: "PostgreSQL docs: Using EXPLAIN", url: "https://www.postgresql.org/docs/current/using-explain.html", kind: official}
+pg-mvcc: {title: "PostgreSQL docs: Concurrency control (MVCC)", url: "https://www.postgresql.org/docs/current/mvcc.html", kind: official}
+pg-iso: {title: "PostgreSQL docs: Transaction isolation", url: "https://www.postgresql.org/docs/current/transaction-iso.html", kind: official}
+pg-wal: {title: "PostgreSQL docs: Write-ahead logging", url: "https://www.postgresql.org/docs/current/wal-intro.html", kind: official}
+pg-part: {title: "PostgreSQL docs: Table partitioning", url: "https://www.postgresql.org/docs/current/ddl-partitioning.html", kind: official}
+pg-ha: {title: "PostgreSQL docs: High availability and replication", url: "https://www.postgresql.org/docs/current/high-availability.html", kind: official}
+pg-btree: {title: "PostgreSQL docs: B-tree indexes", url: "https://www.postgresql.org/docs/current/btree.html", kind: official}
+pg-lock: {title: "PostgreSQL docs: SELECT ... SKIP LOCKED", url: "https://www.postgresql.org/docs/current/sql-select.html", kind: official}
+pg-excl: {title: "PostgreSQL docs: Constraints (exclusion constraints)", url: "https://www.postgresql.org/docs/current/ddl-constraints.html", kind: official}
+mysql-innodb: {title: "MySQL docs: Clustered and secondary indexes", url: "https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html", kind: official}
+mysql-repl: {title: "MySQL docs: Replication", url: "https://dev.mysql.com/doc/refman/8.4/en/replication.html", kind: official}
+redis-evict: {title: "Redis docs: Key eviction", url: "https://redis.io/docs/latest/develop/reference/eviction/", kind: official}
+redis-cluster: {title: "Redis docs: Scale with Redis Cluster", url: "https://redis.io/docs/latest/operate/oss_and_stack/management/scaling/", kind: official}
+redis-clusterspec: {title: "Redis docs: Cluster specification", url: "https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/", kind: official}
+redis-persist: {title: "Redis docs: Persistence", url: "https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/", kind: official}
+redis-zset: {title: "Redis docs: Sorted sets", url: "https://redis.io/docs/latest/develop/data-types/sorted-sets/", kind: official}
+redis-geo: {title: "Redis docs: Geospatial", url: "https://redis.io/docs/latest/develop/data-types/geospatial/", kind: official}
+redis-lua: {title: "Redis docs: Scripting with Lua", url: "https://redis.io/docs/latest/develop/programmability/eval-intro/", kind: official}
+redis-lock: {title: "Redis docs: Distributed locks", url: "https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/", kind: official}
+raft: {title: "In Search of an Understandable Consensus Algorithm (Raft)", url: "https://raft.github.io/raft.pdf", kind: paper}
+raftsite: {title: "The Raft Consensus Algorithm", url: "https://raft.github.io/", kind: supplementary}
+cap12: {title: "Brewer: CAP Twelve Years Later", url: "https://www.infoq.com/articles/cap-twelve-years-later-how-the-rules-have-changed/", kind: supplementary}
+pacelc: {title: "Abadi: Consistency Tradeoffs in Modern Distributed Database System Design", url: "https://www.cs.umd.edu/~abadi/papers/abadi-pacelc.pdf", kind: paper}
+lamport: {title: "Lamport: Time, Clocks, and the Ordering of Events", url: "https://lamport.azurewebsites.net/pubs/time-clocks.pdf", kind: paper}
+spanner: {title: "Spanner: Google's Globally-Distributed Database", url: "https://research.google/pubs/spanner-googles-globally-distributed-database-2/", kind: paper}
+jepsen: {title: "Jepsen: Consistency models", url: "https://jepsen.io/consistency/models", kind: supplementary}
+fencing: {title: "Kleppmann: How to do distributed locking", url: "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html", kind: supplementary}
+tail: {title: "Dean & Barroso: The Tail at Scale", url: "https://research.google/pubs/the-tail-at-scale/", kind: paper}
+maglev: {title: "Maglev: A Fast and Reliable Software Network Load Balancer", url: "https://research.google/pubs/maglev-a-fast-and-reliable-software-network-load-balancer/", kind: paper}
+dapper: {title: "Dapper, a Large-Scale Distributed Systems Tracing Infrastructure", url: "https://research.google/pubs/dapper-a-large-scale-distributed-systems-tracing-infrastructure/", kind: paper}
+gfs: {title: "The Google File System", url: "https://research.google/pubs/the-google-file-system/", kind: paper}
+tao: {title: "TAO: Facebook's Distributed Data Store for the Social Graph", url: "https://www.usenix.org/conference/atc13/technical-sessions/presentation/bronson", kind: paper}
+fbmemcache: {title: "Scaling Memcache at Facebook", url: "https://www.usenix.org/conference/nsdi13/technical-sessions/presentation/nishtala", kind: paper}
+sagas: {title: "Garcia-Molina & Salem: Sagas", url: "https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf", kind: paper}
+saga-ms: {title: "microservices.io: Saga", url: "https://microservices.io/patterns/data/saga.html", kind: supplementary}
+outbox-ms: {title: "microservices.io: Transactional outbox", url: "https://microservices.io/patterns/data/transactional-outbox.html", kind: supplementary}
+debezium: {title: "Debezium: Outbox event router", url: "https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html", kind: official}
+cqrs: {title: "Fowler: CQRS", url: "https://martinfowler.com/bliki/CQRS.html", kind: supplementary}
+es-fowler: {title: "Fowler: Event Sourcing", url: "https://martinfowler.com/eaaDev/EventSourcing.html", kind: supplementary}
+monofirst: {title: "Fowler: Monolith First", url: "https://martinfowler.com/bliki/MonolithFirst.html", kind: supplementary}
+bc: {title: "Fowler: Bounded Context", url: "https://martinfowler.com/bliki/BoundedContext.html", kind: supplementary}
+azure-patterns: {title: "Azure Architecture Center: Cloud design patterns", url: "https://learn.microsoft.com/en-us/azure/architecture/patterns/", kind: official}
+envoy-lb: {title: "Envoy: Load balancers", url: "https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/load_balancers", kind: official}
+istio: {title: "Istio: Architecture", url: "https://istio.io/latest/docs/ops/deployment/architecture/", kind: official}
+k8s-probes: {title: "Kubernetes: Liveness, readiness and startup probes", url: "https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/", kind: official}
+resilience4j: {title: "Resilience4j documentation", url: "https://resilience4j.readme.io/docs/getting-started", kind: official}
+otel: {title: "OpenTelemetry: Concepts", url: "https://opentelemetry.io/docs/concepts/", kind: official}
+tracectx: {title: "W3C Trace Context", url: "https://www.w3.org/TR/trace-context/", kind: official}
+prom: {title: "Prometheus: Overview", url: "https://prometheus.io/docs/introduction/overview/", kind: official}
+prom-hist: {title: "Prometheus: Histograms and summaries", url: "https://prometheus.io/docs/practices/histograms/", kind: official}
+grafana: {title: "Grafana documentation", url: "https://grafana.com/docs/grafana/latest/", kind: official}
+stripe-idem: {title: "Stripe API: Idempotent requests", url: "https://docs.stripe.com/api/idempotent_requests", kind: official}
+stripe-rl: {title: "Stripe: Scaling your API with rate limiters", url: "https://stripe.com/blog/rate-limiters", kind: supplementary}
+cf-rl: {title: "Cloudflare: Counting things at scale (sliding window)", url: "https://blog.cloudflare.com/counting-things-a-lot-of-different-things/", kind: supplementary}
+pci: {title: "PCI Security Standards Council: PCI DSS", url: "https://www.pcisecuritystandards.org/standards/pci-dss/", kind: official}
+openconnect: {title: "Netflix Open Connect", url: "https://openconnect.netflix.com/en/", kind: official}
+h3: {title: "H3: Hexagonal hierarchical geospatial indexing system", url: "https://h3geo.org/", kind: official}
+signal: {title: "Signal protocol specifications", url: "https://signal.org/docs/", kind: official}
+wa-e2e: {title: "WhatsApp: About end-to-end encryption", url: "https://faq.whatsapp.com/820124435853543", kind: official}
+tw-timeline: {title: "InfoQ: Timelines at Scale (Twitter, 2013)", url: "https://www.infoq.com/presentations/Twitter-Timeline-Scalability/", kind: supplementary}
+dropbox-magic: {title: "Dropbox Tech: Inside the Magic Pocket", url: "https://dropbox.tech/infrastructure/inside-the-magic-pocket", kind: supplementary}
+dropbox-sync: {title: "Dropbox Tech: Rewriting the heart of our sync engine", url: "https://dropbox.tech/infrastructure/rewriting-the-heart-of-our-sync-engine", kind: supplementary}
+hls: {title: "RFC 8216: HTTP Live Streaming", url: "https://www.rfc-editor.org/rfc/rfc8216.html", kind: official}
+fcm: {title: "Firebase Cloud Messaging documentation", url: "https://firebase.google.com/docs/cloud-messaging", kind: official}
+apns: {title: "Apple: Sending notification requests to APNs", url: "https://developer.apple.com/documentation/usernotifications/sending-notification-requests-to-apns", kind: official}
+flink: {title: "Apache Flink: Timely stream processing", url: "https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/time/", kind: official}
+clickhouse: {title: "ClickHouse: MergeTree table engine", url: "https://clickhouse.com/docs/engines/table-engines/mergetree-family/mergetree", kind: official}
+es-docs: {title: "Elasticsearch: Near real-time search", url: "https://www.elastic.co/docs/manage-data/data-store/near-real-time-search", kind: official}
+google-crawl: {title: "Google Search Central: How Search works", url: "https://developers.google.com/search/docs/fundamentals/how-search-works", kind: official}
+bloom: {title: "Redis docs: Bloom filter", url: "https://redis.io/docs/latest/develop/data-types/probabilistic/bloom-filter/", kind: official}
+hll: {title: "Redis docs: HyperLogLog", url: "https://redis.io/docs/latest/develop/data-types/probabilistic/hyperloglogs/", kind: official}
+kafka42: {title: "Apache Kafka 4.2.0 release announcement (share groups production-ready)", url: "https://kafka.apache.org/blog/2026/02/17/apache-kafka-4.2.0-release-announcement/", kind: official}
+zanzibar: {title: "Zanzibar: Google's Consistent, Global Authorization System (USENIX ATC 2019)", url: "https://www.usenix.org/conference/atc19/presentation/pang", kind: paper}

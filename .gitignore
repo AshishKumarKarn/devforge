@@ -1,0 +1,8 @@
+.venv/
+site/
+.cache/
+__pycache__/
+*.class
+.DS_Store
+.idea/
+.vscode/
