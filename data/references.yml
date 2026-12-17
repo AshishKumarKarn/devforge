@@ -455,3 +455,9 @@ amazon-lp: {title: "Amazon Leadership Principles", url: "https://www.amazon.jobs
 amazon-star: {title: "Amazon Jobs: How we hire, the interview loop", url: "https://www.amazon.jobs/content/en/how-we-hire/interview-loop", kind: official}
 staffeng-archetypes: {title: "StaffEng: Staff engineer archetypes", url: "https://staffeng.com/guides/staff-archetypes/", kind: supplementary}
 google-hiring: {title: "Google Careers: How we hire", url: "https://www.google.com/about/careers/applications/how-we-hire/", kind: official}
+# Kafka sizing
+kafka-producer42: {title: "Apache Kafka 4.2 documentation: Producer configs", url: "https://kafka.apache.org/42/configuration/producer-configs/", kind: official}
+kafka-consumer42: {title: "Apache Kafka 4.2 documentation: Consumer configs", url: "https://kafka.apache.org/42/configuration/consumer-configs/", kind: official}
+kafka-topic42: {title: "Apache Kafka 4.2 documentation: Topic configs", url: "https://kafka.apache.org/42/configuration/topic-configs/", kind: official}
+kip-126: {title: "KIP-126: Allow KafkaProducer to split and resend oversized batches", url: "https://cwiki.apache.org/confluence/display/KAFKA/KIP-126+-+Allow+KafkaProducer+to+split+and+resend+oversized+batches.", kind: official}
+claim-check: {title: "Enterprise Integration Patterns: Claim Check", url: "https://www.enterpriseintegrationpatterns.com/patterns/messaging/StoreInLibrary.html", kind: supplementary}

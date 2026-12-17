@@ -6,7 +6,7 @@ objectives:
   - Choose partition count and key
   - Configure producers and consumers for durability
 prereqs: [hld/08-messaging/index.md]
-related: [hld/08-messaging/delivery-semantics.md, hld/07-distributed-systems/consensus.md]
+related: [hld/08-messaging/delivery-semantics.md, hld/07-distributed-systems/consensus.md, hld/00-foundations/04-building-blocks/04-kafka-sizing-and-limits.md]
 refs: [kafka, kafka-design, kafka42]
 ---
 # Kafka architecture
@@ -72,11 +72,21 @@ while (running) {
 
 ## Number of partitions
 
-`max(target throughput / per-partition producer throughput, target throughput / per-consumer throughput)`.
+Take the largest of three numbers:
 
-Example: 100,000 messages/s, one consumer processes 2,000/s: at least 50 partitions, with a reserve 60 to 100.
+- **writes**: target MB/s ÷ what one partition sustains on your brokers;
+- **consumers**: target msg/s ÷ what one consumer processes (a group can use at most one consumer per partition);
+- **keys**: enough that the hottest key's partition is not overloaded.
 
-Too many cost memory, open files and failover time. And **increasing changes the key mapping**: new messages for a key go to a different partition, and order is broken across the change. So plan a reserve at the beginning.
+Example: 100,000 messages/s, one consumer processes 2,000/s: at least 50 partitions; with growth headroom 60 to 100, ideally a number with many divisors such as 60 or 96.
+
+Too many cost memory, open files, replication work, smaller producer batches and longer failover. And **increasing changes the key mapping**: new messages for a key go to a different partition, and order is broken across the change; partitions can never be decreased. So plan a reserve at the beginning.
+
+## Message size
+
+The broker accepts record batches up to `message.max.bytes` (about 1 MiB by default, after compression; per topic `max.message.bytes`), and the producer refuses records above `max.request.size` (1 MiB). Raise them together, or better, keep events small: compress, send ids instead of whole entities, and put files in object storage with a reference in the event (claim check). Size problems often appear only under load, when batches fill up and large records slow followers until they drop out of the ISR.
+
+Every limit, why load makes them worse, partition sizing in depth and how replication factor and `min.insync.replicas` behave as brokers fail are covered in [Kafka sizing and limits](../00-foundations/04-building-blocks/04-kafka-sizing-and-limits.md).
 
 ## Retention
 

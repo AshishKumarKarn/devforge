@@ -7,7 +7,7 @@ objectives:
   - Explain replication with the ISR, high watermark and leader epochs, and what acks and min.insync.replicas guarantee
   - Explain consumer groups, idempotent producers, transactions, compaction and the KRaft controller quorum
 prereqs: [hld/00-foundations/04-building-blocks/03-message-queues.md, hld/08-messaging/kafka.md]
-related: [hld/08-messaging/delivery-semantics.md, hld/00-foundations/07-replication/04-leader-failover.md, hld/00-foundations/08-consensus/02-raft.md, hld/00-foundations/08-consensus/04-two-phase-commit.md]
+related: [hld/00-foundations/04-building-blocks/04-kafka-sizing-and-limits.md, hld/08-messaging/delivery-semantics.md, hld/00-foundations/07-replication/04-leader-failover.md, hld/00-foundations/08-consensus/02-raft.md, hld/00-foundations/08-consensus/04-two-phase-commit.md]
 refs: [kafka-design42, kafka-broker42, kafka-kraft42, kafka40, kafka42, kip-98, kip-101, kip-848]
 ---
 # Kafka internals

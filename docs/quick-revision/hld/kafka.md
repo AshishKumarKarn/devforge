@@ -45,7 +45,30 @@ refs: [kafka, kafka-design, kafka42]
 
 ## Sizing
 
-partitions ≥ target throughput / per-consumer throughput, with headroom. Storage = rate × retention × RF.
+- Partitions = max(write MB/s ÷ per-partition MB/s, msg/s ÷ per-consumer msg/s, hot-key needs) × growth; round to many divisors (12, 24, 60, 96). Never decreasable; increasing breaks key order.
+- Too many partitions: files and memory per replica, replication work, smaller batches, slower failover.
+- Storage = rate × retention × RF.
+
+## Size limits (defaults)
+
+| Setting | Default | Note |
+|---|---|---|
+| broker `message.max.bytes` / topic `max.message.bytes` | ~1 MiB | per batch, after compression |
+| producer `max.request.size` | 1 MiB | rejects larger records before sending |
+| producer `batch.size` / `linger.ms` | 16 KiB / 5 ms | keep `batch.size` well below the broker limit |
+| consumer and replica fetch sizes | 1 MiB per partition | soft: a bigger first batch is still returned |
+
+Large payloads: compress (zstd, lz4) or use a **claim check** (object storage + reference event).
+
+## ISR under failure (RF 3, min ISR 2, acks=all)
+
+| Brokers down | Writes | Reads |
+|---|---|---|
+| 1 | accepted, 2 copies | yes |
+| 2 | rejected (`NotEnoughReplicas`) | committed data, yes |
+| 3 | partition offline | no |
+
+Followers that lag longer than `replica.lag.time.max.ms` (30 s), for example fetching large records, leave the ISR; watch `UnderMinIsrPartitionCount`. Details: [Kafka sizing and limits](../../hld/00-foundations/04-building-blocks/04-kafka-sizing-and-limits.md).
 
 ## Rapid-fire questions
 
