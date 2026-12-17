@@ -288,3 +288,15 @@ cassandra-repair: {title: "Apache Cassandra: Repair (anti-entropy with Merkle tr
 pg-logical: {title: "PostgreSQL: Logical replication", url: "https://www.postgresql.org/docs/current/logical-replication.html", kind: official}
 pg-standby: {title: "PostgreSQL: Log-shipping standby servers", url: "https://www.postgresql.org/docs/current/warm-standby.html", kind: official}
 nginx-proxy: {title: "NGINX: ngx_http_proxy_module", url: "https://nginx.org/en/docs/http/ngx_http_proxy_module.html", kind: official}
+kafka-design42: {title: "Apache Kafka 4.2 documentation: Design", url: "https://kafka.apache.org/42/design/design/", kind: official}
+kafka-broker42: {title: "Apache Kafka 4.2 documentation: Broker configs", url: "https://kafka.apache.org/42/configuration/broker-configs/", kind: official}
+kafka-kraft42: {title: "Apache Kafka 4.2 documentation: KRaft", url: "https://kafka.apache.org/42/operations/kraft/", kind: official}
+kafka40: {title: "Apache Kafka 4.0.0 release announcement (ZooKeeper removed, KIP-848 GA)", url: "https://kafka.apache.org/blog/2025/03/18/apache-kafka-4.0.0-release-announcement/", kind: official}
+kip-98: {title: "KIP-98: Exactly Once Delivery and Transactional Messaging", url: "https://cwiki.apache.org/confluence/display/KAFKA/KIP-98+-+Exactly+Once+Delivery+and+Transactional+Messaging", kind: official}
+kip-101: {title: "KIP-101: Use leader epoch rather than high watermark for truncation", url: "https://cwiki.apache.org/confluence/display/KAFKA/KIP-101+-+Alter+Replication+Protocol+to+use+Leader+Epoch+rather+than+High+Watermark+for+Truncation", kind: official}
+kip-848: {title: "KIP-848: The Next Generation of the Consumer Rebalance Protocol", url: "https://cwiki.apache.org/confluence/display/KAFKA/KIP-848%3A+The+Next+Generation+of+the+Consumer+Rebalance+Protocol", kind: official}
+swim: {title: "SWIM: Scalable Weakly-consistent Infection-style Process Group Membership Protocol (DSN 2002)", url: "https://www.cs.cornell.edu/projects/Quicksilver/public_pdfs/SWIM.pdf", kind: paper}
+phi-accrual: {title: "Hayashibara et al.: The phi accrual failure detector (JAIST research report, 2004)", url: "https://dspace.jaist.ac.jp/dspace/bitstream/10119/4784/1/IS-RR-2004-010.pdf", kind: paper}
+cassandra-gossip: {title: "Apache Cassandra: Dynamo architecture (gossip and failure detection)", url: "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html", kind: official}
+pg-prepare: {title: "PostgreSQL: PREPARE TRANSACTION", url: "https://www.postgresql.org/docs/current/sql-prepare-transaction.html", kind: official}
+pg-2pc: {title: "PostgreSQL: Two-phase transactions", url: "https://www.postgresql.org/docs/current/two-phase.html", kind: official}

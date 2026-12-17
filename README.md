@@ -7,7 +7,7 @@ by GitHub Actions. No proprietary tools are needed.
 | Course | Status | Content |
 |---|---|---|
 | Core Java Masterclass | active | 16 chapters, 51 lessons |
-| High-Level Design Masterclass | active | Foundations (10 groups, 35 concept pages) plus 16 chapters, 61 lessons including 24 system designs |
+| High-Level Design Masterclass | active | Foundations (10 groups, 38 concept pages) plus 16 chapters, 61 lessons including 24 system designs |
 | Quick Revision Academy | active | 22 standalone refreshers (11 Java, 11 HLD) |
 | 19 further courses | planned | listed on the roadmap only; no placeholder lessons |
 
