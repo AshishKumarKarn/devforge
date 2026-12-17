@@ -1,29 +1,40 @@
 /* DevForge page reader (docs/assets/js/reader.js) */
 .df-reader {
   position: sticky; top: 2.6rem; z-index: 3;
-  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem;
-  margin: 0 0 1.2rem; padding: .35rem .5rem;
+  margin: 0 0 1.2rem; padding: .3rem .45rem;
   background: var(--df-surface, var(--md-default-bg-color));
   border: 1px solid var(--df-line, var(--md-default-fg-color--lightest));
   border-radius: var(--df-radius, 12px);
   box-shadow: var(--md-shadow-z1);
-  font-size: .68rem;
+  font-size: .68rem; line-height: 1.3;
 }
+.df-reader[hidden] { display: none; }
 .df-reader svg { width: 1.15em; height: 1.15em; fill: currentColor; flex: none; }
-.df-reader__listen, .df-reader__btn {
-  display: inline-flex; align-items: center; gap: .35rem; cursor: pointer;
-  color: var(--md-default-fg-color); background: transparent;
-  border: 1px solid transparent; border-radius: 8px; padding: .3rem .55rem; font: inherit;
+.df-reader__head { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; }
+.df-reader__grip {
+  display: inline-flex; padding: .3rem .1rem; border: 0; border-radius: 6px; background: none;
+  color: var(--df-soft, var(--md-default-fg-color--light)); cursor: grab; touch-action: none;
 }
-.df-reader__listen { font-weight: 600; }
-.df-reader__listen:hover, .df-reader__btn:hover { border-color: var(--df-line, currentColor); }
-.df-reader__listen:focus-visible, .df-reader__btn:focus-visible,
+.df-reader--dragging, .df-reader--dragging .df-reader__grip { cursor: grabbing; user-select: none; }
+.df-reader__title { display: inline-flex; align-items: center; gap: .35rem; font-weight: 600; }
+.df-reader--active .df-reader__title { color: var(--md-accent-fg-color); }
+.df-reader__btn {
+  display: inline-flex; align-items: center; cursor: pointer; padding: .3rem;
+  color: var(--md-default-fg-color); background: transparent;
+  border: 1px solid transparent; border-radius: 8px; font: inherit;
+}
+.df-reader__btn:hover { border-color: var(--df-line, currentColor); }
+.df-reader__btn:focus-visible, .df-reader__grip:focus-visible,
 .df-reader select:focus-visible, .df-reader input:focus-visible { outline: 2px solid var(--md-accent-fg-color); outline-offset: 1px; }
-.df-reader--active .df-reader__listen { color: var(--md-accent-fg-color); }
-.df-reader__panel { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; flex: 1; }
+.df-reader__group, .df-reader__window { display: inline-flex; gap: .1rem; }
+.df-reader__status { margin-left: auto; color: var(--df-soft, var(--md-default-fg-color--light)); font-variant-numeric: tabular-nums; }
+.df-reader__window [data-reader="dock"] { display: none; }
+.df-reader--floating .df-reader__window [data-reader="dock"] { display: inline-flex; }
+.df-reader__panel {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem;
+  margin-top: .3rem; padding: .4rem .2rem .1rem; border-top: 1px solid var(--df-line, var(--md-default-fg-color--lightest));
+}
 .df-reader__panel[hidden] { display: none; }
-.df-reader__group { display: inline-flex; gap: .1rem; }
-.df-reader__btn { padding: .3rem; }
 .df-reader__field { display: inline-flex; align-items: center; gap: .35rem; color: var(--df-soft, var(--md-default-fg-color--light)); }
 .df-reader select {
   font: inherit; color: var(--md-default-fg-color); background: var(--df-surface-2, transparent);
@@ -31,7 +42,35 @@
 }
 .df-reader input[type="range"] { width: 6rem; accent-color: var(--md-accent-fg-color); }
 .df-reader__check input { accent-color: var(--md-accent-fg-color); }
-.df-reader__status { margin-left: auto; color: var(--df-soft, var(--md-default-fg-color--light)); font-variant-numeric: tabular-nums; }
+
+/* dragged out of the page: floats over it */
+.df-reader--floating {
+  position: fixed; z-index: 4; margin: 0; width: min(34rem, calc(100vw - 1rem));
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  font-size: .68rem;
+}
+
+/* minimized: a round accent button, tap to open, drag to move */
+.df-reader-fab {
+  position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 4;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 3rem; height: 3rem; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  background: var(--md-accent-fg-color); color: var(--md-accent-bg-color, #fff);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  transition: transform .15s, box-shadow .15s;
+}
+.df-reader-fab[hidden] { display: none; }
+.df-reader-fab svg { width: 1.4rem; height: 1.4rem; fill: currentColor; pointer-events: none; }
+.df-reader-fab:hover { transform: scale(1.06); }
+.df-reader-fab:focus-visible { outline: 3px solid var(--md-default-fg-color); outline-offset: 3px; }
+.df-reader-fab--lifted { transform: scale(1.15); box-shadow: 0 12px 28px rgba(0, 0, 0, .45); cursor: grabbing; transition: none; }
+.df-reader-fab--playing::after {
+  content: ""; position: absolute; inset: -5px; border-radius: 50%;
+  border: 2px solid var(--md-accent-fg-color); animation: df-reader-pulse 1.6s ease-out infinite;
+}
+@keyframes df-reader-pulse { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(1.35); } }
+@media (prefers-reduced-motion: reduce) { .df-reader-fab--playing::after { animation: none; opacity: .7; } }
 
 /* the block being read, and the word, where the voice reports word boundaries */
 .md-typeset .df-reading {
@@ -46,7 +85,8 @@
 
 @media screen and (max-width: 44.9375em) {
   .df-reader { top: 2.4rem; }
-  .df-reader__status { flex-basis: 100%; margin-left: 0; }
+  .df-reader__title span { display: none; }
+  .df-reader__btn { padding: .4rem; }
 }
 /* "Read from here", shown over a text selection */
 .df-reader-here {
@@ -60,4 +100,4 @@
 .df-reader-here svg { width: .9rem; height: .9rem; fill: currentColor; }
 .df-reader-here:focus-visible { outline: 2px solid var(--md-default-fg-color); outline-offset: 2px; }
 
-@media print { .df-reader-here, .df-reader { display: none; } .md-typeset .df-reading { background: none; box-shadow: none; } }
+@media print { .df-reader-fab, .df-reader-here, .df-reader { display: none; } .md-typeset .df-reading { background: none; box-shadow: none; } }

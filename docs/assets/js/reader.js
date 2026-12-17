@@ -13,6 +13,14 @@
  *   volume, language, accent, female or male voice, a specific voice, and auto-scroll.
  *   Select any text on the page (double-click a word, or long-press on a phone) and a
  *   "Read from here" button starts reading at that word.
+ *
+ * Layout
+ *   The bar sits at the top of the article. Its settings row collapses (chevron), the
+ *   whole bar minimizes to a round button in the corner, and dragging the grip (or the
+ *   arrow keys on it) pulls the bar out to float anywhere on screen; the dock button or a
+ *   double-click on the grip puts it back. Layout is remembered across pages.
+ *   The minimized button opens the bar on a click or tap; drag it with the mouse, or on a
+ *   touch screen touch and hold it, then drag.
  *   The block being read is highlighted (and the word, where the voice reports word
  *   boundaries), and the page scrolls to follow it. Settings persist in localStorage.
  *
@@ -50,6 +58,11 @@
     next: "M16,18H18V6H16M6,18L14.5,12L6,6V18Z",
     volume: "M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.84 14,18.7V20.77C18,19.86 21,16.28 21,12C21,7.72 18,4.14 14,3.23M16.5,12C16.5,10.23 15.5,8.71 14,7.97V16C15.5,15.29 16.5,13.76 16.5,12M3,9V15H7L12,20V4L7,9H3Z",
     here: "M8,5.14V19.14L19,12.14L8,5.14Z",
+    grip: "M7,19V17H9V19H7M11,19V17H13V19H11M15,19V17H17V19H15M7,15V13H9V15H7M11,15V13H13V15H11M15,15V13H17V15H15M7,11V9H9V11H7M11,11V9H13V11H11M15,11V9H17V11H15M7,7V5H9V7H7M11,7V5H13V7H11M15,7V5H17V7H15Z",
+    expand: "M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z",
+    collapse: "M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z",
+    minimize: "M20,14H4V10H20",
+    dock: "M20,2H4C2.89,2 2,2.89 2,4V20A2,2 0 0,0 4,22H20A2,2 0 0,0 22,20V4C22,2.89 21.1,2 20,2M20,20H4V8H20V20Z",
     listen: "M12,1C7,1 3,5 3,10V17A3,3 0 0,0 6,20H9V12H5V10A7,7 0 0,1 12,3A7,7 0 0,1 19,10V12H15V20H18A3,3 0 0,0 21,17V10C21,5 16.97,1 12,1Z"
   };
   var SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
@@ -92,7 +105,11 @@
       accents: s.accents || {},        // chosen accent per language: {en: "en-GB"}
       gender: ["any", "female", "male"].indexOf(s.gender) >= 0 ? s.gender : "any",
       voices: s.voices || {},          // chosen voice name per language
-      follow: s.follow !== false
+      follow: s.follow !== false,
+      collapsed: s.collapsed !== false,  // settings row hidden
+      minimized: s.minimized === true,   // only the round button shows
+      float: s.float && typeof s.float.x === "number" ? s.float : null,  // {x, y} when dragged out
+      fab: s.fab && typeof s.fab.x === "number" ? s.fab : null           // where the minimized button was dragged
     };
   }
 
@@ -323,6 +340,7 @@
 
   function setStatus(text) {
     if (state && state.statusEl) state.statusEl.textContent = text;
+    updateFab();
   }
 
   function progress() {
@@ -548,7 +566,7 @@
     state.chunk = 0;
     for (var i = 0; i < chunksOf.length; i++) if (chunksOf[i].start <= spot.offset) state.chunk = i;
     state.startAt = spot.offset;
-    openPanel();
+    reveal();
     state.status = "paused";                                   // play() resumes from the spot set above
     play(false);
   }
@@ -586,9 +604,10 @@
     bar.setAttribute("role", "region");
     bar.setAttribute("aria-label", "Read this page aloud");
     bar.innerHTML =
-      '<button type="button" class="df-reader__listen" data-reader="toggle" aria-expanded="false">' +
-        icon("listen") + "<span>Listen</span></button>" +
-      '<div class="df-reader__panel" hidden>' +
+      '<div class="df-reader__head">' +
+        '<button type="button" class="df-reader__grip" data-reader="grip" aria-label="Move the reader: drag, or use the arrow keys; Home puts it back" title="Drag to move · double-click to dock">' +
+          icon("grip") + "</button>" +
+        '<span class="df-reader__title">' + icon("listen") + "<span>Listen</span></span>" +
         '<div class="df-reader__group">' +
           button("prev", "Previous block", "prev") +
           button("play", "Play", "play") +
@@ -596,6 +615,14 @@
           button("stop", "Stop", "stop") +
           button("next", "Next block", "next") +
         "</div>" +
+        '<span class="df-reader__status" aria-live="polite"></span>' +
+        '<div class="df-reader__window">' +
+          '<button type="button" class="df-reader__btn" data-reader="toggle" aria-expanded="false"></button>' +
+          button("dock", "Put back at the top of the page", "dock") +
+          button("minimize", "Minimize the reader", "minimize") +
+        "</div>" +
+      "</div>" +
+      '<div class="df-reader__panel">' +
         '<label class="df-reader__field"><span>Speed</span><select data-reader="rate">' +
           options(SPEEDS.map(function (s) { return [s, s + "×"]; }), settings.rate) + "</select></label>" +
         '<label class="df-reader__field df-reader__volume" title="Volume">' + icon("volume") +
@@ -607,10 +634,228 @@
           options(GENDERS, settings.gender) + "</select></label>" +
         '<label class="df-reader__field"><select data-reader="voice" aria-label="Voice name"></select></label>' +
         '<label class="df-reader__field df-reader__check"><input type="checkbox" data-reader="follow"><span>Auto-scroll</span></label>' +
-        '<span class="df-reader__status" aria-live="polite"></span>' +
       "</div>";
     return bar;
   }
+
+  /* ---------- layout: collapse, minimize, float and dock ---------- */
+
+  var fab = null;   // the round button shown while minimized; lives across pages
+
+  function applyCollapsed() {
+    var panel = state.bar.querySelector(".df-reader__panel");
+    var toggle = state.bar.querySelector('[data-reader="toggle"]');
+    var label = settings.collapsed ? "Show settings" : "Hide settings";
+    panel.hidden = settings.collapsed;
+    toggle.setAttribute("aria-expanded", String(!settings.collapsed));
+    toggle.setAttribute("aria-label", label);
+    toggle.title = label;
+    toggle.innerHTML = icon(settings.collapsed ? "expand" : "collapse");
+    if (!settings.collapsed) fillLanguageControls();
+    if (isFloating()) place(settings.float.x, settings.float.y);   // height changed: stay on screen
+  }
+
+  function isFloating() {
+    return state.bar.classList.contains("df-reader--floating");
+  }
+
+  function place(x, y) {
+    var bar = state.bar;
+    var w = bar.offsetWidth, h = bar.offsetHeight;
+    var vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    x = Math.round(Math.min(Math.max(4, x), Math.max(4, vw - w - 4)));
+    y = Math.round(Math.min(Math.max(4, y), Math.max(4, vh - h - 4)));
+    bar.style.left = x + "px";
+    bar.style.top = y + "px";
+    settings.float = { x: x, y: y };
+  }
+
+  function floatAt(x, y) {
+    var bar = state.bar;
+    if (!isFloating()) {
+      bar.classList.add("df-reader--floating");
+      document.body.appendChild(bar);                          // out of the article: fixed to the window
+    }
+    place(x, y);
+  }
+
+  function dock() {
+    var bar = state.bar;
+    bar.classList.remove("df-reader--floating");
+    bar.style.left = bar.style.top = "";
+    state.root.insertBefore(bar, state.root.firstChild);
+    settings.float = null;
+    saveSettings();
+  }
+
+  function minimize() {
+    settings.minimized = true;
+    saveSettings();
+    applyMinimized();
+    fab.focus();
+  }
+
+  /** Brings the bar back if it is minimized. */
+  function reveal() {
+    if (!settings.minimized) return;
+    settings.minimized = false;
+    saveSettings();
+    applyMinimized();
+  }
+
+  function applyMinimized() {
+    if (!fab) {
+      fab = document.createElement("button");
+      fab.type = "button";
+      fab.className = "df-reader-fab";
+      fab.innerHTML = icon("listen");
+      wireFab(fab);
+      document.body.appendChild(fab);
+    }
+    state.bar.hidden = settings.minimized;
+    fab.hidden = !settings.minimized;
+    if (settings.minimized && settings.fab) placeFab(settings.fab.x, settings.fab.y);
+    if (settings.minimized) hideHere();
+    else if (isFloating()) place(settings.float.x, settings.float.y);
+    updateFab();
+  }
+
+  function updateFab() {
+    if (!fab || !state) return;
+    var reading = state.status !== "idle";
+    var label = "Open the reader" + (reading ? " (" + (state.status === "paused" ? "paused" : "reading") + " " + progress() + ")" : "");
+    fab.setAttribute("aria-label", label);
+    fab.title = label;
+    fab.classList.toggle("df-reader-fab--playing", state.status === "playing");
+  }
+
+  function placeFab(x, y) {
+    var size = fab.offsetWidth || 48;
+    var vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    x = Math.round(Math.min(Math.max(6, x), vw - size - 6));
+    y = Math.round(Math.min(Math.max(6, y), vh - size - 6));
+    fab.style.left = x + "px";
+    fab.style.top = y + "px";
+    fab.style.right = fab.style.bottom = "auto";
+    settings.fab = { x: x, y: y };
+  }
+
+  /** Click or tap opens the reader; mouse press-and-drag moves it; on touch, hold first, then drag. */
+  function wireFab(btn) {
+    var HOLD = 350;
+    var drag = null;          // the gesture in progress
+    var suppressClick = false;
+
+    btn.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0) return;
+      var r = btn.getBoundingClientRect();
+      drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, dx: e.clientX - r.left, dy: e.clientY - r.top,
+               touch: e.pointerType !== "mouse", armed: e.pointerType === "mouse", moving: false, timer: 0 };
+      if (drag.touch) {
+        drag.timer = setTimeout(function () {               // held long enough: now it can be dragged
+          if (!drag) return;
+          drag.armed = true;
+          btn.classList.add("df-reader-fab--lifted");
+          if (navigator.vibrate) navigator.vibrate(15);
+        }, HOLD);
+      }
+      try { btn.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ }
+    });
+
+    btn.addEventListener("pointermove", function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dist = Math.abs(e.clientX - drag.x0) + Math.abs(e.clientY - drag.y0);
+      if (!drag.armed) {                                    // a touch that moves before the hold ends is a swipe, not a drag
+        if (dist > 10) { clearTimeout(drag.timer); drag.cancelled = true; }
+        return;
+      }
+      if (!drag.moving && dist < 5) return;
+      drag.moving = true;
+      btn.classList.add("df-reader-fab--lifted");
+      placeFab(e.clientX - drag.dx, e.clientY - drag.dy);
+      e.preventDefault();
+    });
+
+    function end(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      clearTimeout(drag.timer);
+      btn.classList.remove("df-reader-fab--lifted");
+      if (drag.moving) { saveSettings(); suppressClick = true; }
+      else if (drag.cancelled || (drag.touch && drag.armed)) suppressClick = true;   // a swipe, or a hold without a move
+      drag = null;
+    }
+    btn.addEventListener("pointerup", end);
+    btn.addEventListener("pointercancel", function (e) { end(e); suppressClick = false; });
+    btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });   // long-press must not open a menu
+
+    btn.addEventListener("click", function () {             // also Enter and Space from the keyboard
+      if (suppressClick) { suppressClick = false; return; }
+      reveal();
+      if (state) state.bar.querySelector('[data-reader="play"]').focus();
+    });
+
+    btn.addEventListener("keydown", function (e) {
+      var step = e.shiftKey ? 80 : 20;
+      var d = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
+      if (!d) return;
+      var r = btn.getBoundingClientRect();
+      placeFab(r.left + d[0], r.top + d[1]);
+      saveSettings();
+      e.preventDefault();
+    });
+  }
+
+  function wireLayout(bar) {
+    var head = bar.querySelector(".df-reader__head");
+    var grip = bar.querySelector('[data-reader="grip"]');
+
+    head.addEventListener("pointerdown", function (e) {
+      // drag by the grip, or by any empty part of the header
+      if (e.button !== 0 || (e.target.closest("button, select, input, label") && !e.target.closest(".df-reader__grip"))) return;
+      var r = bar.getBoundingClientRect();
+      var dx = e.clientX - r.left, dy = e.clientY - r.top;
+      var moved = false;
+      try { head.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ }
+      function move(ev) {
+        if (!moved && Math.abs(ev.clientX - e.clientX) + Math.abs(ev.clientY - e.clientY) < 5) return;
+        if (!moved) { moved = true; bar.classList.add("df-reader--dragging"); }
+        floatAt(ev.clientX - dx, ev.clientY - dy);
+      }
+      function up() {
+        head.removeEventListener("pointermove", move);
+        head.removeEventListener("pointerup", up);
+        head.removeEventListener("pointercancel", up);
+        bar.classList.remove("df-reader--dragging");
+        if (moved) saveSettings();
+      }
+      head.addEventListener("pointermove", move);
+      head.addEventListener("pointerup", up);
+      head.addEventListener("pointercancel", up);
+      e.preventDefault();                                      // no text selection while dragging
+    });
+
+    grip.addEventListener("dblclick", function () { if (isFloating()) dock(); });
+    grip.addEventListener("keydown", function (e) {
+      var step = e.shiftKey ? 80 : 20;
+      var d = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
+      if (e.key === "Home" || e.key === "Escape") {
+        if (isFloating()) { dock(); grip.focus(); }
+        e.preventDefault();
+        return;
+      }
+      if (!d) return;
+      var r = bar.getBoundingClientRect();
+      floatAt(r.left + d[0], r.top + d[1]);
+      grip.focus();
+      saveSettings();
+      e.preventDefault();
+    });
+  }
+
+  window.addEventListener("resize", function () {
+    if (state && isFloating()) { place(settings.float.x, settings.float.y); saveSettings(); }
+    if (fab && !fab.hidden && settings.fab) placeFab(settings.fab.x, settings.fab.y);
+  });
 
   function fillLanguageControls() {
     if (!state) return;
@@ -630,14 +875,6 @@
     if (state.status === "idle") setStatus(c.note);
   }
 
-  function openPanel() {
-    var panel = state.bar.querySelector(".df-reader__panel");
-    if (!panel.hidden) return;
-    panel.hidden = false;
-    state.bar.querySelector('[data-reader="toggle"]').setAttribute("aria-expanded", "true");
-    fillLanguageControls();
-  }
-
   function updateButtons() {
     if (!state) return;
     var playBtn = state.bar.querySelector('[data-reader="play"]');
@@ -647,11 +884,10 @@
     playBtn.title = label;
     state.bar.classList.toggle("df-reader--active", state.status !== "idle");
     state.bar.classList.toggle("df-reader--paused", state.status === "paused");
+    updateFab();
   }
 
   function wire(bar) {
-    var panel = bar.querySelector(".df-reader__panel");
-    var toggle = bar.querySelector('[data-reader="toggle"]');
     bar.querySelector('[data-reader="volume"]').value = String(settings.volume);
     bar.querySelector('[data-reader="follow"]').checked = settings.follow;
     fillLanguageControls();
@@ -661,8 +897,13 @@
       if (!b || b.tagName !== "BUTTON") return;
       var action = b.getAttribute("data-reader");
       if (action === "toggle") {
-        if (panel.hidden) { openPanel(); if (state.status === "idle") play(false); }
-        else { panel.hidden = true; toggle.setAttribute("aria-expanded", "false"); }
+        settings.collapsed = !settings.collapsed;
+        saveSettings();
+        applyCollapsed();
+      } else if (action === "minimize") {
+        minimize();
+      } else if (action === "dock") {
+        dock();
       } else if (action === "play") {
         state.status === "playing" ? pause() : play(false);
       } else if (action === "restart") {
@@ -695,16 +936,21 @@
     bar.querySelector('[data-reader="volume"]').addEventListener("input", function (e) {
       settings.volume = parseFloat(e.target.value);
     });
+    wireLayout(bar);
   }
 
   /* ---------- lifecycle ---------- */
 
   function mount() {
-    if (state) stop();
-    hideHere();                                         // instant navigation: leave the old page silently
+    if (state) stop();                                         // instant navigation: leave the old page silently
+    hideHere();
     document.querySelectorAll(".df-reader").forEach(function (b) { b.remove(); });
     var root = document.querySelector(".md-content article");
-    if (!root || document.querySelector(".df-reader-off")) { state = null; return; }
+    if (!root || document.querySelector(".df-reader-off")) {
+      state = null;
+      if (fab) fab.hidden = true;
+      return;
+    }
     var bar = buildBar();
     root.insertBefore(bar, root.firstChild);
     state = {
@@ -712,6 +958,9 @@
       segments: [], seg: 0, chunk: 0, status: "idle", token: 0, utterance: null
     };
     wire(bar);
+    applyCollapsed();
+    if (settings.float) floatAt(settings.float.x, settings.float.y);
+    applyMinimized();
   }
 
   function voicesChanged() {

@@ -89,7 +89,7 @@ PROBE = r"""<script>
     window.scrollTo(0, 0);
 
     // controls, step by step (utterances do not end on their own yet)
-    q("toggle").click();
+    q("play").click();
     steps.started = st().status;
     steps.firstVoice = last().voice;                       // saved preference: male, Indian English
     q("play").click();  steps.paused = st().status + "|" + q("play").getAttribute("aria-label");
@@ -124,9 +124,70 @@ PROBE = r"""<script>
       steps.hereBlock = document.querySelector(".df-reading") === para;
       steps.hereStatus = st().status;
       q("stop").click();
-      fullRead();
+      layoutTests(fullRead);
     }, 600);
   }, 300);
+
+  function layoutTests(next) {
+    var bar = document.querySelector(".df-reader");
+    var steps = window.__steps;
+    var q = function (a) { return bar.querySelector('[data-reader="' + a + '"]'); };
+    var panel = bar.querySelector(".df-reader__panel");
+    var article = document.querySelector(".md-content article");
+    function ptr(el, type, x, y, kind) {
+      el.dispatchEvent(new PointerEvent(type, {bubbles: true, cancelable: true, pointerId: kind === "touch" ? 2 : 1,
+        pointerType: kind, button: 0, buttons: type === "pointerup" ? 0 : 1, clientX: x, clientY: y, isPrimary: true}));
+    }
+    // collapse and expand the settings row
+    var before = panel.hidden;
+    q("toggle").click();
+    var after = panel.hidden;
+    q("toggle").click();
+    steps.collapse = (before !== after) && panel.hidden === before;
+    // drag the bar out by its grip, then dock it again
+    var g = q("grip").getBoundingClientRect(), b0 = bar.getBoundingClientRect();
+    ptr(q("grip"), "pointerdown", g.left + 5, g.top + 5, "mouse");
+    ptr(q("grip"), "pointermove", g.left + 205, g.top + 305, "mouse");
+    ptr(q("grip"), "pointerup", g.left + 205, g.top + 305, "mouse");
+    var r = bar.getBoundingClientRect();
+    steps.floated = bar.classList.contains("df-reader--floating") && bar.parentElement === document.body &&
+      getComputedStyle(bar).position === "fixed" && Math.abs(r.top - (b0.top + 300)) < 6;
+    q("dock").click();
+    steps.docked = !bar.classList.contains("df-reader--floating") && article.firstElementChild === bar;
+    // minimize; the round button uses the accent colour
+    q("minimize").click();
+    var fab = document.querySelector(".df-reader-fab");
+    steps.minimized = bar.hidden && !!fab && !fab.hidden &&
+      getComputedStyle(fab).backgroundColor !== getComputedStyle(document.body).backgroundColor;
+    // mouse: press and drag moves it and does not open the reader
+    var f = fab.getBoundingClientRect();
+    ptr(fab, "pointerdown", f.left + 10, f.top + 10, "mouse");
+    ptr(fab, "pointermove", f.left - 290, f.top - 190, "mouse");
+    ptr(fab, "pointerup", f.left - 290, f.top - 190, "mouse");
+    fab.click();                                    // the browser's click after a drag
+    var m = fab.getBoundingClientRect();
+    steps.fabMouseDrag = Math.abs(m.left - (f.left - 300)) < 6 && bar.hidden;
+    // touch: a quick swipe does not move it; hold, then drag, moves it
+    ptr(fab, "pointerdown", m.left + 10, m.top + 10, "touch");
+    ptr(fab, "pointermove", m.left + 10, m.top + 110, "touch");
+    ptr(fab, "pointerup", m.left + 10, m.top + 110, "touch");
+    fab.click();
+    steps.fabSwipe = Math.abs(fab.getBoundingClientRect().top - m.top) < 2 && bar.hidden;
+    ptr(fab, "pointerdown", m.left + 10, m.top + 10, "touch");
+    setTimeout(function () {
+      ptr(fab, "pointermove", m.left + 10, m.top - 90, "touch");
+      ptr(fab, "pointerup", m.left + 10, m.top - 90, "touch");
+      fab.click();
+      steps.fabTouchDrag = Math.abs(fab.getBoundingClientRect().top - (m.top - 100)) < 6 && bar.hidden;
+      // a single tap opens the reader
+      var t = fab.getBoundingClientRect();
+      ptr(fab, "pointerdown", t.left + 10, t.top + 10, "touch");
+      ptr(fab, "pointerup", t.left + 10, t.top + 10, "touch");
+      fab.click();
+      steps.fabTap = !bar.hidden && fab.hidden;
+      next();
+    }, 500);
+  }
 
   function fullRead() {
     var bar = document.querySelector(".df-reader");
@@ -146,7 +207,7 @@ PROBE = r"""<script>
           highlightedLeft: document.querySelectorAll(".df-reading").length,
           wordHighlights: window.__wordHighlights, maxScroll: window.__maxScroll,
           voiceOptions: q("voice").querySelectorAll("option").length,
-          panelOpen: !bar.querySelector(".df-reader__panel").hidden
+          panelOpen: !bar.hidden && !!bar.querySelector(".df-reader__panel")
         });
       } else setTimeout(wait, 50);
     })();
@@ -198,7 +259,9 @@ def check(rel, r):
         errors.append("English text was not spoken with the chosen female Indian English voice")
     expected = {"started": "playing", "firstVoice": "Rishi", "paused": "paused|Resume", "resumed": "playing|true",
                 "next": True, "restart": "playing|0", "british": "Daniel", "female": "Veena", "stopped": "idle|0",
-                "hereShown": True, "hereWord": True, "hereBlock": True, "hereStatus": "playing"}
+                "hereShown": True, "hereWord": True, "hereBlock": True, "hereStatus": "playing",
+                "collapse": True, "floated": True, "docked": True, "minimized": True,
+                "fabMouseDrag": True, "fabSwipe": True, "fabTouchDrag": True, "fabTap": True}
     for k, v in expected.items():
         got = r["steps"].get(k)
         if str(got) != str(v):

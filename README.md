@@ -124,6 +124,11 @@ It uses the browser's built-in speech (Web Speech API), so nothing is sent to a 
 
 - Controls: play, pause, resume, restart from the top, stop, previous and next block; speed, volume,
   language, accent, female or male voice, a specific voice, and auto-scroll. Settings are kept in the browser.
+- **Layout**: the chevron collapses the settings row; the minimize button shrinks the bar to a
+  round accent-coloured button (click or tap to open it again; drag it with the mouse, or on a phone
+  touch and hold, then drag). Drag the bar by its grip to float it anywhere; the dock button, a
+  double-click on the grip, or Home on the focused grip puts it back. Arrow keys move the focused
+  grip or round button. All of it is remembered across pages.
 - **Read from here**: select any text (double-click a word, or long-press on a phone) and a button
   appears over it; reading starts at the beginning of that word and continues down the page.
 - The block being read is highlighted and the page scrolls with it; the current word is highlighted
