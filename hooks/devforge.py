@@ -22,7 +22,7 @@ from mkdocs.structure.nav import Link
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from narrate import narrate  # noqa: E402  (spoken descriptions of diagrams for the page reader)
+from narrate import narrate, uncovered  # noqa: E402  (spoken descriptions of diagrams for the page reader)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 COURSES = yaml.safe_load((ROOT / "data/courses.yml").read_text("utf-8"))
@@ -306,13 +306,26 @@ def _narration_attr(text):
 def on_page_content(html_text, page, config, files):
     """Adds spoken descriptions for the page reader: every Mermaid diagram, and images listed
     in data/narrations.yml (other images are read from their alt text)."""
-    html_text = MERMAID_DIV.sub(
-        lambda m: '<div class="df-mermaid"' + _narration_attr(narrate(m.group(1))) + ">" + m.group(1) + "</div>",
-        html_text)
+    where = page.file.src_uri
+
+    def diagram(m):
+        spoken = narrate(m.group(1))
+        missing = uncovered(m.group(1), spoken)
+        if not spoken or spoken == "Diagram." or missing:
+            raise PluginError(f"{where}: the page reader cannot narrate a diagram fully (not spoken: {missing[:5] or 'everything'}). "
+                              "Reword it, or add '%% narration: ...' lines at its top (see hooks/narrate.py).")
+        return '<div class="df-mermaid"' + _narration_attr(spoken) + ">" + m.group(1) + "</div>"
+
+    html_text = MERMAID_DIV.sub(diagram, html_text)
 
     def image(m):
         name = posixpath.basename(m.group(2))
         text = IMAGE_NARRATIONS.get(name)
+        alt = re.search(r'\balt="([^"]*)"', m.group(0))
+        if "/diagrams/" in m.group(2) and not text and "data-df-narration" not in m.group(0):
+            raise PluginError(f"{where}: diagram image {name} has no narration in data/narrations.yml for the page reader")
+        if not text and "data-df-narration" not in m.group(0) and len((alt.group(1) if alt else "").split()) < 3:
+            raise PluginError(f"{where}: image {name} needs alt text of a few words, or an entry in data/narrations.yml, for the page reader")
         if not text or "data-df-narration" in m.group(0):
             return m.group(0)
         return "<img" + m.group(1) + 'src="' + m.group(2) + '"' + _narration_attr(" ".join(text.split())) + m.group(3) + ">"

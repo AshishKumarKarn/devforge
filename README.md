@@ -142,7 +142,7 @@ Every page has a **Listen** bar above the title (`docs/assets/js/reader.js`, `do
 It uses the browser's built-in speech (Web Speech API), so nothing is sent to a server and there is no cost.
 
 - Controls: play, pause, resume, restart from the top, stop, previous and next block; speed, volume,
-  language, accent, female or male voice, a specific voice, and auto-scroll. Settings are kept in the browser.
+  accent (American, British, Australian), female or male voice, a specific voice, and auto-scroll. Settings are kept in the browser.
 - **Layout**: the chevron collapses the settings row; the minimize button shrinks the bar to a
   round accent-coloured button (click or tap to open it again; drag it with the mouse, or on a phone
   touch and hold, then drag). Drag the bar by its grip to float it anywhere; the dock button, a
@@ -169,41 +169,49 @@ It uses the browser's built-in speech (Web Speech API), so nothing is sent to a 
   ````
 
 - **Images** are read from `data/narrations.yml` (keyed by file name), or else their alt text.
+- **Narrations are enforced by the build.** `mkdocs build` fails when a diagram's narration leaves out
+  any of its node labels, messages or classes, when an image under `assets/diagrams/` has no entry in
+  `data/narrations.yml`, or when any other image has no alt text of a few words. A new diagram or
+  image is therefore readable aloud the moment it is added.
 - Add `class="df-reader-skip"` to anything the reader should ignore.
 
-### Languages, accents and voices
+### Accents and voices
 
-All of it is configuration in `mkdocs.yml` under `extra.reader`:
+The reader speaks English, with an **American** (default), **British** or **Australian** accent, and a
+**female** voice by default. All of it is configuration in `mkdocs.yml` under `extra.reader`:
 
 ```yaml
 reader:
   languages:
     - code: en
       label: English
-      accents:
-        - {code: en-IN, label: Indian}
+      accents:                       # the first one is the default
+        - {code: en-US, label: American}
         - {code: en-GB, label: British}
-    - code: hi
-      label: "हिन्दी (Hindi)"
-      script: "[\\u0900-\\u097F]"     # text in this script always uses a Hindi voice
-      accents:
-        - {code: hi-IN, label: India}
-  voice_genders:
-    female: [Veena, Lekha, Samantha]
-    male: [Rishi, Daniel]
+        - {code: en-AU, label: Australian}
+  default_gender: female
+  voice_genders:                     # preference order, and how gender is inferred
+    female: [Samantha, Ava, Karen, Kate, ...]
+    male: [Evan, Aaron, Daniel, ...]
+  exclude_voices: [Albert, Bells, Zarvox, ...]   # novelty voices, never offered
 ```
 
-- **A new language or dialect** is one more entry (for example `{code: ta, label: "தமிழ் (Tamil)",
-  script: "[\\u0B80-\\u0BFF]", accents: [{code: ta-IN, label: India}]}`), and **a new accent** is one more
-  line under `accents` (`{code: en-AU, label: Australian}`).
-- Browsers do not say whether a voice is female or male, so the reader infers it from the voice name.
-  When a voice shows without "female" or "male" in the voice list, add its name to `voice_genders`.
-- Voices come from the reader's device. If a language or accent has no voice installed, the reader
-  says so and uses the nearest one. On macOS: System Settings, Accessibility, Spoken Content,
-  System voice, Manage voices. On Windows: Settings, Time and language, Speech.
-- Choosing Hindi changes the *voice*, not the words: English text read by a Hindi voice is still
-  English, with a Hindi accent. Hindi content needs Hindi pages; when a page contains Devanagari,
-  that text is read with a Hindi voice automatically.
+- **Choosing a voice**: voices installed on the device come first (they start instantly, report word
+  positions and have no time limit), then the names in `voice_genders` in the order listed. Browsers
+  do not say whether a voice is female or male, so the reader infers it from the name; add new names
+  as you meet them.
+- **Reliability**: every sentence is watched. A sentence the speech engine drops is retried once and
+  then skipped with a note; a lost end event is detected; a sentence straight after a cancel is
+  delayed slightly (Chrome ignores it otherwise); and Chrome's 15-second cut-off for online voices
+  is avoided by keeping them alive. Sentences are at most 200 characters.
+- **Slow or silent?** Install a better on-device voice and pick it under Voice. On macOS: System
+  Settings, Accessibility, Spoken Content, System voice, Manage voices (for example Ava or Zoe,
+  Premium or Enhanced). On Windows: Settings, Time and language, Speech. Online voices
+  ("Google US English") depend on the network and start more slowly.
+- Saved settings from earlier versions keep speed, volume and layout, but return to the new voice
+  defaults once.
+- Another accent is one more line under `accents`; another language is one more entry under
+  `languages` (with an optional `script` regex so text in that script uses its voice).
 
 ## Interview planner
 

@@ -2,10 +2,13 @@
 """Exercise the page reader (docs/assets/js/reader.js) in headless Chrome against the built site.
 
 Headless Chrome has no speech voices, so the test replaces speechSynthesis with a recording
-fake that has one English and one Hindi voice. It checks that the bar is mounted, what is read
-(no diagrams or code, closed answers skipped), that every sentence is spoken in order with the
-chosen speed and volume, that Devanagari text uses the Hindi voice, that the block and word
-highlights and auto-scroll happen, and that the reader finishes cleanly.
+fake that has American, British and Australian voices, a novelty voice and a network voice.
+It checks that the bar is mounted, what is read (no diagrams or code, closed answers skipped),
+the defaults (English, American accent, a female on-device voice; old saved choices are
+replaced), the accent and gender controls, that every sentence is spoken in order with the
+chosen speed and volume, that a sentence the engine silently drops is retried and reading
+continues, that the block and word highlights and auto-scroll happen, and that the reader
+finishes cleanly.
 
 Run after `mkdocs build`:  python tools/check_reader.py
 """
@@ -25,13 +28,18 @@ PAGES = [
 MOCK = r"""<script>
 (function () {
   var voices = [
-    {name: "Rishi", lang: "en-IN", localService: true, default: true, voiceURI: "rishi"},
-    {name: "Veena", lang: "en-IN", localService: true, default: false, voiceURI: "veena"},
+    {name: "Albert", lang: "en-US", localService: true, default: true, voiceURI: "albert"},
+    {name: "Google US English", lang: "en-US", localService: false, default: false, voiceURI: "g-us"},
+    {name: "Aaron", lang: "en-US", localService: true, default: false, voiceURI: "aaron"},
+    {name: "Samantha", lang: "en-US", localService: true, default: false, voiceURI: "samantha"},
     {name: "Daniel", lang: "en-GB", localService: true, default: false, voiceURI: "daniel"},
-    {name: "Lekha", lang: "hi-IN", localService: true, default: false, voiceURI: "lekha"}];
+    {name: "Kate", lang: "en-GB", localService: true, default: false, voiceURI: "kate"},
+    {name: "Karen", lang: "en-AU", localService: true, default: false, voiceURI: "karen"},
+    {name: "Rishi", lang: "en-IN", localService: true, default: false, voiceURI: "rishi"}];
   window.__auto = false;            // false: utterances wait, so the controls can be tested step by step
   var pending = [];
   window.__spoken = []; window.__wordHighlights = 0; window.__maxScroll = 0;
+  window.__swallow = 0; window.__swallowed = 0;   // >0: the engine silently drops that many speak() calls
   // record where the reader asks to scroll (smooth scrolling cannot finish in 5 ms sentences)
   var scrollTo = window.scrollTo.bind(window);
   window.scrollTo = function (o) {
@@ -42,7 +50,10 @@ MOCK = r"""<script>
     speaking: false, pending: false, paused: false,
     getVoices: function () { return voices; },
     speak: function (u) {
+      if (window.__swallow > 0) { window.__swallow--; window.__swallowed++; return; }   // no start, no end
       window.__spoken.push({text: u.text, lang: u.lang, voice: u.voice && u.voice.name, rate: u.rate, volume: u.volume});
+      fake.speaking = true;
+      if (u.onstart) u.onstart({});
       if (!window.__auto) return;
       pending.push(setTimeout(function () {
         var first = u.text.search(/\S/);
@@ -51,10 +62,11 @@ MOCK = r"""<script>
           u.onboundary({name: "word", charIndex: first, charLength: len});
           if (window.CSS && CSS.highlights && CSS.highlights.has("df-reader-word")) window.__wordHighlights++;
         }
+        fake.speaking = false;
         if (u.onend) u.onend({});
       }, 5));
     },
-    cancel: function () { pending.forEach(clearTimeout); pending = []; },
+    cancel: function () { pending.forEach(clearTimeout); pending = []; fake.speaking = false; },
     pause: function () {}, resume: function () {},
     addEventListener: function () {}, removeEventListener: function () {}
   };
@@ -63,7 +75,9 @@ MOCK = r"""<script>
   window.SpeechSynthesisUtterance = function (text) {
     this.text = text; this.lang = ""; this.voice = null; this.rate = 1; this.volume = 1; this.pitch = 1;
   };
-  localStorage.setItem("df-reader", JSON.stringify({rate: 1.5, volume: 0.4, lang: "en", gender: "male"}));
+  // settings saved by an older version: its voice choices must give way to the new defaults
+  localStorage.setItem("df-reader", JSON.stringify({rate: 1.5, volume: 0.4, lang: "hi", gender: "male",
+    accents: {en: "en-IN"}, voices: {en: "Rishi"}}));
 })();
 </script>"""
 
@@ -76,9 +90,6 @@ PROBE = r"""<script>
   function last() { return window.__spoken[window.__spoken.length - 1] || {}; }
   setTimeout(function () {
     var article = document.querySelector(".md-content article");
-    var hindi = document.createElement("p");
-    hindi.textContent = "यह पंक्ति हिन्दी में है।";
-    article.appendChild(hindi);
     var bar = article.querySelector(".df-reader");
     if (!bar) return done({error: "reader bar not mounted"});
     var segments = window.dfReader.segments();
@@ -91,7 +102,9 @@ PROBE = r"""<script>
     // controls, step by step (utterances do not end on their own yet)
     q("play").click();
     steps.started = st().status;
-    steps.firstVoice = last().voice;                       // saved preference: male, Indian English
+    steps.firstVoice = last().voice;                       // default: female, American, on-device
+    steps.defaults = [q("lang").closest("label").hidden, q("accent").value, q("gender").value,
+      Array.prototype.map.call(q("accent").options, function (o) { return o.textContent; }).join("/")].join("|");
     q("play").click();  steps.paused = st().status + "|" + q("play").getAttribute("aria-label");
     var at = st().seg;
     q("play").click();  steps.resumed = st().status + "|" + (st().seg === at);
@@ -99,8 +112,9 @@ PROBE = r"""<script>
     window.scrollTo(0, 2000);
     q("restart").click(); steps.restart = st().status + "|" + st().seg;
     set("accent", "en-GB"); steps.british = last().voice;
-    set("accent", "en-IN");
-    set("gender", "female"); steps.female = last().voice;
+    set("accent", "en-AU"); steps.australian = last().voice;
+    set("accent", "en-GB"); set("gender", "male"); steps.male = last().voice;
+    set("accent", "en-US"); set("gender", "female"); steps.female = last().voice;
     q("stop").click();  steps.stopped = st().status + "|" + document.querySelectorAll(".df-reading").length;
 
     // read from a selected word: pick the 5th word of a paragraph well down the page
@@ -196,6 +210,7 @@ PROBE = r"""<script>
     var steps = window.__steps;
     // full read from the top with the female voice
     window.__spoken.length = 0; window.__auto = true;
+    window.__swallow = 1;                                  // the engine drops the first sentence: must recover
     window.scrollTo(0, 0);
     q("restart").click();
     var started = Date.now();
@@ -207,6 +222,8 @@ PROBE = r"""<script>
           highlightedLeft: document.querySelectorAll(".df-reading").length,
           wordHighlights: window.__wordHighlights, maxScroll: window.__maxScroll,
           voiceOptions: q("voice").querySelectorAll("option").length,
+          voiceNames: Array.prototype.map.call(q("voice").options, function (o) { return o.textContent; }),
+          swallowed: window.__swallowed,
           panelOpen: !bar.hidden && !!bar.querySelector(".df-reader__panel")
         });
       } else setTimeout(wait, 50);
@@ -252,13 +269,16 @@ def check(rel, r):
     text = "".join(s["text"] for s in spoken)
     if re.sub(r"\s+", "", text) != re.sub(r"\s+", "", "".join(r["segments"])):
         errors.append("spoken text does not match the readable text in order")
-    hindi = [s for s in spoken if re.search("[\u0900-\u097F]", s["text"])]
-    if not hindi or any(s["voice"] != "Lekha" for s in hindi):
-        errors.append("Devanagari text was not spoken with the Hindi voice")
-    if any(s["voice"] != "Veena" for s in spoken if s not in hindi):
-        errors.append("English text was not spoken with the chosen female Indian English voice")
-    expected = {"started": "playing", "firstVoice": "Rishi", "paused": "paused|Resume", "resumed": "playing|true",
-                "next": True, "restart": "playing|0", "british": "Daniel", "female": "Veena", "stopped": "idle|0",
+    if any(s["voice"] != "Samantha" or s["lang"] != "en-US" for s in spoken):
+        errors.append("text was not spoken with the female American on-device voice")
+    if r.get("swallowed") != 1:
+        errors.append("the dropped-sentence test did not run")
+    if any("Albert" in n for n in r.get("voiceNames", [])):
+        errors.append("a novelty voice was offered")
+    expected = {"started": "playing", "firstVoice": "Samantha", "defaults": "true|en-US|female|American/British/Australian",
+                "paused": "paused|Resume", "resumed": "playing|true",
+                "next": True, "restart": "playing|0", "british": "Kate", "australian": "Karen", "male": "Daniel",
+                "female": "Samantha", "stopped": "idle|0",
                 "hereShown": True, "hereWord": True, "hereBlock": True, "hereStatus": "playing",
                 "collapse": True, "floated": True, "docked": True, "minimized": True,
                 "fabMouseDrag": True, "fabSwipe": True, "fabTouchDrag": True, "fabTap": True}

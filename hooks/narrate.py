@@ -51,7 +51,7 @@ def join_names(items):
 SHAPES = [("[[", "]]"), ("[(", ")]"), ("((", "))"), ("([", "])"), ("[/", "/]"), ("[\\", "\\]"),
           ("{{", "}}"), ("[", "]"), ("(", ")"), ("{", "}"), (">", "]")]
 NODE_ID = re.compile(r"\s*([A-Za-z0-9_][\w.-]*)")
-TEXT_EDGE = re.compile(r"\s*(?:--|==|-\.)\s*([^|>\n]+?)\s*(-->|==>|\.->|---)\s*")
+TEXT_EDGE = re.compile(r"\s*(?:--|==|-\.)\s+([^|>\n\-=.][^|>\n]*?)\s*(-->|==>|\.->|---)\s*")
 EDGE = re.compile(r"\s*(<?(?:-{2,}|={2,}|-\.+-)(?:>|o|x)?|<?-\.->|~~~)\s*(?:\|\s*([^|]*?)\s*\|)?\s*")
 
 
@@ -95,6 +95,7 @@ def _nodes(line, pos, labels, decisions):
 
 def flowchart(lines):
     labels, decisions, edges, groups, group_of, order = {}, set(), [], [], {}, []
+    members = {}                                                  # group title -> node ids and nested group titles
     for raw in lines[1:]:
         line = raw.strip()
         if not line or SKIP_LINE.match(line):
@@ -106,7 +107,12 @@ def flowchart(lines):
             if m:
                 shape = _shape(rest, m.end())
                 title = shape[0] if shape else rest
+                if shape and shape[0]:
+                    labels[m.group(1)] = clean(title)
+            if groups:
+                members.setdefault(groups[-1], []).append(("group", clean(title)))
             groups.append(clean(title))
+            members.setdefault(clean(title), [])
             continue
         if line == "end":
             if groups:
@@ -118,6 +124,8 @@ def flowchart(lines):
             group_of.setdefault(n, groups[-1] if groups else None)
             if n not in order:
                 order.append(n)
+                if groups:
+                    members[groups[-1]].append(("node", n))
         while left and pos < len(line):
             m = TEXT_EDGE.match(line, pos) or EDGE.match(line, pos)
             if not m:
@@ -131,6 +139,8 @@ def flowchart(lines):
                 group_of.setdefault(n, groups[-1] if groups else None)
                 if n not in order:
                     order.append(n)
+                    if groups:
+                        members[groups[-1]].append(("node", n))
             directed = ">" in arrow
             for a in left:
                 for b in right:
@@ -191,9 +201,20 @@ def flowchart(lines):
             parts = [f"{name(b)} ({lbl})" if lbl else name(b) for _, b, lbl, _, _ in run]
             verb = "exchanges with" if run[0][4] else "leads to"
             out.append(sentence(f"{subject([name(a)])} {verb} {join_names(parts)}"))
-    lonely = [name(n) for n in order if n not in connected]
-    if lonely:
-        out.append(sentence(("Also shown: " if out else "") + join_names(lonely)))
+    lonely = [n for n in order if n not in connected]
+    by_group = {}
+    for n in lonely:
+        by_group.setdefault(group_of.get(n), []).append(name(n))
+    for g, names in by_group.items():
+        if g:
+            out.append(sentence(f"{g.replace(': ', ', ')} contains {join_names(names)}"))
+        else:
+            out.append(sentence(("Also shown: " if out else "") + join_names(names)))
+    spoken = " ".join(out).lower()
+    for g, items in members.items():                              # groups not yet named: say what they hold
+        if g and g.replace(": ", ", ").lower() not in spoken and items:
+            names = [name(v) if k == "node" else v.replace(": ", ", ") for k, v in items]
+            out.append(sentence(f"{g.replace(': ', ', ')} contains {join_names(names)}"))
     return " ".join(out)
 
 
@@ -316,25 +337,101 @@ def gantt(lines):
     return "Timeline. " + " ".join(out)
 
 
+CLASS_REL = re.compile(r'^(\w+)\s*(?:"([^"]*)")?\s*(<\|--|--\|>|<\|\.\.|\.\.\|>|\*--|--\*|o--|--o|<--|-->|<\.\.|\.\.>|--|\.\.)\s*(?:"([^"]*)")?\s*(\w+)\s*(?::\s*(.*))?$')
+CLASS_VERBS = {"<|--": ("{b} extends {a}", True), "--|>": ("{a} extends {b}", False),
+               "<|..": ("{b} implements {a}", True), "..|>": ("{a} implements {b}", False),
+               "*--": ("{a} is made of {b}", False), "--*": ("{b} is made of {a}", True),
+               "o--": ("{a} holds {b}", False), "--o": ("{b} holds {a}", True),
+               "-->": ("{a} uses {b}", False), "<--": ("{b} uses {a}", True),
+               "..>": ("{a} depends on {b}", False), "<..": ("{b} depends on {a}", True),
+               "--": ("{a} is linked to {b}", False), "..": ("{a} is linked to {b}", False)}
+
+
+def _member(text):
+    """('method', name) or ('field', name) for a class member line such as +park(Vehicle) Ticket."""
+    s = re.sub(r"~[^~]*~", "", text).strip().lstrip("+-#~").rstrip("$*").strip()
+    if "(" in s:
+        return "method", s.split("(")[0].strip().split()[-1] if s.split("(")[0].strip() else s
+    if ":" in s:                                                  # name: Type
+        return "field", s.split(":")[0].strip()
+    return "field", s.split()[-1] if s.split() else s
+
+
 def class_diagram(lines):
-    out, notes = [], []
-    rel = re.compile(r"^(\w+)\s*(<\|--|--\|>|\*--|o--|-->|--|\.\.>|\.\.\|>)\s*(\w+)")
+    classes, rels, current = {}, [], None
+
+    def cls(name):
+        return classes.setdefault(name, {"kind": "", "fields": [], "methods": []})
+
+    def add(name, text):
+        text = text.strip()
+        if not text:
+            return
+        if text.startswith("<<"):
+            cls(name)["kind"] = clean(text.strip("<> "))
+            return
+        kind, member = _member(text)
+        if member:
+            cls(name)[kind + "s"].append(member)
+
     for raw in lines[1:]:
         line = raw.strip()
-        m = rel.match(line)
-        if m:
-            a, arrow, b = m.groups()
-            if arrow == "<|--":
-                out.append(sentence(f"{b} extends {a}"))
-            elif arrow == "--|>":
-                out.append(sentence(f"{a} extends {b}"))
-            else:
-                out.append(sentence(f"{a} is related to {b}"))
+        if not line or SKIP_LINE.match(line):
             continue
-        m = re.match(r"^class\s+(\w+)\s*\{(.*)\}", line)
-        if m and m.group(2).strip():
-            notes.append(sentence(f"{m.group(1)}: {clean(m.group(2))}"))
-    return "Class diagram. " + " ".join(out + notes)
+        if current:
+            if line.startswith("}"):
+                current = None
+            else:
+                add(current, line)
+            continue
+        m = re.match(r"^class\s+(\w+)(?:~[^~]*~)?\s*(?:\[\s*\"[^\"]*\"\s*\])?\s*(\{)?(.*)$", line)
+        if m:
+            name, brace, rest = m.groups()
+            cls(name)
+            if brace:
+                body = rest.strip()
+                if body.endswith("}"):
+                    for part in body[:-1].split(";"):
+                        add(name, part)
+                else:
+                    current = name
+                    add(name, body)
+            continue
+        m = re.match(r"^<<(.+?)>>\s*(\w+)$", line)
+        if m:
+            cls(m.group(2))["kind"] = clean(m.group(1))
+            continue
+        m = CLASS_REL.match(line)
+        if m:
+            a, ma, arrow, mb, b, label = m.groups()
+            cls(a), cls(b)
+            text = CLASS_VERBS[arrow][0].format(a=a, b=b)
+            if ma or mb:
+                first, second = (mb, ma) if CLASS_VERBS[arrow][1] else (ma, mb)
+                text += f", {clean(first or 'one')} to {clean(second or 'one')}"
+            if label:
+                text += f" ({clean(label)})"
+            rels.append(sentence(text))
+            continue
+        m = re.match(r"^(\w+)\s*:\s*(.+)$", line)
+        if m:
+            add(m.group(1), m.group(2))
+
+    parts = []
+    for name, c in classes.items():
+        desc = name
+        if c["kind"]:
+            desc += ", " + ("an " if c["kind"][0].lower() in "aeiou" else "a ") + c["kind"]
+        details = []
+        if c["fields"]:
+            details.append(("field " if len(c["fields"]) == 1 else "fields ") + join_names(c["fields"]))
+        if c["methods"]:
+            details.append(("method " if len(c["methods"]) == 1 else "methods ") + join_names(c["methods"]))
+        if details:
+            desc += ", with " + " and ".join(details)
+        parts.append(sentence(desc))
+    head = f"Class diagram with {len(classes)} classes." if len(classes) != 1 else "Class diagram with one class."
+    return " ".join([head] + parts + (["Relationships:"] + rels if rels else []))
 
 
 def timeline(lines):
@@ -385,3 +482,29 @@ def narrate(source):
     except Exception:          # a narration must never break the build
         text = fallback(src)
     return re.sub(r"\s+", " ", text).strip() or fallback(src)
+
+
+def uncovered(source, narration):
+    """Labels, messages and class names in a diagram that its narration does not mention.
+
+    The build fails when this is not empty, so every diagram is fully readable aloud the moment
+    it is added; fix it by rewording the diagram or with %% narration: lines."""
+    src = html.unescape(source).replace("\r", "")
+    if OVERRIDE.search(src):
+        return []
+    spoken = narration.lower()
+    lines = [l.strip() for l in src.split("\n") if l.strip()]
+    kind = lines[0].split()[0] if lines else ""
+    wanted = []
+    if kind in ("flowchart", "graph"):
+        wanted = [x for t in re.findall(r'\["([^"]+)"\]|\("([^"]+)"\)|\{"([^"]+)"\}', src) for x in t if x]
+    elif kind == "sequenceDiagram":
+        wanted = [m.group(4) for m in (MSG.match(l) for l in lines) if m and m.group(4).strip()]
+    elif kind == "classDiagram":
+        wanted = re.findall(r"^\s*class\s+(\w+)", src, re.M)
+    missing = []
+    for w in wanted:
+        c = clean(w)
+        if c and c.lower() not in spoken and c.replace(": ", ", ").lower() not in spoken:
+            missing.append(c)
+    return missing

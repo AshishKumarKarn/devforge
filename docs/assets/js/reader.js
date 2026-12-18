@@ -10,7 +10,8 @@
  *
  * Controls
  *   Play, pause and resume, restart from the top, stop, previous and next block, speed,
- *   volume, language, accent, female or male voice, a specific voice, and auto-scroll.
+ *   volume, accent (American, British, Australian), female or male voice (female by default),
+ *   a specific voice, and auto-scroll.
  *   Select any text on the page (double-click a word, or long-press on a phone) and a
  *   "Read from here" button starts reading at that word.
  *
@@ -28,7 +29,15 @@
  *   languages: code, label, accents [{code, label}], optional script (a regex, so text in
  *              that script is spoken with that language's voice automatically).
  *   voice_genders: {female: [names], male: [names]}. Browsers do not report a voice's
- *              gender, so it is inferred from the voice name.
+ *              gender, so it is inferred from the voice name. The order is also the
+ *              preference order: on-device voices first, then the earliest name listed.
+ *   default_gender: female, male or any.  exclude_voices: novelty voices never offered.
+ *
+ * Reliability
+ *   Each sentence is watched: a speak() that does not start is retried once, an end event
+ *   that never arrives is detected, a speak() straight after cancel() is delayed slightly
+ *   (Chrome drops it), and network voices on desktop Chrome are kept alive past their
+ *   15-second cut-off. Sentences are at most 200 characters.
  *   Adding a language, accent or dialect is a config entry, not a code change.
  *
  * Self-contained, no dependencies; works with Material for MkDocs instant navigation.
@@ -66,16 +75,18 @@
     listen: "M12,1C7,1 3,5 3,10V17A3,3 0 0,0 6,20H9V12H5V10A7,7 0 0,1 12,3A7,7 0 0,1 19,10V12H15V20H18A3,3 0 0,0 21,17V10C21,5 16.97,1 12,1Z"
   };
   var SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
-  var GENDERS = [["any", "Any voice"], ["female", "Female"], ["male", "Male"]];
+  var GENDERS = [["female", "Female"], ["male", "Male"], ["any", "Any voice"]];
+  var SETTINGS_VERSION = 2;   // bump to re-apply new defaults (language, accent, voice) to saved settings
 
   /* ---------- configuration ---------- */
 
   var DEFAULTS = {
     languages: [
-      { code: "en", label: "English", accents: [{ code: "en-IN", label: "Indian" }, { code: "en-GB", label: "British" }, { code: "en-US", label: "American" }] },
-      { code: "hi", label: "हिन्दी (Hindi)", accents: [{ code: "hi-IN", label: "India" }], script: "[\\u0900-\\u097F]" }
+      { code: "en", label: "English", accents: [{ code: "en-US", label: "American" }, { code: "en-GB", label: "British" }, { code: "en-AU", label: "Australian" }] }
     ],
-    voice_genders: { female: ["female"], male: ["male"] }
+    voice_genders: { female: ["female"], male: ["male"] },
+    default_gender: "female",
+    exclude_voices: []
   };
 
   function readConfig() {
@@ -84,6 +95,8 @@
     try { cfg = el ? JSON.parse(el.textContent) : null; } catch (e) { cfg = null; }
     if (!cfg || !cfg.languages || !cfg.languages.length) cfg = DEFAULTS;
     cfg.voice_genders = cfg.voice_genders || DEFAULTS.voice_genders;
+    cfg.default_gender = ["any", "female", "male"].indexOf(cfg.default_gender) >= 0 ? cfg.default_gender : "female";
+    cfg.exclude_voices = (cfg.exclude_voices || []).map(function (n) { return String(n).toLowerCase(); });
     cfg.languages.forEach(function (l) {
       l.scriptRe = l.script ? new RegExp(l.script) : null;
       if (!l.accents || !l.accents.length) {                  // older config: voice_langs only
@@ -98,12 +111,16 @@
   function loadSettings() {
     var s = {};
     try { s = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { /* private mode */ }
+    if (s.v !== SETTINGS_VERSION) {                            // new voice defaults replace old voice choices
+      delete s.lang; delete s.accents; delete s.gender; delete s.voices;
+    }
     return {
+      v: SETTINGS_VERSION,
       rate: SPEEDS.indexOf(s.rate) >= 0 ? s.rate : 1,
       volume: typeof s.volume === "number" ? Math.min(1, Math.max(0, s.volume)) : 1,
       lang: config.languages.some(function (l) { return l.code === s.lang; }) ? s.lang : config.languages[0].code,
       accents: s.accents || {},        // chosen accent per language: {en: "en-GB"}
-      gender: ["any", "female", "male"].indexOf(s.gender) >= 0 ? s.gender : "any",
+      gender: ["any", "female", "male"].indexOf(s.gender) >= 0 ? s.gender : config.default_gender,
       voices: s.voices || {},          // chosen voice name per language
       follow: s.follow !== false,
       collapsed: s.collapsed !== false,  // settings row hidden
@@ -152,13 +169,29 @@
     return vl === c || vl.indexOf(c + "-") === 0 || (c.indexOf("-") < 0 && vl.split("-")[0] === c);
   }
 
-  function byLocalFirst(a, b) {                               // local voices report word boundaries
-    return (b.localService ? 1 : 0) - (a.localService ? 1 : 0);
+  /** Lower is better: voices on the device first (no network delay, no Chrome time limit, word
+   *  boundaries), then voices named in the configuration (known to sound natural), then the
+   *  system default. */
+  function rank(v) {
+    var known = (config.voice_genders.female || []).concat(config.voice_genders.male || []);
+    var name = " " + v.name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ") + " ";
+    var k = -1;
+    for (var i = 0; i < known.length && k < 0; i++) {
+      if (name.indexOf(" " + String(known[i]).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim() + " ") >= 0) k = i;
+    }
+    return (v.localService ? 0 : 1000) + (k >= 0 ? k : 500) - (v["default"] ? 1 : 0);
+  }
+
+  function byQuality(a, b) { return rank(a) - rank(b); }
+
+  function excluded(v) {                                      // novelty and effect voices (Bells, Zarvox, ...)
+    var name = v.name.toLowerCase();
+    return config.exclude_voices.some(function (n) { return name === n || name.indexOf(n + " ") === 0 || name.indexOf(n + " (") === 0; });
   }
 
   /** Voices for a language, best match first, and a note when a preference could not be met. */
   function candidates(lang) {
-    var all = synth.getVoices();
+    var all = synth.getVoices().filter(function (v) { return !excluded(v); });
     var accent = accentOf(lang);
     var inLang = all.filter(function (v) { return lang.accents.some(function (a) { return matchesLang(v, a.code); }); });
     var inAccent = inLang.filter(function (v) { return matchesLang(v, accent.code); });
@@ -174,7 +207,7 @@
       else note = "No " + settings.gender + " " + lang.label + " voice on this device";
     }
     if (!inLang.length && all.length) note = "No " + lang.label + " voice on this device; install one in your system's speech settings";
-    return { list: pool.slice().sort(byLocalFirst), note: note };
+    return { list: pool.slice().sort(byQuality), note: note };
   }
 
   function voiceFor(lang) {
@@ -260,10 +293,10 @@
     var out = [];
     var start = 0;
     bounds.forEach(function (end) {
-      while (end - start > 240) {                              // very long sentence: split at a comma or space
-        var cut = text.lastIndexOf(", ", start + 240);
-        if (cut <= start + 40) cut = text.lastIndexOf(" ", start + 240);
-        if (cut <= start + 40) cut = start + 239;
+      while (end - start > 200) {                              // very long sentence: split at a comma or space
+        var cut = text.lastIndexOf(", ", start + 200);
+        if (cut <= start + 40) cut = text.lastIndexOf(" ", start + 200);
+        if (cut <= start + 40) cut = start + 199;
         out.push({ start: start, end: cut + 1 });
         start = cut + 1;
       }
@@ -390,17 +423,63 @@
       var len = e.charLength || ((text.slice(e.charIndex).match(/^\S+/) || [""])[0].length);
       highlightWord(s, from + e.charIndex, len);
     };
+    u.onstart = function () { u.dfStarted = true; };
     u.onend = function () {
+      u.dfEnded = true;
       if (token !== state.token || state.status !== "playing") return;
       advance();
     };
     u.onerror = function (e) {
       if (token !== state.token) return;
       if (e.error === "interrupted" || e.error === "canceled") return;
+      u.dfEnded = true;
       advance();                                               // skip what cannot be spoken
     };
     state.utterance = u;                                       // keep a reference: Chrome may drop events otherwise
-    synth.speak(u);
+    say(u, token, text, 0);
+  }
+
+  /**
+   * Hands an utterance to the speech engine and watches it. Browsers have known stalls:
+   * Chrome ignores a speak() issued straight after cancel(), Safari can stay paused, and an
+   * utterance sometimes never starts or never reports its end. Each is detected and recovered
+   * from here, so playback keeps going instead of going silent.
+   */
+  function say(u, token, text, attempt) {
+    if (synth.paused) synth.resume();
+    var go = function () {
+      if (!state || token !== state.token || state.status !== "playing") return;
+      synth.speak(u);
+      clearTimeout(state.watchdog);
+      state.watchdog = setTimeout(function () {                // did it start?
+        if (!state || token !== state.token || state.status !== "playing" || u.dfStarted || u.dfEnded || synth.speaking) return;
+        synth.cancel();
+        if (attempt < 1) { setStatus("Voice did not start, retrying"); say(u, token, text, attempt + 1); }
+        else { setStatus("This voice is not responding; choose another voice in settings"); u.dfEnded = true; advance(); }
+      }, 4000);
+      var expected = (text.length / 13 / settings.rate) * 1000 + 8000;   // about 13 characters a second at 1x
+      clearTimeout(state.endWatch);
+      state.endWatch = setTimeout(function () {                // did it finish? (lost end events)
+        if (!state || token !== state.token || state.status !== "playing" || u.dfEnded) return;
+        if (synth.speaking && !synth.paused) return;            // still talking: slow voice, let it finish
+        u.dfEnded = true;
+        advance();
+      }, expected);
+    };
+    if (synth.speaking || synth.pending) setTimeout(go, 80);  // let a cancel() settle first
+    else go();
+  }
+
+  /** Chrome on desktop stops a network voice after about 15 seconds; pausing and resuming keeps it alive. */
+  function keepAlive(on) {
+    clearInterval(state.keepAlive);
+    if (!on || /android/i.test(navigator.userAgent)) return;
+    state.keepAlive = setInterval(function () {
+      var u = state && state.utterance;
+      if (!state || state.status !== "playing" || !u || !u.voice || u.voice.localService || !synth.speaking) return;
+      synth.pause();
+      synth.resume();
+    }, 10000);
   }
 
   function advance() {
@@ -445,6 +524,16 @@
     markBlock();
     var note = candidates(language(settings.lang)).note;
     if (note) setStatus(note);
+    keepAlive(true);
+    if (!synth.getVoices().length) {                           // voices still loading (Chrome): wait briefly
+      var token = state.token, waited = 0;
+      var poll = setInterval(function () {
+        waited += 100;
+        if (!state || token !== state.token || state.status !== "playing") { clearInterval(poll); return; }
+        if (synth.getVoices().length || waited >= 1500) { clearInterval(poll); speakCurrent(); }
+      }, 100);
+      return;
+    }
     speakCurrent();
   }
 
@@ -452,6 +541,7 @@
     state.status = "paused";
     state.startAt = state.chunkFrom;
     state.token++;
+    keepAlive(false);
     synth.cancel();                                            // resume restarts the current sentence
     clearWord();
     updateButtons();
@@ -468,6 +558,9 @@
     state.status = "idle";
     state.startAt = null;
     state.token++;
+    keepAlive(false);
+    clearTimeout(state.watchdog);
+    clearTimeout(state.endWatch);
     synth.cancel();
     clearWord();
     document.querySelectorAll(".df-reading").forEach(function (e) { e.classList.remove("df-reading"); });
@@ -627,7 +720,7 @@
           options(SPEEDS.map(function (s) { return [s, s + "×"]; }), settings.rate) + "</select></label>" +
         '<label class="df-reader__field df-reader__volume" title="Volume">' + icon("volume") +
           '<input type="range" min="0" max="1" step="0.05" data-reader="volume" aria-label="Volume"></label>' +
-        '<label class="df-reader__field"><span>Language</span><select data-reader="lang">' +
+        '<label class="df-reader__field"' + (config.languages.length < 2 ? " hidden" : "") + '><span>Language</span><select data-reader="lang">' +
           options(config.languages.map(function (l) { return [l.code, l.label]; }), settings.lang) + "</select></label>" +
         '<label class="df-reader__field"><span>Accent</span><select data-reader="accent"></select></label>' +
         '<label class="df-reader__field"><span>Voice</span><select data-reader="gender">' +

@@ -56,22 +56,23 @@ extra:
     languages:
       - code: en
         label: English
-        accents:
-          - {code: en-IN, label: Indian}
-          - {code: en-GB, label: British}
+        accents:                       # the first one is the default
           - {code: en-US, label: American}
+          - {code: en-GB, label: British}
           - {code: en-AU, label: Australian}
-      - code: hi
-        label: "हिन्दी (Hindi)"
-        script: "[\\u0900-\\u097F]"
-        accents:
-          - {code: hi-IN, label: India}
+    default_gender: female
+    # Listed in order of preference (natural-sounding voices first); also how gender is inferred.
     voice_genders:
-      female: [Veena, Isha, Lekha, Heera, Kalpana, Neerja, Swara, Samantha, Karen, Moira, Tessa, Fiona,
-               Victoria, Zira, Hazel, Susan, Aria, Jenny, Sonia, Libby, Natasha, "Google US English",
-               "Google हिन्दी"]
-      male: [Rishi, Ravi, Hemant, Prabhat, Madhur, Daniel, Alex, Fred, Arthur, Aaron, Gordon, David,
-             Mark, George, Guy, Ryan, William]
+      female: [Samantha, Ava, Allison, Zoe, Nicky, Joelle, Susan, Serena, Kate, Stephanie, Martha,
+               Karen, Catherine, Matilda, Aria, Jenny, Michelle, Emma, Ana, Sonia, Libby, Maisie,
+               Natasha, Freya, Annette, Zira, Hazel, Moira, Tessa, Fiona, Victoria,
+               "Google US English", "Google UK English Female"]
+      male: [Evan, Nathan, Tom, Aaron, Daniel, Oliver, Arthur, Gordon, Lee, Alex, Guy, Christopher,
+             Eric, Andrew, Brian, Ryan, Thomas, William, Ken, Mark, David, George,
+             "Google UK English Male"]
+    # Novelty and effect voices that ship with macOS; never chosen or offered.
+    exclude_voices: [Albert, Bad News, Bahh, Bells, Boing, Bubbles, Cellos, Good News, Jester, Organ,
+                     Superstar, Trinoids, Whisper, Wobble, Zarvox, Junior, Ralph, Fred, Kathy]
 
 markdown_extensions:
   - admonition
