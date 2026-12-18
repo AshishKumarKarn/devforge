@@ -6,7 +6,7 @@ objectives:
   - Estimate latency and cost of an LLM feature from token counts
   - Explain the KV cache, continuous batching and quantisation
   - Design an LLM gateway with routing, caching, fallbacks and observability
-related: [ai/01-how-llms-work.md, hld/00-foundations/20-operating-at-scale/03-capacity-planning.md, hld/00-foundations/17-networking-for-designers/04-real-time-communication.md]
+related: [ai/10-llm-inference-internals.md, ai/13-ai-system-design-interviews.md, ai/01-how-llms-work.md, hld/00-foundations/20-operating-at-scale/03-capacity-planning.md, hld/00-foundations/17-networking-for-designers/04-real-time-communication.md]
 refs: [paged-attention, speculative-decoding]
 ---
 # LLM system design

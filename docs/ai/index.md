@@ -1,7 +1,7 @@
 ---
 level: Intermediate
 priority: critical
-summary: How large language models work and how to build reliable products on them, from tokens and attention to RAG, agents, evaluation, serving and safety.
+summary: How large language models work and how to build reliable products on them, from tokens and attention to RAG, agents, evaluation, serving and safety, plus inference internals, agent architectures, LLMOps and AI system design interviews.
 objectives:
   - Understand LLMs well enough to reason about their failure modes
   - Design, evaluate and operate LLM-powered features as an engineer

@@ -289,6 +289,8 @@ nav:
           - quick-revision/hld/microservices.md
           - quick-revision/hld/reliability.md
           - quick-revision/hld/famous-designs.md
+      - AI revision:
+          - quick-revision/ai/ai.md
       - Leadership revision:
           - quick-revision/leadership/leadership.md
   - Planned courses:

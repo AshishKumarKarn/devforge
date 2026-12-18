@@ -26,7 +26,7 @@ active:
     title: AI Engineering
     tagline: How LLMs work and how to build reliable products on them, from RAG to agents and evaluation.
     accent: green
-    highlights: [LLM internals, RAG and vector search, Agents and MCP, Evaluation, Serving and safety]
+    highlights: [LLM internals, RAG and vector search, Agents and MCP, Inference and KV cache, LLMOps, AI system design]
   - slug: behavioural
     title: Behavioural Interviews
     tagline: What interviewers score, how to structure answers, and a story bank that covers every theme.

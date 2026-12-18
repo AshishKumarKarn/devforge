@@ -9,7 +9,7 @@ by GitHub Actions. No proprietary tools are needed.
 | Core Java Masterclass | active | 17 chapters, 56 lessons, including concurrency in practice |
 | High-Level Design Masterclass | active | Foundations (20 groups, 93 concept pages, including security building blocks and operating at scale) plus 16 chapters including 24 system designs |
 | Low-Level Design | active | SOLID, modelling, patterns, concurrency-safe design, 7 machine-coding problems solved as runnable Java |
-| AI Engineering | active | LLM internals, prompting, vector search, RAG, agents and MCP, evaluation, serving, safety, fine-tuning |
+| AI Engineering | active | LLM internals, prompting, vector search, RAG, agents and MCP, evaluation, serving, safety, fine-tuning, inference internals, agent architectures, LLMOps, AI system design interviews |
 | Behavioural Interviews | active | what is scored, STAR, story bank, conflict, failure, leadership, question bank |
 | Engineering and Technical Leadership | active | staff role, design docs, decisions and ADRs, strategy, large projects, influence, growing engineers, DORA and incidents, leadership interviews |
 | Quick Revision Academy | active | 22 standalone refreshers (11 Java, 11 HLD) |

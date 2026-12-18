@@ -6,7 +6,7 @@ objectives:
   - Explain how tool calling works and implement the agent loop
   - Choose between a fixed workflow and an autonomous agent
   - Describe MCP's hosts, clients and servers and what servers expose
-related: [ai/08-safety-and-guardrails.md, ai/02-prompt-engineering.md, ai/07-llm-system-design.md]
+related: [ai/11-agent-architectures.md, ai/08-safety-and-guardrails.md, ai/02-prompt-engineering.md, ai/07-llm-system-design.md]
 refs: [react-paper, mcp, building-agents]
 ---
 # Agents, tools and MCP
