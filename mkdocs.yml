@@ -180,6 +180,7 @@ nav:
           - core-java/16-exercises/projects.md
   - SQL and Databases: auto:databases
   - Hibernate and JPA: auto:hibernate-jpa
+  - Microservices: auto:microservices
   - Data Structures and Algorithms: auto:dsa
   - Java Concurrency: auto:java-concurrency
   - Spring Boot: auto:spring-boot
@@ -297,6 +298,8 @@ nav:
           - quick-revision/hld/famous-designs.md
       - Hibernate and JPA revision:
           - quick-revision/hibernate-jpa/hibernate-jpa.md
+      - Microservices revision:
+          - quick-revision/microservices/microservices.md
       - Databases revision:
           - quick-revision/databases/databases.md
       - DSA revision:

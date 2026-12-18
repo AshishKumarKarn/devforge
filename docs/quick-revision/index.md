@@ -47,6 +47,12 @@ Short, self-contained refreshers for the day before an interview or a design rev
 |---|---|---|
 | [Hibernate and JPA](hibernate-jpa/hibernate-jpa.md) | 10 | persistence context, fetching and N+1, locking, batching, Spring Data save semantics |
 
+## Microservices
+
+| Sheet | Minutes | Focus |
+|---|---|---|
+| [Microservices](microservices/microservices.md) | 10 | boundaries, contracts, timeouts, Resilience4j defaults, events, sagas and outbox, security, tracing, testing, deploys |
+
 ## SQL and Databases
 
 | Sheet | Minutes | Focus |

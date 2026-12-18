@@ -11,7 +11,7 @@
       </nav>
     </div>
     <div class="df-graph">
-      <canvas role="img" aria-label="Rotating knowledge graph connecting topics from every course: Core Java, system design, low-level design, SQL and databases, Hibernate and JPA, data structures and algorithms, Java concurrency, Spring Boot, AI engineering, behavioural interviews, technical leadership and revision. The same courses are linked in the learning tracks below."></canvas>
+      <canvas role="img" aria-label="Rotating knowledge graph connecting topics from every course: Core Java, system design, low-level design, SQL and databases, Hibernate and JPA, microservices, data structures and algorithms, Java concurrency, Spring Boot, AI engineering, behavioural interviews, technical leadership and revision. The same courses are linked in the learning tracks below."></canvas>
       <div class="df-graph__label" data-hint="Drag to rotate. Select a topic to open it.">Drag to rotate. Select a topic to open it.</div>
       <script type="application/json">[
         {"id":"jvm","t":"JVM","c":"java","u":"core-java/11-jvm/","to":["gc","jmm","evo"]},
@@ -51,6 +51,10 @@
         {"id":"jpapc","t":"Persistence context","c":"jpa","u":"hibernate-jpa/01-persistence-context-and-entity-lifecycle/","to":["jpan1","sbtx"]},
         {"id":"jpan1","t":"N+1 queries","c":"jpa","u":"hibernate-jpa/04-fetching-and-the-n-plus-1-problem/","to":["sqlidx"]},
         {"id":"jpalock","t":"@Version locking","c":"jpa","u":"hibernate-jpa/06-transactions-and-locking-with-jpa/","to":["sqliso"]},
+        {"id":"msbound","t":"Service boundaries","c":"ms","u":"microservices/01-finding-service-boundaries/","to":["micro","mssaga"]},
+        {"id":"msr4j","t":"Resilience4j","c":"ms","u":"microservices/04-resilience-with-resilience4j/","to":["rel"]},
+        {"id":"mssaga","t":"Sagas and outbox","c":"ms","u":"microservices/06-sagas-and-the-outbox-in-code/","to":["tx","kafka"]},
+        {"id":"msdeploy","t":"Zero-downtime deploys","c":"ms","u":"microservices/11-deployment-and-operations/","to":["obs"]},
         {"id":"sqlwin","t":"Window functions","c":"sql","u":"databases/02-window-functions-and-ctes/","to":["sqlidx"]},
         {"id":"sqlidx","t":"Indexes and EXPLAIN","c":"sql","u":"databases/04-indexing-in-practice/","to":["db","sqliso"]},
         {"id":"sqliso","t":"MVCC and isolation","c":"sql","u":"databases/06-transactions-isolation-and-mvcc/","to":["tx","sqllock"]},

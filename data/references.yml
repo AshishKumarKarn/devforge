@@ -584,3 +584,29 @@ spring-data-projections: {title: "Spring Data JPA: Projections", url: "https://d
 boot-data-access-howto: {title: "Spring Boot how-to: Data access", url: "https://docs.spring.io/spring-boot/how-to/data-access.html", kind: official}
 flyway-docs: {title: "Flyway documentation", url: "https://documentation.red-gate.com/flyway", kind: official}
 vlad-hibernate: {title: "Vlad Mihalcea: Hibernate tutorials (high-performance Java persistence)", url: "https://vladmihalcea.com/tutorials/hibernate/", kind: supplementary}
+spring-cloud: {title: "Spring Cloud: project overview and release trains", url: "https://spring.io/projects/spring-cloud", kind: official}
+spring-cloud-gateway: {title: "Spring Cloud Gateway reference", url: "https://docs.spring.io/spring-cloud-gateway/reference/", kind: official}
+spring-cloud-contract: {title: "Spring Cloud Contract reference", url: "https://docs.spring.io/spring-cloud-contract/reference/", kind: official}
+spring-cloud-stream: {title: "Spring Cloud Stream reference", url: "https://docs.spring.io/spring-cloud-stream/reference/", kind: official}
+spring-modulith: {title: "Spring Modulith reference", url: "https://docs.spring.io/spring-modulith/reference/", kind: official}
+spring-kafka: {title: "Spring for Apache Kafka reference", url: "https://docs.spring.io/spring-kafka/reference/", kind: official}
+framework-rest-clients: {title: "Spring Framework: REST clients and HTTP service interfaces", url: "https://docs.spring.io/spring-framework/reference/integration/rest-clients.html", kind: official}
+boot-tracing: {title: "Spring Boot: Tracing", url: "https://docs.spring.io/spring-boot/reference/actuator/tracing.html", kind: official}
+boot-observability: {title: "Spring Boot: Observability", url: "https://docs.spring.io/spring-boot/reference/actuator/observability.html", kind: official}
+security-jwt-rs: {title: "Spring Security: OAuth 2.0 resource server with JWT", url: "https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html", kind: official}
+r4j-circuitbreaker: {title: "Resilience4j: CircuitBreaker", url: "https://resilience4j.readme.io/docs/circuitbreaker", kind: official}
+r4j-spring-boot: {title: "Resilience4j: Getting started with Spring Boot", url: "https://resilience4j.readme.io/docs/getting-started-3", kind: official}
+pact: {title: "Pact documentation (consumer-driven contract testing)", url: "https://docs.pact.io/", kind: official}
+wiremock: {title: "WireMock documentation", url: "https://wiremock.org/docs/", kind: official}
+k8s-pod-lifecycle: {title: "Kubernetes: Pod lifecycle and termination", url: "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/", kind: official}
+openapi: {title: "OpenAPI Specification", url: "https://spec.openapis.org/oas/latest.html", kind: official}
+asyncapi: {title: "AsyncAPI Specification", url: "https://www.asyncapi.com/docs/reference/specification/latest", kind: official}
+cloudevents: {title: "CloudEvents (CNCF specification for event metadata)", url: "https://cloudevents.io/", kind: official}
+semver: {title: "Semantic Versioning 2.0.0", url: "https://semver.org/", kind: official}
+rfc9068: {title: "RFC 9068: JWT Profile for OAuth 2.0 Access Tokens", url: "https://www.rfc-editor.org/rfc/rfc9068.html", kind: official}
+fowler-microservices: {title: "Lewis and Fowler: Microservices", url: "https://martinfowler.com/articles/microservices.html", kind: article}
+fowler-tolerant-reader: {title: "Fowler: Tolerant Reader", url: "https://martinfowler.com/bliki/TolerantReader.html", kind: article}
+fowler-cdc: {title: "Ian Robinson: Consumer-Driven Contracts", url: "https://martinfowler.com/articles/consumerDrivenContracts.html", kind: article}
+ms-testing: {title: "Toby Clemson: Testing Strategies in a Microservice Architecture", url: "https://martinfowler.com/articles/microservice-testing/", kind: article}
+conway: {title: "Melvin Conway: How Do Committees Invent?", url: "https://www.melconway.com/Home/Committees_Paper.html", kind: paper}
+p2c: {title: "Mitzenmacher: The Power of Two Choices in Randomized Load Balancing", url: "https://www.eecs.harvard.edu/~michaelm/postscripts/tpds2001.pdf", kind: paper}
