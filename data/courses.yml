@@ -17,6 +17,11 @@ active:
     tagline: Self-contained 5 to 20 minute refreshers for the days before an interview.
     accent: cyan
     highlights: [Cheat sheets, Comparison tables, Common traps, Rapid-fire questions]
+  - slug: hibernate-jpa
+    title: Hibernate and JPA
+    tagline: Predict the SQL behind every line of JPA code, with Hibernate 7.4 behaviour observed, not assumed.
+    accent: indigo
+    highlights: [Persistence context, N+1 fixes, Associations, Optimistic locking, Batching, Spring Data JPA]
   - slug: databases
     title: SQL and Database Engineering
     tagline: SQL, indexing, query plans, isolation and locking as PostgreSQL and MySQL really behave, verified on a live server.
@@ -60,7 +65,6 @@ active:
 planned:
   - {slug: jvm-performance, title: JVM Performance Engineering, scope: "Profiling, JMH, JFR, JIT analysis, allocation tuning", covered: [core-java/11-jvm/troubleshooting.md, core-java/12-garbage-collection/tuning.md, java-concurrency/08-performance-and-scalability.md]}
   - {slug: spring-security, title: Spring Security, scope: "Filter chain, OAuth2 resource server, method security", covered: [hld/13-security/index.md, hld/00-foundations/19-security-building-blocks/index.md]}
-  - {slug: hibernate-jpa, title: Hibernate and JPA, scope: "Persistence context, fetching, locking, batching", covered: [spring-boot/06-transactions-and-data-access.md]}
   - {slug: design-patterns, title: Design Patterns, scope: "GoF and enterprise patterns in modern Java", covered: [lld/01-foundations/03-design-patterns-essentials.md, spring-boot/02-aop-and-proxies.md]}
   - {slug: microservices, title: Microservices, scope: "Decomposition, contracts, testing and operations in practice", covered: [hld/10-microservices/index.md, hld/00-foundations/18-microservice-data-patterns/index.md]}
   - {slug: kafka, title: Kafka and Messaging, scope: "Broker internals, Streams, Connect, operations", covered: [hld/08-messaging/kafka.md, hld/00-foundations/04-building-blocks/04-kafka-internals.md, hld/00-foundations/04-building-blocks/04-kafka-sizing-and-limits.md]}

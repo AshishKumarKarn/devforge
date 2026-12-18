@@ -572,3 +572,15 @@ mysql-undo: {title: "MySQL 8.4: Undo logs", url: "https://dev.mysql.com/doc/refm
 mysql-params: {title: "MySQL 8.4: InnoDB startup options and system variables", url: "https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html", kind: official}
 critique-isolation: {title: "Berenson et al.: A Critique of ANSI SQL Isolation Levels (1995)", url: "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/tr-95-51.pdf", kind: paper}
 hikari-pool-sizing: {title: "HikariCP wiki: About pool sizing", url: "https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing", kind: supplementary}
+
+# Hibernate and JPA course
+hibernate-guide: {title: "Hibernate ORM 7.4 User Guide", url: "https://docs.jboss.org/hibernate/orm/7.4/userguide/html_single/Hibernate_User_Guide.html", kind: official}
+hibernate-intro: {title: "Hibernate ORM 7.4: A short guide to Hibernate", url: "https://docs.jboss.org/hibernate/orm/7.4/introduction/html_single/Hibernate_Introduction.html", kind: official}
+hibernate-hql: {title: "Hibernate ORM 7.4: Query language guide", url: "https://docs.jboss.org/hibernate/orm/7.4/querylanguage/html_single/Hibernate_Query_Language.html", kind: official}
+hibernate-7-migration: {title: "Hibernate ORM 7.0 migration guide", url: "https://docs.jboss.org/hibernate/orm/7.0/migration-guide/migration-guide.html", kind: official}
+jakarta-persistence-32: {title: "Jakarta Persistence 3.2 specification", url: "https://jakarta.ee/specifications/persistence/3.2/", kind: official}
+spring-data-jpa: {title: "Spring Data JPA reference", url: "https://docs.spring.io/spring-data/jpa/reference/", kind: official}
+spring-data-projections: {title: "Spring Data JPA: Projections", url: "https://docs.spring.io/spring-data/jpa/reference/repositories/projections.html", kind: official}
+boot-data-access-howto: {title: "Spring Boot how-to: Data access", url: "https://docs.spring.io/spring-boot/how-to/data-access.html", kind: official}
+flyway-docs: {title: "Flyway documentation", url: "https://documentation.red-gate.com/flyway", kind: official}
+vlad-hibernate: {title: "Vlad Mihalcea: Hibernate tutorials (high-performance Java persistence)", url: "https://vladmihalcea.com/tutorials/hibernate/", kind: supplementary}

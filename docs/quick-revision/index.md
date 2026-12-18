@@ -41,6 +41,12 @@ Short, self-contained refreshers for the day before an interview or a design rev
 | [Reliability](hld/reliability.md) | 9 | timeouts, retries, breakers, SLOs |
 | [24 designs on one page](hld/famous-designs.md) | 20 | the core idea of each famous design |
 
+## Hibernate and JPA
+
+| Sheet | Minutes | Focus |
+|---|---|---|
+| [Hibernate and JPA](hibernate-jpa/hibernate-jpa.md) | 10 | persistence context, fetching and N+1, locking, batching, Spring Data save semantics |
+
 ## SQL and Databases
 
 | Sheet | Minutes | Focus |
