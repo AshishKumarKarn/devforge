@@ -279,6 +279,7 @@ nav:
           - quick-revision/hld/framework.md
           - quick-revision/hld/estimation.md
           - quick-revision/hld/load-balancing.md
+          - quick-revision/hld/tls-https.md
           - quick-revision/hld/caching.md
           - quick-revision/hld/databases.md
           - quick-revision/hld/cap-consistency.md

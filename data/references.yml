@@ -461,3 +461,11 @@ kafka-consumer42: {title: "Apache Kafka 4.2 documentation: Consumer configs", ur
 kafka-topic42: {title: "Apache Kafka 4.2 documentation: Topic configs", url: "https://kafka.apache.org/42/configuration/topic-configs/", kind: official}
 kip-126: {title: "KIP-126: Allow KafkaProducer to split and resend oversized batches", url: "https://cwiki.apache.org/confluence/display/KAFKA/KIP-126+-+Allow+KafkaProducer+to+split+and+resend+oversized+batches.", kind: official}
 claim-check: {title: "Enterprise Integration Patterns: Claim Check", url: "https://www.enterpriseintegrationpatterns.com/patterns/messaging/StoreInLibrary.html", kind: supplementary}
+# TLS revision
+rfc5280: {title: "RFC 5280: X.509 Public Key Infrastructure Certificate and CRL Profile", url: "https://www.rfc-editor.org/rfc/rfc5280.html", kind: official}
+rfc6066: {title: "RFC 6066: TLS Extensions (Server Name Indication)", url: "https://www.rfc-editor.org/rfc/rfc6066.html", kind: official}
+rfc7301: {title: "RFC 7301: TLS Application-Layer Protocol Negotiation (ALPN)", url: "https://www.rfc-editor.org/rfc/rfc7301.html", kind: official}
+rfc6797: {title: "RFC 6797: HTTP Strict Transport Security (HSTS)", url: "https://www.rfc-editor.org/rfc/rfc6797.html", kind: official}
+rfc8996: {title: "RFC 8996: Deprecating TLS 1.0 and TLS 1.1", url: "https://www.rfc-editor.org/rfc/rfc8996.html", kind: official}
+cabforum-sc081: {title: "CA/Browser Forum Ballot SC-081: schedule for reducing certificate validity to 47 days", url: "https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/", kind: official}
+letsencrypt-ocsp: {title: "Let's Encrypt: Ending OCSP support in 2025", url: "https://letsencrypt.org/2024/12/05/ending-ocsp/", kind: official}

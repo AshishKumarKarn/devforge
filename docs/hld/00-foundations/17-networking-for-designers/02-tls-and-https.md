@@ -5,7 +5,7 @@ objectives:
   - Explain the TLS 1.3 handshake and its cost in round trips
   - Explain certificates, chains of trust and automated renewal
   - Choose where to terminate TLS and when to use mutual TLS
-related: [hld/13-security/api-and-data.md, hld/00-foundations/04-building-blocks/01-proxies.md, hld/00-foundations/17-networking-for-designers/03-http-versions.md]
+related: [quick-revision/hld/tls-https.md, hld/13-security/api-and-data.md, hld/00-foundations/04-building-blocks/01-proxies.md, hld/00-foundations/17-networking-for-designers/03-http-versions.md]
 refs: [rfc8446, letsencrypt, rfc9000]
 ---
 # TLS and HTTPS

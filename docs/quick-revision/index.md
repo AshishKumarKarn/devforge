@@ -31,6 +31,7 @@ Short, self-contained refreshers for the day before an interview or a design rev
 | [Interview framework](hld/framework.md) | 6 | the 45-minute plan |
 | [Estimation](hld/estimation.md) | 8 | numbers and formulas |
 | [Load balancing](hld/load-balancing.md) | 7 | algorithms, health checks, hashing, limits |
+| [TLS and HTTPS](hld/tls-https.md) | 8 | handshake step by step, certificates, termination, mTLS |
 | [Caching](hld/caching.md) | 8 | patterns, invalidation, failure modes |
 | [Databases](hld/databases.md) | 12 | choice, indexes, replication, sharding |
 | [CAP and consistency](hld/cap-consistency.md) | 10 | CAP, PACELC, models, quorums, consensus |
