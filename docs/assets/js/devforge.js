@@ -153,7 +153,7 @@
     const nodes = JSON.parse(host.querySelector("script").textContent);
     const canvas = host.querySelector("canvas"), label = host.querySelector(".df-graph__label");
     const ctx = canvas.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const hue = { java: "#4d8dff", hld: "#9b7bff", lld: "#f5b454", ai: "#3ecf8e", beh: "#f472b6", lead: "#fb923c", spring: "#a3e635", jc: "#f87171", rev: "#22d3ee" };
+    const hue = { java: "#4d8dff", hld: "#9b7bff", lld: "#f5b454", ai: "#3ecf8e", beh: "#f472b6", lead: "#fb923c", spring: "#a3e635", jc: "#f87171", dsa: "#facc15", rev: "#22d3ee" };
     nodes.forEach((n, i) => {                         // Fibonacci sphere, spread evenly
       const y = 1 - (2 * (i + .5)) / nodes.length, r = Math.sqrt(1 - y * y), t = i * 2.39996;
       n.p = [r * Math.cos(t), y, r * Math.sin(t)];
@@ -161,11 +161,14 @@
     const edges = [];
     nodes.forEach((n) => n.to.forEach((id) => edges.push([n, nodes.find((m) => m.id === id)])));
     let ry = .4, rx = -.25, drag = null, hover = null, raf = 0, moved = false, visible = true;
+    let vel = 0, tiltX = 0, tiltY = 0, aimX = 0, aimY = 0, t0 = performance.now();
     const frame = () => {
       const w = host.clientWidth, h = host.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
       if (canvas.width !== (w * dpr | 0)) { canvas.width = w * dpr | 0; canvas.height = h * dpr | 0; }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
-      const R = Math.min(w * .4, h * .4), [cy, sy, cx, sx] = [Math.cos(ry), Math.sin(ry), Math.cos(rx), Math.sin(rx)];
+      tiltX += (aimX - tiltX) * .06; tiltY += (aimY - tiltY) * .06;        // ease toward the cursor
+      const R = Math.min(w * .4, h * .4), ay = ry + tiltY, ax = rx + tiltX, time = (performance.now() - t0) / 1000;
+      const [cy, sy, cx, sx] = [Math.cos(ay), Math.sin(ay), Math.cos(ax), Math.sin(ax)];
       nodes.forEach((n) => {
         const [x, y, z] = n.p, x1 = x * cy + z * sy, z1 = z * cy - x * sy, y1 = y * cx - z1 * sx, z2 = z1 * cx + y * sx;
         const k = 3 / (3 - z2);
@@ -178,15 +181,18 @@
       });
       const fg = getComputedStyle(document.body).getPropertyValue("--md-default-fg-color");
       [...nodes].sort((a, b) => a.d - b.d).forEach((n) => {
+        const pulse = still ? 0 : Math.sin(time * 1.6 + n.p[0] * 6) * .6;
         ctx.globalAlpha = .35 + .65 * n.d; ctx.fillStyle = n === hover ? "#22d3ee" : hue[n.c];
-        ctx.beginPath(); ctx.arc(n.x, n.y, 3.5 + 4.5 * n.d + (n === hover ? 2 : 0), 0, 7); ctx.fill();
+        if (n === hover) { ctx.shadowColor = "#22d3ee"; ctx.shadowBlur = 18; }
+        ctx.beginPath(); ctx.arc(n.x, n.y, Math.max(2, 3.5 + 4.5 * n.d + pulse + (n === hover ? 2.5 : 0)), 0, 7); ctx.fill();
+        ctx.shadowBlur = 0;
         if (n.d > .55 || n === hover) {
           ctx.fillStyle = fg; ctx.globalAlpha = n === hover ? 1 : (n.d - .35) * 1.4;
           ctx.font = "600 12px Inter, sans-serif"; ctx.textAlign = "center"; ctx.fillText(n.t, n.x, n.y - 14);
         }
         ctx.globalAlpha = 1;
       });
-      if (!drag && !hover && !still) ry += .0022;
+      if (!drag && !still) { ry += vel; vel *= .95; if (!hover) ry += .0022; }    // inertia after a drag, then drift
       raf = visible && !still ? requestAnimationFrame(frame) : 0;
     };
     const paint = () => { if (!raf) raf = requestAnimationFrame(frame); };
@@ -199,16 +205,80 @@
       if (drag) {
         const dx = e.clientX - drag[0], dy = e.clientY - drag[1];
         if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
-        ry += dx * .008; rx = Math.max(-1.2, Math.min(1.2, rx - dy * .008)); drag = [e.clientX, e.clientY];
-      } else { hover = pick(e); canvas.style.cursor = hover ? "pointer" : "grab"; label.textContent = hover ? "Open " + hover.t : label.dataset.hint; }
+        ry += dx * .008; vel = dx * .008; rx = Math.max(-1.2, Math.min(1.2, rx - dy * .008)); drag = [e.clientX, e.clientY];
+      } else {
+        const b = canvas.getBoundingClientRect();
+        aimY = ((e.clientX - b.left) / b.width - .5) * .5; aimX = -((e.clientY - b.top) / b.height - .5) * .35;
+        hover = pick(e); canvas.style.cursor = hover ? "pointer" : "grab"; label.textContent = hover ? "Open " + hover.t : label.dataset.hint; }
       if (still) paint();
     };
     canvas.onpointerup = (e) => { const n = !moved && pick(e); drag = null; if (n) location.href = new URL(n.u, SITE); };
-    canvas.onpointerleave = canvas.onpointercancel = () => { drag = hover = null; label.textContent = label.dataset.hint; if (still) paint(); };
+    canvas.onpointerleave = canvas.onpointercancel = () => { drag = hover = null; aimX = aimY = 0; label.textContent = label.dataset.hint; if (still) paint(); };
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) paint(); });
     io.observe(host);
     const ro = new ResizeObserver(paint); ro.observe(host);
     stopGraph = () => { visible = false; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); stopGraph = null; };
+  };
+
+  /* ---------- home motion: eased cursor glow, tilting cards, magnetic buttons, reveal on scroll ---------- */
+  let stopMotion;
+  const motion = () => {
+    stopMotion?.();
+    const hero = document.querySelector(".df-hero");
+    if (!hero || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ac = new AbortController(), on = { signal: ac.signal, passive: true };
+    const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+    }), { threshold: .12 });
+    document.querySelectorAll(".df-sect, .df-track").forEach((el, i) => {
+      el.classList.add("df-reveal");
+      if (el.classList.contains("df-track")) el.style.transitionDelay = `0s,0s,0s,${(i % 3) * 70}ms,${(i % 3) * 70}ms`;
+      io.observe(el);
+    });
+    if (!fine) { stopMotion = () => { ac.abort(); io.disconnect(); stopMotion = null; }; return; }
+
+    const ring = document.body.appendChild(Object.assign(document.createElement("div"), { className: "df-cursor" }));
+    let px = innerWidth / 2, py = innerHeight / 2, rx = px, ry = py, gx = 72, gy = 18, tx = 72, ty = 18, raf = 0;
+    const loop = () => {
+      rx += (px - rx) * .18; ry += (py - ry) * .18;                      // ring trails the pointer
+      gx += (tx - gx) * .07; gy += (ty - gy) * .07;                      // glow follows more slowly
+      ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
+      hero.style.setProperty("--mx", gx + "%"); hero.style.setProperty("--my", gy + "%");
+      const settled = Math.abs(px - rx) + Math.abs(py - ry) + Math.abs(tx - gx) + Math.abs(ty - gy) < .3;
+      raf = settled ? 0 : requestAnimationFrame(loop);
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+    addEventListener("pointermove", (e) => {
+      px = e.clientX; py = e.clientY;
+      ring.classList.add("is-on");
+      ring.classList.toggle("is-link", !!e.target.closest?.("a, button, .df-track, canvas"));
+      const b = hero.getBoundingClientRect();
+      if (e.clientY < b.bottom) { tx = (e.clientX - b.left) / b.width * 100; ty = (e.clientY - b.top) / b.height * 100; }
+      kick();
+    }, on);
+    document.addEventListener("pointerleave", () => ring.classList.remove("is-on"), on);
+
+    document.querySelectorAll(".df-track").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const b = card.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+        card.style.setProperty("--px", x * 100 + "%"); card.style.setProperty("--py", y * 100 + "%");
+        card.style.setProperty("--ry", (x - .5) * 7 + "deg"); card.style.setProperty("--rx", (.5 - y) * 7 + "deg");
+      }, on);
+      card.addEventListener("pointerleave", () => { card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg"); }, on);
+    });
+
+    document.querySelectorAll(".df-hero__courses .df-cta").forEach((btn) => {
+      btn.addEventListener("pointermove", (e) => {
+        const b = btn.getBoundingClientRect();
+        btn.style.setProperty("--tx", (e.clientX - b.left - b.width / 2) * .18 + "px");
+        btn.style.setProperty("--ty", (e.clientY - b.top - b.height / 2) * .25 + "px");
+      }, on);
+      btn.addEventListener("pointerleave", () => { btn.style.setProperty("--tx", "0px"); btn.style.setProperty("--ty", "0px"); }, on);
+    });
+
+    stopMotion = () => { ac.abort(); io.disconnect(); cancelAnimationFrame(raf); ring.remove(); stopMotion = null; };
   };
 
   /* ---------- run on every (instant) navigation ---------- */
@@ -216,7 +286,7 @@
     document.body.classList.toggle("df-home", !!document.querySelector(".df-hero"));
     document.querySelectorAll("[data-df-bookmark]").forEach((b) => toggle(b, "bookmarks", "Bookmarked", "Bookmark"));
     document.querySelectorAll("[data-df-done]").forEach((b) => toggle(b, "done", "Completed", "Mark complete"));
-    diagrams(); sidebar(); courseProgress(); library(); graph(); progress();
+    diagrams(); sidebar(); courseProgress(); library(); graph(); motion(); progress();
   };
   window.document$ ? window.document$.subscribe(init) : document.addEventListener("DOMContentLoaded", init);
 })();

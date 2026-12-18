@@ -1,9 +1,13 @@
 {% extends "main.html" %}
 {% block content %}
 {{ super() }}
+<p class="df-plan-live"><strong>Live now ({{ df_courses.active | length }} courses):</strong>
+{% for c in df_courses.active %}<a href="{{ (c.slug ~ '/') | url }}">{{ c.title }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
 <div class="md-typeset df-grid">
 {% for c in df_courses.planned %}
-  <section class="df-plan" id="{{ c.slug }}"><span class="df-plan__tag">Planned</span><h3>{{ c.title }}</h3><p>{{ c.scope }}</p></section>
+  <section class="df-plan" id="{{ c.slug }}"><span class="df-plan__tag">Planned</span><h3>{{ c.title }}</h3><p>{{ c.scope }}</p>
+  {% if c.covered_links %}<div class="df-plan__covered"><span>Already on DevForge</span><ul>{% for l in c.covered_links %}<li><a href="{{ l.url | url }}">{{ l.title }}</a></li>{% endfor %}</ul></div>{% endif %}
+  </section>
 {% endfor %}
 </div>
 {% endblock %}

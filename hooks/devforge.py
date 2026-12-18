@@ -155,7 +155,21 @@ def on_nav(nav, config, files):
     return nav
 
 
+def _covered(docs):
+    """Resolve each planned course's `covered` docs paths to {title, url}; fail on a missing page."""
+    for course in COURSES["planned"]:
+        links = []
+        for rel in course.get("covered", []):
+            path = docs / rel
+            if not path.exists():
+                raise PluginError(f"data/courses.yml: planned course '{course['slug']}' covers unknown page '{rel}'")
+            url = rel[:-len("index.md")] if rel.endswith("index.md") else rel[:-3] + "/"
+            links.append({"title": _title(path), "url": url})
+        course["covered_links"] = links
+
+
 def on_env(env, config, files):
+    _covered(pathlib.Path(config["docs_dir"]))
     env.globals.update(df_courses=COURSES, df_stats=_stats)
     return env
 

@@ -6,4 +6,4 @@ hide: [toc]
 
 # Planned courses
 
-Nothing on this page has been written yet. Each card states the intended scope only. The active courses are [Core Java](../core-java/index.md), [High-Level Design](../hld/index.md) and [Quick Revision](../quick-revision/index.md).
+These dedicated courses are not written yet; each card states the intended scope. Many of the topics already have chapters inside the live courses, linked on each card under **Already on DevForge**, so you can start there today. Courses leave this page automatically when they launch.
