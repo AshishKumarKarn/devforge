@@ -6,6 +6,9 @@ objectives:
 ---
 # Operating at scale
 
+!!! tip "Go deeper"
+    The [Docker and Kubernetes course](../../../kubernetes/index.md) opens up the platform under these patterns: JVM heap and CPU in containers, rollouts, probes and graceful shutdown, Service networking, scheduling, autoscaling and debugging.
+
 Designing a system that works is half the job; the other half is keeping it working when a region disappears, traffic doubles, a schema must change under live load, or a bug ships to production. Senior and staff interviews probe exactly this: "what happens when us-east-1 goes down?", "how many machines do you need?", "how do you change this table with no downtime?".
 
 ```mermaid

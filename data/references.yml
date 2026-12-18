@@ -662,3 +662,32 @@ ss-method: {title: "Spring Security reference: Method security", url: "https://d
 ss-testing: {title: "Spring Security reference: Testing", url: "https://docs.spring.io/spring-security/reference/servlet/test/index.html", kind: official}
 rfc6750: {title: "RFC 6750: OAuth 2.0 Bearer Token Usage", url: "https://www.rfc-editor.org/rfc/rfc6750.html", kind: official}
 owasp-bola: {title: "OWASP API1:2023 Broken Object Level Authorization", url: "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/", kind: official}
+
+# Docker and Kubernetes course
+k8s-resources: {title: "Kubernetes: Resource management for pods and containers", url: "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/", kind: official}
+k8s-qos: {title: "Kubernetes: Pod quality of service classes", url: "https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/", kind: official}
+k8s-hpa: {title: "Kubernetes: Horizontal Pod Autoscaling", url: "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/", kind: official}
+k8s-statefulset: {title: "Kubernetes: StatefulSets", url: "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/", kind: official}
+k8s-secret: {title: "Kubernetes: Secrets", url: "https://kubernetes.io/docs/concepts/configuration/secret/", kind: official}
+k8s-secret-practices: {title: "Kubernetes: Good practices for Secrets", url: "https://kubernetes.io/docs/concepts/security/secrets-good-practices/", kind: official}
+k8s-configmap: {title: "Kubernetes: ConfigMaps", url: "https://kubernetes.io/docs/concepts/configuration/configmap/", kind: official}
+k8s-netpol: {title: "Kubernetes: Network policies", url: "https://kubernetes.io/docs/concepts/services-networking/network-policies/", kind: official}
+k8s-disruptions: {title: "Kubernetes: Disruptions and PodDisruptionBudgets", url: "https://kubernetes.io/docs/concepts/workloads/pods/disruptions/", kind: official}
+k8s-scheduler: {title: "Kubernetes: kube-scheduler", url: "https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/", kind: official}
+k8s-controller: {title: "Kubernetes: Controllers", url: "https://kubernetes.io/docs/concepts/architecture/controller/", kind: official}
+k8s-components: {title: "Kubernetes: Cluster components", url: "https://kubernetes.io/docs/concepts/overview/components/", kind: official}
+k8s-eviction: {title: "Kubernetes: Node-pressure eviction", url: "https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/", kind: official}
+k8s-spread: {title: "Kubernetes: Pod topology spread constraints", url: "https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/", kind: official}
+k8s-pss: {title: "Kubernetes: Pod Security Standards", url: "https://kubernetes.io/docs/concepts/security/pod-security-standards/", kind: official}
+k8s-security-context: {title: "Kubernetes: Configure a security context", url: "https://kubernetes.io/docs/tasks/configure-pod-container/security-context/", kind: official}
+k8s-ingress: {title: "Kubernetes: Ingress", url: "https://kubernetes.io/docs/concepts/services-networking/ingress/", kind: official}
+k8s-dns: {title: "Kubernetes: DNS for Services and Pods", url: "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/", kind: official}
+k8s-hooks: {title: "Kubernetes: Container lifecycle hooks", url: "https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/", kind: official}
+k8s-debug: {title: "Kubernetes: Debug running pods", url: "https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/", kind: official}
+docker-practices: {title: "Docker: Building best practices", url: "https://docs.docker.com/build/building/best-practices/", kind: official}
+docker-cache: {title: "Docker: Build cache", url: "https://docs.docker.com/build/cache/", kind: official}
+docker-multistage: {title: "Docker: Multi-stage builds", url: "https://docs.docker.com/build/building/multi-stage/", kind: official}
+boot-dockerfiles: {title: "Spring Boot: Dockerfiles and layered jars", url: "https://docs.spring.io/spring-boot/reference/packaging/container-images/dockerfiles.html", kind: official}
+oci-image: {title: "OCI Image Format Specification", url: "https://github.com/opencontainers/image-spec/blob/main/spec.md", kind: official}
+cgroup-v2: {title: "Linux kernel: Control Group v2", url: "https://docs.kernel.org/admin-guide/cgroup-v2.html", kind: official}
+linux-namespaces: {title: "Linux man page: namespaces(7)", url: "https://man7.org/linux/man-pages/man7/namespaces.7.html", kind: official}

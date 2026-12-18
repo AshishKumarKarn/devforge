@@ -184,6 +184,7 @@ nav:
   - Kafka: auto:kafka
   - Redis: auto:redis
   - Spring Security: auto:spring-security
+  - Docker and Kubernetes: auto:kubernetes
   - Data Structures and Algorithms: auto:dsa
   - Java Concurrency: auto:java-concurrency
   - Spring Boot: auto:spring-boot
@@ -309,6 +310,8 @@ nav:
           - quick-revision/redis/redis.md
       - Spring Security revision:
           - quick-revision/spring-security/spring-security.md
+      - Docker and Kubernetes revision:
+          - quick-revision/kubernetes/kubernetes.md
       - Databases revision:
           - quick-revision/databases/databases.md
       - DSA revision:

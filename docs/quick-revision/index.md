@@ -71,6 +71,12 @@ Short, self-contained refreshers for the day before an interview or a design rev
 |---|---|---|
 | [Spring Security](spring-security/spring-security.md) | 10 | filter chain responses, authentication, password costs, CSRF and CORS, JWT defaults, OAuth2 and PKCE, IDOR, chains, testing |
 
+## Docker and Kubernetes
+
+| Sheet | Minutes | Focus |
+|---|---|---|
+| [Docker and Kubernetes](kubernetes/kubernetes.md) | 10 | images, JVM heap and CPU in containers, rollouts, probes and shutdown, Services, QoS, secrets, autoscaling, debugging |
+
 ## SQL and Databases
 
 | Sheet | Minutes | Focus |

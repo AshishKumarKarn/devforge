@@ -52,6 +52,7 @@ plans:
       - {match: kafka/12-kafka-interview-questions/, phase: practise}
       - {match: redis/13-redis-interview-questions/, phase: practise}
       - {match: spring-security/11-spring-security-interview-questions/, phase: practise}
+      - {match: kubernetes/12-kubernetes-interview-questions/, phase: practise}
       - {match: lld/02-problems/, phase: practise}
       - {match: ai/, critical: true, phase: learn}
   - max_days: 31         # one month: the critical core of every course, then drills and revision
@@ -73,6 +74,7 @@ plans:
       - {match: kafka/12-kafka-interview-questions/, phase: practise}
       - {match: redis/13-redis-interview-questions/, phase: practise}
       - {match: spring-security/11-spring-security-interview-questions/, phase: practise}
+      - {match: kubernetes/12-kubernetes-interview-questions/, phase: practise}
       - {match: hld/01-system-design-fundamentals/, phase: learn}
       - {match: core-java/, critical: true, phase: learn}
       - {match: spring-boot/, critical: true, phase: learn}
@@ -84,6 +86,7 @@ plans:
       - {match: kafka/, critical: true, phase: learn}
       - {match: redis/, critical: true, phase: learn}
       - {match: spring-security/, critical: true, phase: learn}
+      - {match: kubernetes/, critical: true, phase: learn}
       - {match: hld/0, critical: true, phase: learn}
       - {match: hld/1, critical: true, phase: learn}
       - {match: lld/, critical: true, phase: practise}
@@ -106,6 +109,7 @@ plans:
       - {match: kafka/12-kafka-interview-questions/, phase: practise}
       - {match: redis/13-redis-interview-questions/, phase: practise}
       - {match: spring-security/11-spring-security-interview-questions/, phase: practise}
+      - {match: kubernetes/12-kubernetes-interview-questions/, phase: practise}
       - {match: core-java/, critical: true, phase: learn}
       - {match: spring-boot/, critical: true, phase: learn}
       - {match: java-concurrency/, critical: true, phase: learn}
@@ -116,6 +120,7 @@ plans:
       - {match: kafka/, critical: true, phase: learn}
       - {match: redis/, critical: true, phase: learn}
       - {match: spring-security/, critical: true, phase: learn}
+      - {match: kubernetes/, critical: true, phase: learn}
       - {match: hld/, critical: true, phase: learn}
       - {match: lld/, phase: practise}
       - {match: ai/, critical: true, phase: learn}
@@ -129,6 +134,7 @@ plans:
       - {match: kafka/, phase: learn}
       - {match: redis/, phase: learn}
       - {match: spring-security/, phase: learn}
+      - {match: kubernetes/, phase: learn}
       - {match: hld/, phase: learn}
       - {match: ai/, phase: learn}
       - {match: leadership/, phase: learn}
