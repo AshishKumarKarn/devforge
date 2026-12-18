@@ -59,6 +59,12 @@ Short, self-contained refreshers for the day before an interview or a design rev
 |---|---|---|
 | [Kafka](kafka/kafka.md) | 10 | partitions and keys, producer and consumer defaults, ISR, transactions, compaction, Streams, CDC, schemas, operations, Spring Kafka |
 
+## Redis
+
+| Sheet | Minutes | Focus |
+|---|---|---|
+| [Redis](redis/redis.md) | 10 | encodings, the single thread, caching and stampedes, eviction defaults, persistence, replication and cluster, Lua, locks, streams, Spring defaults |
+
 ## SQL and Databases
 
 | Sheet | Minutes | Focus |

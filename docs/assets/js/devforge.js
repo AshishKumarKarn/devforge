@@ -153,7 +153,7 @@
     const nodes = JSON.parse(host.querySelector("script").textContent);
     const canvas = host.querySelector("canvas"), label = host.querySelector(".df-graph__label");
     const ctx = canvas.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const hue = { java: "#4d8dff", hld: "#9b7bff", lld: "#f5b454", ai: "#3ecf8e", beh: "#f472b6", lead: "#fb923c", spring: "#a3e635", jc: "#f87171", dsa: "#facc15", sql: "#2dd4bf", jpa: "#818cf8", ms: "#e879f9", kf: "#38bdf8", rev: "#22d3ee" };
+    const hue = { java: "#4d8dff", hld: "#9b7bff", lld: "#f5b454", ai: "#3ecf8e", beh: "#f472b6", lead: "#fb923c", spring: "#a3e635", jc: "#f87171", dsa: "#facc15", sql: "#2dd4bf", jpa: "#818cf8", ms: "#e879f9", kf: "#38bdf8", rd: "#ff7a6b", rev: "#22d3ee" };
     nodes.forEach((n, i) => {                         // Fibonacci sphere, spread evenly
       const y = 1 - (2 * (i + .5)) / nodes.length, r = Math.sqrt(1 - y * y), t = i * 2.39996;
       n.p = [r * Math.cos(t), y, r * Math.sin(t)];

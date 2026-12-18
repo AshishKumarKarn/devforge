@@ -628,3 +628,22 @@ kafka-ops44: {title: "Apache Kafka 4.4 documentation: Operations", url: "https:/
 kip-447: {title: "KIP-447: Producer scalability for exactly once semantics", url: "https://cwiki.apache.org/confluence/display/KAFKA/KIP-447%3A+Producer+scalability+for+exactly+once+semantics", kind: official}
 schema-evolution: {title: "Confluent: Schema evolution and compatibility", url: "https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html", kind: supplementary}
 debezium-postgres: {title: "Debezium connector for PostgreSQL", url: "https://debezium.io/documentation/reference/stable/connectors/postgresql.html", kind: official}
+# Redis course
+redis-types: {title: "Redis docs: Understand Redis data types", url: "https://redis.io/docs/latest/develop/data-types/", kind: official}
+redis-hashes: {title: "Redis docs: Hashes", url: "https://redis.io/docs/latest/develop/data-types/hashes/", kind: official}
+redis-memopt: {title: "Redis docs: Memory optimization", url: "https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/memory-optimization/", kind: official}
+redis-pipelining: {title: "Redis docs: Pipelining", url: "https://redis.io/docs/latest/develop/using-commands/pipelining/", kind: official}
+redis-latency: {title: "Redis docs: Diagnosing latency issues", url: "https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/latency/", kind: official}
+redis-scan: {title: "Redis command: SCAN", url: "https://redis.io/docs/latest/commands/scan/", kind: official}
+redis-replication: {title: "Redis docs: Replication", url: "https://redis.io/docs/latest/operate/oss_and_stack/management/replication/", kind: official}
+redis-sentinel: {title: "Redis docs: High availability with Sentinel", url: "https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/", kind: official}
+redis-transactions: {title: "Redis docs: Transactions", url: "https://redis.io/docs/latest/develop/using-commands/transactions/", kind: official}
+redis-functions: {title: "Redis docs: Redis functions", url: "https://redis.io/docs/latest/develop/programmability/functions-intro/", kind: official}
+redis-streams: {title: "Redis docs: Streams", url: "https://redis.io/docs/latest/develop/data-types/streams/", kind: official}
+redis-pubsub: {title: "Redis docs: Pub/sub", url: "https://redis.io/docs/latest/develop/pubsub/", kind: official}
+redis-acl: {title: "Redis docs: ACL", url: "https://redis.io/docs/latest/operate/oss_and_stack/management/security/acl/", kind: official}
+redis-client-cache: {title: "Redis docs: Client-side caching", url: "https://redis.io/docs/latest/develop/clients/client-side-caching/", kind: official}
+spring-data-redis: {title: "Spring Data Redis reference", url: "https://docs.spring.io/spring-data/redis/reference/", kind: official}
+lettuce: {title: "Lettuce reference guide", url: "https://redis.github.io/lettuce/", kind: official}
+boot-caching: {title: "Spring Boot reference: Caching", url: "https://docs.spring.io/spring-boot/reference/io/caching.html", kind: official}
+xfetch: {title: "Vattani, Chierichetti, Lowenstein: Optimal Probabilistic Cache Stampede Prevention (VLDB 2015)", url: "https://www.vldb.org/pvldb/vol8/p886-vattani.pdf", kind: paper}

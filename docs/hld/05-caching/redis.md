@@ -11,6 +11,9 @@ refs: [redis-persist, redis-clusterspec, redis-cluster, redis-evict, redis-zset,
 ---
 # Redis architecture
 
+!!! tip "Go deeper"
+    The [Redis and Caching course](../../redis/index.md) covers encodings, eviction, persistence, replication, cluster, Lua, locks, streams and Spring Data Redis in depth, observed on Redis 8.8.
+
 ## Why Redis is fast
 
 Data lies in memory, structures are specialised, and commands are executed by **one thread**. No locks, no context switches, and every command is atomic. Since version 6, additional threads may read and write sockets; execution remains single-threaded.
