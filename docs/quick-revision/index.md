@@ -41,6 +41,12 @@ Short, self-contained refreshers for the day before an interview or a design rev
 | [Reliability](hld/reliability.md) | 9 | timeouts, retries, breakers, SLOs |
 | [24 designs on one page](hld/famous-designs.md) | 20 | the core idea of each famous design |
 
+## SQL and Databases
+
+| Sheet | Minutes | Focus |
+|---|---|---|
+| [Databases](databases/databases.md) | 10 | SQL traps, indexing rules, isolation in PostgreSQL and MySQL, locking, operations |
+
 ## Data Structures and Algorithms
 
 | Sheet | Minutes | Focus |

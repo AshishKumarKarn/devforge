@@ -46,6 +46,7 @@ plans:
       - {match: spring-boot/10-interview-questions/, phase: practise}
       - {match: java-concurrency/09-concurrency-interview-questions/, phase: practise}
       - {match: dsa/16-interview-strategy-and-mocks/, phase: practise}
+      - {match: databases/11-sql-interview-questions/, phase: practise}
       - {match: lld/02-problems/, phase: practise}
       - {match: ai/, critical: true, phase: learn}
   - max_days: 31         # one month: the critical core of every course, then drills and revision
@@ -61,11 +62,13 @@ plans:
       - {match: spring-boot/10-interview-questions/, phase: practise}
       - {match: java-concurrency/09-concurrency-interview-questions/, phase: practise}
       - {match: dsa/16-interview-strategy-and-mocks/, phase: practise}
+      - {match: databases/11-sql-interview-questions/, phase: practise}
       - {match: hld/01-system-design-fundamentals/, phase: learn}
       - {match: core-java/, critical: true, phase: learn}
       - {match: spring-boot/, critical: true, phase: learn}
       - {match: java-concurrency/, critical: true, phase: learn}
       - {match: dsa/, critical: true, phase: learn}
+      - {match: databases/, critical: true, phase: learn}
       - {match: hld/0, critical: true, phase: learn}
       - {match: hld/1, critical: true, phase: learn}
       - {match: lld/, critical: true, phase: practise}
@@ -82,10 +85,12 @@ plans:
       - {match: spring-boot/10-interview-questions/, phase: practise}
       - {match: java-concurrency/09-concurrency-interview-questions/, phase: practise}
       - {match: dsa/16-interview-strategy-and-mocks/, phase: practise}
+      - {match: databases/11-sql-interview-questions/, phase: practise}
       - {match: core-java/, critical: true, phase: learn}
       - {match: spring-boot/, critical: true, phase: learn}
       - {match: java-concurrency/, critical: true, phase: learn}
       - {match: dsa/, critical: true, phase: learn}
+      - {match: databases/, critical: true, phase: learn}
       - {match: hld/, critical: true, phase: learn}
       - {match: lld/, phase: practise}
       - {match: ai/, critical: true, phase: learn}
@@ -93,6 +98,7 @@ plans:
       - {match: spring-boot/, phase: learn}
       - {match: java-concurrency/, phase: learn}
       - {match: dsa/, phase: learn}
+      - {match: databases/, phase: learn}
       - {match: hld/, phase: learn}
       - {match: ai/, phase: learn}
       - {match: leadership/, phase: learn}

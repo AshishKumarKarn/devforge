@@ -17,6 +17,11 @@ active:
     tagline: Self-contained 5 to 20 minute refreshers for the days before an interview.
     accent: cyan
     highlights: [Cheat sheets, Comparison tables, Common traps, Rapid-fire questions]
+  - slug: databases
+    title: SQL and Database Engineering
+    tagline: SQL, indexing, query plans, isolation and locking as PostgreSQL and MySQL really behave, verified on a live server.
+    accent: teal
+    highlights: [Window functions, Indexes and EXPLAIN, MVCC and isolation, Gap locks and deadlocks, Pools and migrations]
   - slug: dsa
     title: Data Structures and Algorithms
     tagline: Pattern-driven problem solving for coding interviews, with every Java solution run and verified.
@@ -60,7 +65,6 @@ planned:
   - {slug: microservices, title: Microservices, scope: "Decomposition, contracts, testing and operations in practice", covered: [hld/10-microservices/index.md, hld/00-foundations/18-microservice-data-patterns/index.md]}
   - {slug: kafka, title: Kafka and Messaging, scope: "Broker internals, Streams, Connect, operations", covered: [hld/08-messaging/kafka.md, hld/00-foundations/04-building-blocks/04-kafka-internals.md, hld/00-foundations/04-building-blocks/04-kafka-sizing-and-limits.md]}
   - {slug: redis, title: Redis and Caching, scope: "Data structures, clustering, persistence, scripting", covered: [hld/05-caching/redis.md, hld/00-foundations/04-building-blocks/02-cache-patterns.md]}
-  - {slug: databases, title: SQL and Database Engineering, scope: "Query planning, indexing, isolation, PostgreSQL and MySQL internals", covered: [hld/06-databases/index.md, hld/00-foundations/06-storage-engines/index.md, hld/00-foundations/11-transactions/index.md]}
   - {slug: aws, title: AWS and Cloud Architecture, scope: "Compute, storage, networking and well-architected design", covered: [hld/06-databases/dynamodb.md, hld/00-foundations/04-building-blocks/09-object-storage.md]}
   - {slug: kubernetes, title: Docker and Kubernetes, scope: "Images, scheduling, networking, operators", covered: [hld/00-foundations/20-operating-at-scale/index.md]}
   - {slug: devops, title: DevOps and CI/CD, scope: "Pipelines, release strategies, infrastructure as code", covered: [leadership/08-engineering-excellence-and-operations.md]}

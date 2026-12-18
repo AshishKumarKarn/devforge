@@ -548,3 +548,27 @@ master-theorem: {title: "Master theorem (analysis of algorithms)", url: "https:/
 api-arrays: {title: "Java SE 27 API: util.Arrays", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/Arrays.html", kind: official}
 api-collections: {title: "Java SE 27 API: util.Collections", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/Collections.html", kind: official}
 api-bitset: {title: "Java SE 27 API: util.BitSet", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/BitSet.html", kind: official}
+
+# SQL and Database Engineering course
+use-the-index-luke: {title: "Markus Winand: Use The Index, Luke (SQL indexing and tuning)", url: "https://use-the-index-luke.com/", kind: supplementary}
+pg-window-tutorial: {title: "PostgreSQL: Window functions tutorial", url: "https://www.postgresql.org/docs/current/tutorial-window.html", kind: official}
+pg-with: {title: "PostgreSQL: WITH queries (common table expressions)", url: "https://www.postgresql.org/docs/current/queries-with.html", kind: official}
+pg-index-only: {title: "PostgreSQL: Index-only scans and covering indexes", url: "https://www.postgresql.org/docs/current/indexes-index-only-scans.html", kind: official}
+pg-vacuum: {title: "PostgreSQL: Routine vacuuming", url: "https://www.postgresql.org/docs/current/routine-vacuuming.html", kind: official}
+pg-hot: {title: "PostgreSQL: Heap-only tuples (HOT)", url: "https://www.postgresql.org/docs/current/storage-hot.html", kind: official}
+pg-createindex: {title: "PostgreSQL: CREATE INDEX (CONCURRENTLY)", url: "https://www.postgresql.org/docs/current/sql-createindex.html", kind: official}
+pg-explicit-locking: {title: "PostgreSQL: Explicit locking", url: "https://www.postgresql.org/docs/current/explicit-locking.html", kind: official}
+pg-release-19: {title: "PostgreSQL 19 release notes", url: "https://www.postgresql.org/docs/release/19.0/", kind: official}
+mysql-explain: {title: "MySQL 8.4: EXPLAIN output format", url: "https://dev.mysql.com/doc/refman/8.4/en/explain-output.html", kind: official}
+mysql-hash-join: {title: "MySQL 8.4: Hash join optimization", url: "https://dev.mysql.com/doc/refman/8.4/en/hash-joins.html", kind: official}
+mysql-isolation: {title: "MySQL 8.4: Transaction isolation levels", url: "https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html", kind: official}
+mysql-consistent-read: {title: "MySQL 8.4: Consistent nonlocking reads", url: "https://dev.mysql.com/doc/refman/8.4/en/innodb-consistent-read.html", kind: official}
+mysql-locking: {title: "MySQL 8.4: InnoDB locking (record, gap, next-key)", url: "https://dev.mysql.com/doc/refman/8.4/en/innodb-locking.html", kind: official}
+mysql-locking-reads: {title: "MySQL 8.4: Locking reads (FOR UPDATE, SKIP LOCKED)", url: "https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html", kind: official}
+mysql-deadlocks: {title: "MySQL 8.4: Deadlocks in InnoDB", url: "https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks.html", kind: official}
+mysql-buffer-pool: {title: "MySQL 8.4: Buffer pool", url: "https://dev.mysql.com/doc/refman/8.4/en/innodb-buffer-pool.html", kind: official}
+mysql-redo: {title: "MySQL 8.4: Redo log", url: "https://dev.mysql.com/doc/refman/8.4/en/innodb-redo-log.html", kind: official}
+mysql-undo: {title: "MySQL 8.4: Undo logs", url: "https://dev.mysql.com/doc/refman/8.4/en/innodb-undo-logs.html", kind: official}
+mysql-params: {title: "MySQL 8.4: InnoDB startup options and system variables", url: "https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html", kind: official}
+critique-isolation: {title: "Berenson et al.: A Critique of ANSI SQL Isolation Levels (1995)", url: "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/tr-95-51.pdf", kind: paper}
+hikari-pool-sizing: {title: "HikariCP wiki: About pool sizing", url: "https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing", kind: supplementary}
