@@ -239,26 +239,19 @@
     });
     if (!fine) { stopMotion = () => { ac.abort(); io.disconnect(); stopMotion = null; }; return; }
 
-    const ring = document.body.appendChild(Object.assign(document.createElement("div"), { className: "df-cursor" }));
-    let px = innerWidth / 2, py = innerHeight / 2, rx = px, ry = py, gx = 72, gy = 18, tx = 72, ty = 18, raf = 0;
+    let gx = 72, gy = 18, tx = 72, ty = 18, raf = 0;
     const loop = () => {
-      rx += (px - rx) * .18; ry += (py - ry) * .18;                      // ring trails the pointer
-      gx += (tx - gx) * .07; gy += (ty - gy) * .07;                      // glow follows more slowly
-      ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
+      gx += (tx - gx) * .07; gy += (ty - gy) * .07;                      // the glow eases toward the pointer
       hero.style.setProperty("--mx", gx + "%"); hero.style.setProperty("--my", gy + "%");
-      const settled = Math.abs(px - rx) + Math.abs(py - ry) + Math.abs(tx - gx) + Math.abs(ty - gy) < .3;
+      const settled = Math.abs(tx - gx) + Math.abs(ty - gy) < .3;
       raf = settled ? 0 : requestAnimationFrame(loop);
     };
     const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
     addEventListener("pointermove", (e) => {
-      px = e.clientX; py = e.clientY;
-      ring.classList.add("is-on");
-      ring.classList.toggle("is-link", !!e.target.closest?.("a, button, .df-track, canvas"));
       const b = hero.getBoundingClientRect();
       if (e.clientY < b.bottom) { tx = (e.clientX - b.left) / b.width * 100; ty = (e.clientY - b.top) / b.height * 100; }
       kick();
     }, on);
-    document.addEventListener("pointerleave", () => ring.classList.remove("is-on"), on);
 
     document.querySelectorAll(".df-track").forEach((card) => {
       card.addEventListener("pointermove", (e) => {
@@ -278,7 +271,7 @@
       btn.addEventListener("pointerleave", () => { btn.style.setProperty("--tx", "0px"); btn.style.setProperty("--ty", "0px"); }, on);
     });
 
-    stopMotion = () => { ac.abort(); io.disconnect(); cancelAnimationFrame(raf); ring.remove(); stopMotion = null; };
+    stopMotion = () => { ac.abort(); io.disconnect(); cancelAnimationFrame(raf); stopMotion = null; };
   };
 
   /* ---------- run on every (instant) navigation ---------- */
