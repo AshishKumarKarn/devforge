@@ -720,3 +720,19 @@ aws-aurora: {title: "Amazon Aurora overview", url: "https://docs.aws.amazon.com/
 aws-eks-pod-identity: {title: "Amazon EKS Pod Identity", url: "https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html", kind: official}
 aws-sns-sqs: {title: "Amazon SNS: Fanout to SQS queues", url: "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html", kind: official}
 aws-eventbridge: {title: "Amazon EventBridge: What is EventBridge?", url: "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html", kind: official}
+
+# JVM performance course
+jep483: {title: "JEP 483: Ahead-of-Time Class Loading & Linking", url: "https://openjdk.org/jeps/483", kind: official}
+jep515: {title: "JEP 515: Ahead-of-Time Method Profiling", url: "https://openjdk.org/jeps/515", kind: official}
+jep328: {title: "JEP 328: Flight Recorder", url: "https://openjdk.org/jeps/328", kind: official}
+jep142: {title: "JEP 142: Reduce Cache Contention on Specified Fields (@Contended)", url: "https://openjdk.org/jeps/142", kind: official}
+jfr-api: {title: "JDK Flight Recorder API programmer's guide", url: "https://docs.oracle.com/en/java/javase/25/jfapi/", kind: official}
+jdk-diagnostic-tools: {title: "Java troubleshooting guide: Diagnostic tools", url: "https://docs.oracle.com/en/java/javase/25/troubleshoot/diagnostic-tools.html", kind: official}
+jdk-nmt: {title: "Java Virtual Machine guide: Native Memory Tracking", url: "https://docs.oracle.com/en/java/javase/25/vm/native-memory-tracking.html", kind: official}
+jmh-samples: {title: "JMH samples", url: "https://github.com/openjdk/jmh/tree/master/jmh-samples/src/main/java/org/openjdk/jmh/samples", kind: official}
+hotspot-perf: {title: "OpenJDK wiki: HotSpot performance techniques", url: "https://wiki.openjdk.org/display/HotSpot/PerformanceTechniques", kind: official}
+use-method: {title: "Brendan Gregg: The USE Method", url: "https://www.brendangregg.com/usemethod.html", kind: supplementary}
+flame-graphs: {title: "Brendan Gregg: Flame Graphs", url: "https://www.brendangregg.com/flamegraphs.html", kind: supplementary}
+hdrhistogram: {title: "HdrHistogram", url: "https://github.com/HdrHistogram/HdrHistogram", kind: supplementary}
+crac: {title: "OpenJDK Project CRaC", url: "https://openjdk.org/projects/crac/", kind: official}
+graal-native-image: {title: "GraalVM Native Image reference manual", url: "https://www.graalvm.org/latest/reference-manual/native-image/", kind: official}

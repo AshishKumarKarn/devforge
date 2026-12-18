@@ -15,7 +15,7 @@ refs: [k8s-components, k8s-resources]
 
 ## JVM in containers (observed JDK 26)
 
-- Default heap 25% of the limit. 1 CPU means Serial GC; 2+ CPUs means G1.
+- Default heap 25% of the limit. 1 CPU means Serial GC up to JDK 26 (G1 everywhere from JDK 27, JEP 523); 2+ CPUs means G1.
 - Heap + non-heap (metaspace, code cache, threads, direct buffers, GC: often 300-700 MB) must fit. 75% at 1 GiB gets OOMKilled.
 - CPU limit = quota per 100 ms: throttling inflates tail latency (model: 50 ms becomes 313 ms). Request CPU, avoid tight limits, set `ActiveProcessorCount`. JVM ignores requests (shares) since JDK 19.
 - Flags: `MaxRAMPercentage=70`, `ExitOnOutOfMemoryError`, GC logs to stdout, NMT to measure.

@@ -11,6 +11,9 @@ refs: [gctuning, gc-impl, jep534, jep523, jvms2]
 ---
 # Garbage collection fundamentals
 
+!!! tip "Go deeper"
+    The [JVM Performance Engineering course](../../jvm-performance/index.md) puts these collectors side by side on one workload, and covers allocation budgets, JFR profiling, leaks, native memory and startup.
+
 ## Why automatic collection
 
 Manual memory management has two symmetrical bugs. Free too early and you corrupt memory; free too late, or never, and you leak. In concurrent programs, *nobody* may know when the last user has finished. A collector answers the question globally, at the price of CPU, memory headroom and pauses.

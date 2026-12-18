@@ -28,7 +28,7 @@ CPUs  memory  MaxRAMPercentage   collector   max heap   ParallelGCThreads
 Two surprises worth remembering:
 
 - **The default heap is 25% of the limit.** A 2 GiB container gets a 512 MB heap and 1.5 GB of unused memory you pay for.
-- **One CPU means the Serial collector.** With fewer than 2 CPUs the JVM does not consider itself a "server class machine" and picks Serial, with long stop-the-world pauses on a large heap. JDK 21 and 11 behave the same way. Give latency-sensitive services at least 2 CPUs, or choose the collector explicitly.
+- **One CPU means the Serial collector.** With fewer than 2 CPUs the JVM does not consider itself a "server class machine" and picks Serial, with long stop-the-world pauses on a large heap. JDK 21 and 11 behave the same way. [JEP 523](https://openjdk.org/jeps/523) makes G1 the default in all environments from JDK 27; until you run that, give latency-sensitive services at least 2 CPUs, or choose the collector explicitly.
 
 ## Memory: the heap is not the whole bill
 

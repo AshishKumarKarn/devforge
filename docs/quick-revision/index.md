@@ -83,6 +83,12 @@ Short, self-contained refreshers for the day before an interview or a design rev
 |---|---|---|
 | [AWS](aws/aws.md) | 10 | AZs and static stability, IAM, Lambda and Fargate, VPC, S3 and SigV4, DynamoDB, SQS, DR, SDK, cost |
 
+## JVM Performance
+
+| Sheet | Minutes | Focus |
+|---|---|---|
+| [JVM performance](jvm-performance/jvm-performance.md) | 10 | percentiles, coordinated omission, JMH, JIT, GC choice with observed pauses, JFR, leaks, NMT, pinning, startup |
+
 ## SQL and Databases
 
 | Sheet | Minutes | Focus |

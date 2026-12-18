@@ -29,7 +29,7 @@ Answers are short on purpose: lead with the mechanism, give a number, name the t
     25% of the limit by default, 512 MB, which wastes memory. Set MaxRAMPercentage to about 70 to 75, but only after checking that heap plus non-heap (metaspace, code cache, threads, direct buffers, often 300 to 700 MB) fits the limit. [Lesson 3](03-the-jvm-in-a-container.md)
 
 ??? question "Why did a JVM in a 1-CPU container use the Serial collector?"
-    With fewer than 2 CPUs the JVM does not treat the machine as server class and picks Serial GC. Observed on JDK 26, 21 and 11. Give it 2 CPUs or choose G1 explicitly. [Lesson 3](03-the-jvm-in-a-container.md)
+    With fewer than 2 CPUs the JVM does not treat the machine as server class and picks Serial GC. Observed on JDK 26, 21 and 11; JDK 27 makes G1 the default everywhere (JEP 523). Give it 2 CPUs or choose G1 explicitly. [Lesson 3](03-the-jvm-in-a-container.md)
 
 ??? question "What is CPU throttling and why does it hurt Java?"
     A CPU limit is a quota per 100 ms period. GC threads, JIT and parallel work burn it early and then wait, adding tail latency while CPU graphs look modest. In the model, 400 ms of parallel work took 313 ms under a 1-core limit instead of 50 ms. Use requests, avoid tight CPU limits and set ActiveProcessorCount. [Lesson 3](03-the-jvm-in-a-container.md)

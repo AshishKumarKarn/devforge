@@ -186,6 +186,7 @@ nav:
   - Spring Security: auto:spring-security
   - Docker and Kubernetes: auto:kubernetes
   - AWS: auto:aws
+  - JVM Performance: auto:jvm-performance
   - Data Structures and Algorithms: auto:dsa
   - Java Concurrency: auto:java-concurrency
   - Spring Boot: auto:spring-boot
@@ -315,6 +316,8 @@ nav:
           - quick-revision/kubernetes/kubernetes.md
       - AWS revision:
           - quick-revision/aws/aws.md
+      - JVM performance revision:
+          - quick-revision/jvm-performance/jvm-performance.md
       - Databases revision:
           - quick-revision/databases/databases.md
       - DSA revision:
