@@ -647,3 +647,18 @@ spring-data-redis: {title: "Spring Data Redis reference", url: "https://docs.spr
 lettuce: {title: "Lettuce reference guide", url: "https://redis.github.io/lettuce/", kind: official}
 boot-caching: {title: "Spring Boot reference: Caching", url: "https://docs.spring.io/spring-boot/reference/io/caching.html", kind: official}
 xfetch: {title: "Vattani, Chierichetti, Lowenstein: Optimal Probabilistic Cache Stampede Prevention (VLDB 2015)", url: "https://www.vldb.org/pvldb/vol8/p886-vattani.pdf", kind: paper}
+# Spring Security course
+ss-architecture: {title: "Spring Security reference: Servlet architecture", url: "https://docs.spring.io/spring-security/reference/servlet/architecture.html", kind: official}
+ss-authorize-requests: {title: "Spring Security reference: Authorize HTTP requests", url: "https://docs.spring.io/spring-security/reference/servlet/authorization/authorize-http-requests.html", kind: official}
+ss-passwords: {title: "Spring Security reference: Username and password authentication", url: "https://docs.spring.io/spring-security/reference/servlet/authentication/passwords/index.html", kind: official}
+ss-password-storage: {title: "Spring Security reference: Password storage", url: "https://docs.spring.io/spring-security/reference/features/authentication/password-storage.html", kind: official}
+ss-sessions: {title: "Spring Security reference: Session management", url: "https://docs.spring.io/spring-security/reference/servlet/authentication/session-management.html", kind: official}
+ss-csrf: {title: "Spring Security reference: CSRF", url: "https://docs.spring.io/spring-security/reference/servlet/exploits/csrf.html", kind: official}
+ss-headers: {title: "Spring Security reference: Security HTTP response headers", url: "https://docs.spring.io/spring-security/reference/servlet/exploits/headers.html", kind: official}
+ss-cors: {title: "Spring Security reference: CORS", url: "https://docs.spring.io/spring-security/reference/servlet/integrations/cors.html", kind: official}
+ss-jwt: {title: "Spring Security reference: OAuth 2.0 resource server JWT", url: "https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html", kind: official}
+ss-oauth2-client: {title: "Spring Security reference: OAuth 2.0 client", url: "https://docs.spring.io/spring-security/reference/servlet/oauth2/client/index.html", kind: official}
+ss-method: {title: "Spring Security reference: Method security", url: "https://docs.spring.io/spring-security/reference/servlet/authorization/method-security.html", kind: official}
+ss-testing: {title: "Spring Security reference: Testing", url: "https://docs.spring.io/spring-security/reference/servlet/test/index.html", kind: official}
+rfc6750: {title: "RFC 6750: OAuth 2.0 Bearer Token Usage", url: "https://www.rfc-editor.org/rfc/rfc6750.html", kind: official}
+owasp-bola: {title: "OWASP API1:2023 Broken Object Level Authorization", url: "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/", kind: official}

@@ -10,6 +10,9 @@ refs: [rfc6749, rfc9700, rfc7636, rfc7519, rfc8725, oidc, owasp-tm]
 ---
 # Authentication and authorization
 
+!!! tip "Build it in Spring"
+    The [Spring Security course](../../spring-security/index.md) applies this chapter with Spring Security 7: the filter chain, passwords, CSRF and CORS, JWT resource servers, OAuth2 with PKCE, object-level authorization and testing, all observed in-process.
+
 ## Why architects need this
 
 Security added later means rebuilding trust boundaries. The decisive questions are architectural: where does trust end, who proves what to whom, and what happens if one part is taken over?

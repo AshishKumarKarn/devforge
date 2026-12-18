@@ -65,6 +65,12 @@ Short, self-contained refreshers for the day before an interview or a design rev
 |---|---|---|
 | [Redis](redis/redis.md) | 10 | encodings, the single thread, caching and stampedes, eviction defaults, persistence, replication and cluster, Lua, locks, streams, Spring defaults |
 
+## Spring Security
+
+| Sheet | Minutes | Focus |
+|---|---|---|
+| [Spring Security](spring-security/spring-security.md) | 10 | filter chain responses, authentication, password costs, CSRF and CORS, JWT defaults, OAuth2 and PKCE, IDOR, chains, testing |
+
 ## SQL and Databases
 
 | Sheet | Minutes | Focus |

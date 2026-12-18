@@ -183,6 +183,7 @@ nav:
   - Microservices: auto:microservices
   - Kafka: auto:kafka
   - Redis: auto:redis
+  - Spring Security: auto:spring-security
   - Data Structures and Algorithms: auto:dsa
   - Java Concurrency: auto:java-concurrency
   - Spring Boot: auto:spring-boot
@@ -306,6 +307,8 @@ nav:
           - quick-revision/kafka/kafka.md
       - Redis revision:
           - quick-revision/redis/redis.md
+      - Spring Security revision:
+          - quick-revision/spring-security/spring-security.md
       - Databases revision:
           - quick-revision/databases/databases.md
       - DSA revision:
