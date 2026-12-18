@@ -8,6 +8,7 @@ by GitHub Actions. No proprietary tools are needed.
 |---|---|---|
 | Core Java Masterclass | active | 17 chapters, 56 lessons, including concurrency in practice |
 | High-Level Design Masterclass | active | Foundations (20 groups, 93 concept pages, including security building blocks and operating at scale) plus 16 chapters including 24 system designs |
+| Data Structures and Algorithms | active | complexity, arrays and hashing, two pointers, binary search, stacks, linked lists, trees, heaps, graphs, union-find, backtracking, dynamic programming, greedy, tries and bits, strategy and mocks, all solutions runnable |
 | Java Concurrency | active | ConcurrentHashMap and queue internals, fork/join, lock-free structures, design patterns, structured concurrency and scoped values, reactive streams, jcstress and JMH testing, scalability, interview questions |
 | Spring Framework and Spring Boot | active | container and lifecycle, proxies, auto-configuration, configuration, MVC and REST, transactions, virtual threads and WebFlux, testing, production, interview questions |
 | Low-Level Design | active | SOLID, modelling, patterns, concurrency-safe design, 7 machine-coding problems solved as runnable Java |
@@ -38,6 +39,7 @@ by GitHub Actions. No proprietary tools are needed.
 │   ├── core-java/              Core Java Masterclass
 │   ├── hld/                    High-Level Design Masterclass
 │   │   └── 00-foundations/     concept deep dives, one folder per group (auto-generated nav)
+│   ├── dsa/                    Data Structures and Algorithms (auto-generated nav)
 │   ├── java-concurrency/       Java Concurrency (auto-generated nav)
 │   ├── spring-boot/            Spring Framework and Spring Boot (auto-generated nav)
 │   ├── lld/                    Low-Level Design (auto-generated nav: 01-foundations, 02-problems)

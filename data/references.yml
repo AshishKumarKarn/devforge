@@ -539,3 +539,12 @@ ms-queue: {title: "Michael and Scott: Simple, Fast, and Practical Non-Blocking a
 fj-paper: {title: "Doug Lea: A Java Fork/Join Framework", url: "https://gee.cs.oswego.edu/dl/papers/fj.pdf", kind: paper}
 usl: {title: "Neil Gunther: The Universal Scalability Law", url: "https://www.perfdynamics.com/Manifesto/USLscalability.html", kind: supplementary}
 async-profiler: {title: "async-profiler", url: "https://github.com/async-profiler/async-profiler", kind: supplementary}
+# Data Structures and Algorithms course
+algs4: {title: "Sedgewick and Wayne: Algorithms, 4th edition (booksite)", url: "https://algs4.cs.princeton.edu/home/", kind: supplementary}
+cp-algorithms: {title: "CP-Algorithms (e-maxx translation)", url: "https://cp-algorithms.com/", kind: supplementary}
+cses-book: {title: "Antti Laaksonen: Competitive Programmer's Handbook", url: "https://cses.fi/book/book.pdf", kind: supplementary}
+cses-problemset: {title: "CSES Problem Set", url: "https://cses.fi/problemset/", kind: supplementary}
+master-theorem: {title: "Master theorem (analysis of algorithms)", url: "https://en.wikipedia.org/wiki/Master_theorem_(analysis_of_algorithms)", kind: supplementary}
+api-arrays: {title: "Java SE 27 API: util.Arrays", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/Arrays.html", kind: official}
+api-collections: {title: "Java SE 27 API: util.Collections", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/Collections.html", kind: official}
+api-bitset: {title: "Java SE 27 API: util.BitSet", url: "https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/BitSet.html", kind: official}

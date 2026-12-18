@@ -177,6 +177,7 @@ nav:
           - core-java/16-exercises/index.md
           - core-java/16-exercises/debugging.md
           - core-java/16-exercises/projects.md
+  - Data Structures and Algorithms: auto:dsa
   - Java Concurrency: auto:java-concurrency
   - Spring Boot: auto:spring-boot
   - High-Level Design:
@@ -291,6 +292,8 @@ nav:
           - quick-revision/hld/microservices.md
           - quick-revision/hld/reliability.md
           - quick-revision/hld/famous-designs.md
+      - DSA revision:
+          - quick-revision/dsa/dsa.md
       - Java Concurrency revision:
           - quick-revision/java-concurrency/java-concurrency.md
       - Spring Boot revision:
