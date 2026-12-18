@@ -7,7 +7,7 @@ objectives:
   - Estimate tokens, cost and GPU capacity for an LLM feature
   - Design RAG assistants, action-taking agents and self-hosted serving end to end
 prereqs: [ai/04-retrieval-augmented-generation.md, ai/07-llm-system-design.md]
-related: [hld/15-interview-preparation/index.md, ai/10-llm-inference-internals.md, ai/11-agent-architectures.md, ai/12-llmops-and-observability.md]
+related: [ai/14-ai-mock-interviews.md, hld/15-interview-preparation/index.md, ai/10-llm-inference-internals.md, ai/11-agent-architectures.md, ai/12-llmops-and-observability.md]
 refs: [building-effective-agents, paged-attention, owasp-llm, rag-paper]
 ---
 # AI system design interviews
@@ -123,6 +123,8 @@ Points to make:
 | numbers: tokens, cost, concurrency, GPUs | no estimates |
 | evaluation set, release gates, tracing | "we'll test it manually" |
 | human approval for irreversible actions | agent with unrestricted write access |
+
+Practise these under time pressure with the four timed rounds in [AI mock interviews](14-ai-mock-interviews.md).
 
 ## Interview questions
 

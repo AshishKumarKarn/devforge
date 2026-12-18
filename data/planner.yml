@@ -39,6 +39,8 @@ plans:
       - {match: behavioural/07-question-bank/, phase: practise}
       - {match: leadership/09-leadership-interviews/, phase: practise}
       - {match: ai/13-ai-system-design-interviews/, phase: practise}
+      - {match: ai/14-ai-mock-interviews/, phase: practise}
+      - {match: ai/15-ai-rapid-fire-and-coding-drills/, phase: revise}
       - {match: hld/15-interview-preparation/, phase: practise}
       - {match: core-java/14-interview-preparation/, phase: practise}
       - {match: lld/02-problems/, phase: practise}
@@ -49,6 +51,8 @@ plans:
       - {match: behavioural/, critical: true, phase: practise}
       - {match: leadership/09-leadership-interviews/, phase: practise}
       - {match: ai/13-ai-system-design-interviews/, phase: practise}
+      - {match: ai/14-ai-mock-interviews/, phase: practise}
+      - {match: ai/15-ai-rapid-fire-and-coding-drills/, phase: revise}
       - {match: hld/15-interview-preparation/, phase: practise}
       - {match: core-java/14-interview-preparation/, phase: practise}
       - {match: hld/01-system-design-fundamentals/, phase: learn}

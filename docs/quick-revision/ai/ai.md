@@ -4,7 +4,7 @@ priority: critical
 objectives:
   - Recall the core numbers, patterns and trade-offs of LLM systems
   - Answer common AI engineering interview questions quickly
-related: [ai/index.md, ai/13-ai-system-design-interviews.md, ai/10-llm-inference-internals.md]
+related: [ai/15-ai-rapid-fire-and-coding-drills.md, ai/index.md, ai/13-ai-system-design-interviews.md, ai/10-llm-inference-internals.md]
 refs: [building-effective-agents, paged-attention, rag-paper, owasp-llm]
 ---
 # AI engineering in ten minutes
