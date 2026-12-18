@@ -618,3 +618,13 @@ claude-prompt-caching: {title: "Claude docs: Prompt caching", url: "https://plat
 claude-mitigate-jailbreaks: {title: "Claude docs: Mitigate jailbreaks and prompt injections", url: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks", kind: official}
 claude-citations: {title: "Claude docs: Citations", url: "https://platform.claude.com/docs/en/build-with-claude/citations", kind: official}
 mcp-java-sdk: {title: "MCP Java SDK", url: "https://github.com/modelcontextprotocol/java-sdk", kind: official}
+# Kafka course
+kafka-design44: {title: "Apache Kafka 4.4 documentation: Design", url: "https://kafka.apache.org/44/design/design/", kind: official}
+kafka-producer44: {title: "Apache Kafka 4.4 documentation: Producer configs", url: "https://kafka.apache.org/44/configuration/producer-configs/", kind: official}
+kafka-consumer44: {title: "Apache Kafka 4.4 documentation: Consumer configs", url: "https://kafka.apache.org/44/configuration/consumer-configs/", kind: official}
+kafka-streams44: {title: "Apache Kafka 4.4 documentation: Kafka Streams", url: "https://kafka.apache.org/44/streams/", kind: official}
+kafka-connect44: {title: "Apache Kafka 4.4 documentation: Kafka Connect", url: "https://kafka.apache.org/44/kafka-connect/", kind: official}
+kafka-ops44: {title: "Apache Kafka 4.4 documentation: Operations", url: "https://kafka.apache.org/44/operations/", kind: official}
+kip-447: {title: "KIP-447: Producer scalability for exactly once semantics", url: "https://cwiki.apache.org/confluence/display/KAFKA/KIP-447%3A+Producer+scalability+for+exactly+once+semantics", kind: official}
+schema-evolution: {title: "Confluent: Schema evolution and compatibility", url: "https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html", kind: supplementary}
+debezium-postgres: {title: "Debezium connector for PostgreSQL", url: "https://debezium.io/documentation/reference/stable/connectors/postgresql.html", kind: official}

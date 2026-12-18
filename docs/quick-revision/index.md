@@ -53,6 +53,12 @@ Short, self-contained refreshers for the day before an interview or a design rev
 |---|---|---|
 | [Microservices](microservices/microservices.md) | 10 | boundaries, contracts, timeouts, Resilience4j defaults, events, sagas and outbox, security, tracing, testing, deploys |
 
+## Kafka
+
+| Sheet | Minutes | Focus |
+|---|---|---|
+| [Kafka](kafka/kafka.md) | 10 | partitions and keys, producer and consumer defaults, ISR, transactions, compaction, Streams, CDC, schemas, operations, Spring Kafka |
+
 ## SQL and Databases
 
 | Sheet | Minutes | Focus |

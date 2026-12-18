@@ -10,6 +10,7 @@ by GitHub Actions. No proprietary tools are needed.
 | High-Level Design Masterclass | active | Foundations (20 groups, 93 concept pages, including security building blocks and operating at scale) plus 16 chapters including 24 system designs |
 | Hibernate and JPA | active | persistence context, mapping and ids, associations, fetching and N+1, queries, locking, batching and caching, Spring Data JPA, migrations and testing, interview questions, SQL observed on Hibernate 7.4 |
 | Microservices | active | service boundaries from change history, API contracts and versioning, timeouts and deadline propagation, Resilience4j observed, events and idempotent consumers, sagas and the outbox, discovery and load balancing, service security, tracing, contract testing, zero-downtime deploys, interview questions |
+| Kafka and Messaging | active | the partitioned log and keys, producer defaults and idempotence, consumer groups and KIP-848 rebalances, ISR and durability, transactions and exactly-once, compaction, Kafka Streams, Connect and CDC, schema evolution, operations, Spring Kafka in production, interview questions |
 | SQL and Database Engineering | active | SQL fundamentals, window functions and CTEs, schema design, indexing, query plans, isolation and MVCC, locking, PostgreSQL and InnoDB internals, scaling and operations, interview questions, MySQL behaviour verified on a live server |
 | Data Structures and Algorithms | active | complexity, arrays and hashing, two pointers, binary search, stacks, linked lists, trees, heaps, graphs, union-find, backtracking, dynamic programming, greedy, tries and bits, strategy and mocks, all solutions runnable |
 | Java Concurrency | active | ConcurrentHashMap and queue internals, fork/join, lock-free structures, design patterns, structured concurrency and scoped values, reactive streams, jcstress and JMH testing, scalability, interview questions |
@@ -19,7 +20,7 @@ by GitHub Actions. No proprietary tools are needed.
 | Behavioural Interviews | active | what is scored, STAR, story bank, conflict, failure, leadership, question bank |
 | Engineering and Technical Leadership | active | staff role, design docs, decisions and ADRs, strategy, large projects, influence, growing engineers, DORA and incidents, leadership interviews |
 | Quick Revision Academy | active | 22 standalone refreshers (11 Java, 11 HLD) |
-| 16 further courses | planned | listed on the roadmap only; no placeholder lessons |
+| 8 further courses | planned | listed on the roadmap only; no placeholder lessons |
 
 ## Repository structure
 
@@ -44,6 +45,7 @@ by GitHub Actions. No proprietary tools are needed.
 │   │   └── 00-foundations/     concept deep dives, one folder per group (auto-generated nav)
 │   ├── hibernate-jpa/          Hibernate and JPA (auto-generated nav)
 │   ├── microservices/          Microservices (auto-generated nav)
+│   ├── kafka/                  Kafka and Messaging (auto-generated nav)
 │   ├── databases/              SQL and Database Engineering (auto-generated nav)
 │   ├── dsa/                    Data Structures and Algorithms (auto-generated nav)
 │   ├── java-concurrency/       Java Concurrency (auto-generated nav)

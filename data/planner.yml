@@ -49,6 +49,7 @@ plans:
       - {match: databases/11-sql-interview-questions/, phase: practise}
       - {match: hibernate-jpa/10-hibernate-interview-questions/, phase: practise}
       - {match: microservices/12-microservices-interview-questions/, phase: practise}
+      - {match: kafka/12-kafka-interview-questions/, phase: practise}
       - {match: lld/02-problems/, phase: practise}
       - {match: ai/, critical: true, phase: learn}
   - max_days: 31         # one month: the critical core of every course, then drills and revision
@@ -67,6 +68,7 @@ plans:
       - {match: databases/11-sql-interview-questions/, phase: practise}
       - {match: hibernate-jpa/10-hibernate-interview-questions/, phase: practise}
       - {match: microservices/12-microservices-interview-questions/, phase: practise}
+      - {match: kafka/12-kafka-interview-questions/, phase: practise}
       - {match: hld/01-system-design-fundamentals/, phase: learn}
       - {match: core-java/, critical: true, phase: learn}
       - {match: spring-boot/, critical: true, phase: learn}
@@ -75,6 +77,7 @@ plans:
       - {match: databases/, critical: true, phase: learn}
       - {match: hibernate-jpa/, critical: true, phase: learn}
       - {match: microservices/, critical: true, phase: learn}
+      - {match: kafka/, critical: true, phase: learn}
       - {match: hld/0, critical: true, phase: learn}
       - {match: hld/1, critical: true, phase: learn}
       - {match: lld/, critical: true, phase: practise}
@@ -94,6 +97,7 @@ plans:
       - {match: databases/11-sql-interview-questions/, phase: practise}
       - {match: hibernate-jpa/10-hibernate-interview-questions/, phase: practise}
       - {match: microservices/12-microservices-interview-questions/, phase: practise}
+      - {match: kafka/12-kafka-interview-questions/, phase: practise}
       - {match: core-java/, critical: true, phase: learn}
       - {match: spring-boot/, critical: true, phase: learn}
       - {match: java-concurrency/, critical: true, phase: learn}
@@ -101,6 +105,7 @@ plans:
       - {match: databases/, critical: true, phase: learn}
       - {match: hibernate-jpa/, critical: true, phase: learn}
       - {match: microservices/, critical: true, phase: learn}
+      - {match: kafka/, critical: true, phase: learn}
       - {match: hld/, critical: true, phase: learn}
       - {match: lld/, phase: practise}
       - {match: ai/, critical: true, phase: learn}
@@ -111,6 +116,7 @@ plans:
       - {match: databases/, phase: learn}
       - {match: hibernate-jpa/, phase: learn}
       - {match: microservices/, phase: learn}
+      - {match: kafka/, phase: learn}
       - {match: hld/, phase: learn}
       - {match: ai/, phase: learn}
       - {match: leadership/, phase: learn}

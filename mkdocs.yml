@@ -181,6 +181,7 @@ nav:
   - SQL and Databases: auto:databases
   - Hibernate and JPA: auto:hibernate-jpa
   - Microservices: auto:microservices
+  - Kafka: auto:kafka
   - Data Structures and Algorithms: auto:dsa
   - Java Concurrency: auto:java-concurrency
   - Spring Boot: auto:spring-boot
@@ -300,6 +301,8 @@ nav:
           - quick-revision/hibernate-jpa/hibernate-jpa.md
       - Microservices revision:
           - quick-revision/microservices/microservices.md
+      - Kafka revision:
+          - quick-revision/kafka/kafka.md
       - Databases revision:
           - quick-revision/databases/databases.md
       - DSA revision:

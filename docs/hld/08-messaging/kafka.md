@@ -11,6 +11,9 @@ refs: [kafka, kafka-design, kafka42]
 ---
 # Kafka architecture
 
+!!! tip "Go deeper"
+    The [Kafka and Messaging course](../../kafka/index.md) covers producers, consumers, replication, transactions, Streams, Connect and operations in depth, with runnable models and defaults read from the 4.4.0 jars.
+
 ## Why a log
 
 LinkedIn needed to distribute activity data to many systems. Traditional brokers track the state of each message for each consumer, which becomes expensive. Kafka's idea: the broker only maintains an **append-only log**, and each consumer remembers its position. Sequential writing, the page cache and zero-copy transfer make this very fast, and reading does not disturb others.

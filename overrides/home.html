@@ -11,7 +11,7 @@
       </nav>
     </div>
     <div class="df-graph">
-      <canvas role="img" aria-label="Rotating knowledge graph connecting topics from every course: Core Java, system design, low-level design, SQL and databases, Hibernate and JPA, microservices, data structures and algorithms, Java concurrency, Spring Boot, AI engineering, behavioural interviews, technical leadership and revision. The same courses are linked in the learning tracks below."></canvas>
+      <canvas role="img" aria-label="Rotating knowledge graph connecting topics from every course: Core Java, system design, low-level design, SQL and databases, Hibernate and JPA, microservices, Kafka, data structures and algorithms, Java concurrency, Spring Boot, AI engineering, behavioural interviews, technical leadership and revision. The same courses are linked in the learning tracks below."></canvas>
       <div class="df-graph__label" data-hint="Drag to rotate. Select a topic to open it.">Drag to rotate. Select a topic to open it.</div>
       <script type="application/json">[
         {"id":"jvm","t":"JVM","c":"java","u":"core-java/11-jvm/","to":["gc","jmm","evo"]},
@@ -54,6 +54,11 @@
         {"id":"msbound","t":"Service boundaries","c":"ms","u":"microservices/01-finding-service-boundaries/","to":["micro","mssaga"]},
         {"id":"msr4j","t":"Resilience4j","c":"ms","u":"microservices/04-resilience-with-resilience4j/","to":["rel"]},
         {"id":"mssaga","t":"Sagas and outbox","c":"ms","u":"microservices/06-sagas-and-the-outbox-in-code/","to":["tx","kafka"]},
+        {"id":"kfpart","t":"Partitions and keys","c":"kf","u":"kafka/01-the-log-partitions-and-keys/","to":["kafka","kfcons"]},
+        {"id":"kfcons","t":"Consumer groups","c":"kf","u":"kafka/03-consumers-groups-and-offsets/","to":["kfisr"]},
+        {"id":"kfisr","t":"ISR and durability","c":"kf","u":"kafka/04-replication-isr-and-durability/","to":["rel"]},
+        {"id":"kfeos","t":"Exactly-once","c":"kf","u":"kafka/05-transactions-and-exactly-once/","to":["tx","mssaga"]},
+        {"id":"kfcdc","t":"CDC and Connect","c":"kf","u":"kafka/08-kafka-connect-and-cdc/","to":["mssaga"]},
         {"id":"msdeploy","t":"Zero-downtime deploys","c":"ms","u":"microservices/11-deployment-and-operations/","to":["obs"]},
         {"id":"sqlwin","t":"Window functions","c":"sql","u":"databases/02-window-functions-and-ctes/","to":["sqlidx"]},
         {"id":"sqlidx","t":"Indexes and EXPLAIN","c":"sql","u":"databases/04-indexing-in-practice/","to":["db","sqliso"]},

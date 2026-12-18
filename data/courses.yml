@@ -17,6 +17,11 @@ active:
     tagline: Self-contained 5 to 20 minute refreshers for the days before an interview.
     accent: cyan
     highlights: [Cheat sheets, Comparison tables, Common traps, Rapid-fire questions]
+  - slug: kafka
+    title: Kafka and Messaging
+    tagline: Inside Apache Kafka 4.4, from the partitioned log to exactly-once, Streams, Connect and operations, with defaults read from the jars.
+    accent: sky
+    highlights: [Partitions and keys, Idempotent producers, Rebalances, ISR and durability, Transactions, Streams and CDC]
   - slug: microservices
     title: Microservices
     tagline: Build, connect, secure, observe and deploy services in Java, with library defaults read from the jars and failure behaviour measured.
@@ -71,7 +76,6 @@ planned:
   - {slug: jvm-performance, title: JVM Performance Engineering, scope: "Profiling, JMH, JFR, JIT analysis, allocation tuning", covered: [core-java/11-jvm/troubleshooting.md, core-java/12-garbage-collection/tuning.md, java-concurrency/08-performance-and-scalability.md]}
   - {slug: spring-security, title: Spring Security, scope: "Filter chain, OAuth2 resource server, method security", covered: [hld/13-security/index.md, hld/00-foundations/19-security-building-blocks/index.md]}
   - {slug: design-patterns, title: Design Patterns, scope: "GoF and enterprise patterns in modern Java", covered: [lld/01-foundations/03-design-patterns-essentials.md, spring-boot/02-aop-and-proxies.md]}
-  - {slug: kafka, title: Kafka and Messaging, scope: "Broker internals, Streams, Connect, operations", covered: [hld/08-messaging/kafka.md, hld/00-foundations/04-building-blocks/04-kafka-internals.md, hld/00-foundations/04-building-blocks/04-kafka-sizing-and-limits.md]}
   - {slug: redis, title: Redis and Caching, scope: "Data structures, clustering, persistence, scripting", covered: [hld/05-caching/redis.md, hld/00-foundations/04-building-blocks/02-cache-patterns.md]}
   - {slug: aws, title: AWS and Cloud Architecture, scope: "Compute, storage, networking and well-architected design", covered: [hld/06-databases/dynamodb.md, hld/00-foundations/04-building-blocks/09-object-storage.md]}
   - {slug: kubernetes, title: Docker and Kubernetes, scope: "Images, scheduling, networking, operators", covered: [hld/00-foundations/20-operating-at-scale/index.md]}
