@@ -187,6 +187,7 @@ nav:
   - Docker and Kubernetes: auto:kubernetes
   - AWS: auto:aws
   - JVM Performance: auto:jvm-performance
+  - Design Patterns: auto:design-patterns
   - Data Structures and Algorithms: auto:dsa
   - Java Concurrency: auto:java-concurrency
   - Spring Boot: auto:spring-boot
@@ -318,6 +319,8 @@ nav:
           - quick-revision/aws/aws.md
       - JVM performance revision:
           - quick-revision/jvm-performance/jvm-performance.md
+      - Design patterns revision:
+          - quick-revision/design-patterns/design-patterns.md
       - Databases revision:
           - quick-revision/databases/databases.md
       - DSA revision:

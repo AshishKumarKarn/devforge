@@ -55,6 +55,7 @@ plans:
       - {match: kubernetes/12-kubernetes-interview-questions/, phase: practise}
       - {match: aws/11-aws-interview-questions/, phase: practise}
       - {match: jvm-performance/10-jvm-performance-interview-questions/, phase: practise}
+      - {match: design-patterns/09-design-patterns-interview-questions/, phase: practise}
       - {match: lld/02-problems/, phase: practise}
       - {match: ai/, critical: true, phase: learn}
   - max_days: 31         # one month: the critical core of every course, then drills and revision
@@ -79,6 +80,7 @@ plans:
       - {match: kubernetes/12-kubernetes-interview-questions/, phase: practise}
       - {match: aws/11-aws-interview-questions/, phase: practise}
       - {match: jvm-performance/10-jvm-performance-interview-questions/, phase: practise}
+      - {match: design-patterns/09-design-patterns-interview-questions/, phase: practise}
       - {match: hld/01-system-design-fundamentals/, phase: learn}
       - {match: core-java/, critical: true, phase: learn}
       - {match: spring-boot/, critical: true, phase: learn}
@@ -93,6 +95,7 @@ plans:
       - {match: kubernetes/, critical: true, phase: learn}
       - {match: aws/, critical: true, phase: learn}
       - {match: jvm-performance/, critical: true, phase: learn}
+      - {match: design-patterns/, critical: true, phase: learn}
       - {match: hld/0, critical: true, phase: learn}
       - {match: hld/1, critical: true, phase: learn}
       - {match: lld/, critical: true, phase: practise}
@@ -118,6 +121,7 @@ plans:
       - {match: kubernetes/12-kubernetes-interview-questions/, phase: practise}
       - {match: aws/11-aws-interview-questions/, phase: practise}
       - {match: jvm-performance/10-jvm-performance-interview-questions/, phase: practise}
+      - {match: design-patterns/09-design-patterns-interview-questions/, phase: practise}
       - {match: core-java/, critical: true, phase: learn}
       - {match: spring-boot/, critical: true, phase: learn}
       - {match: java-concurrency/, critical: true, phase: learn}
@@ -131,6 +135,7 @@ plans:
       - {match: kubernetes/, critical: true, phase: learn}
       - {match: aws/, critical: true, phase: learn}
       - {match: jvm-performance/, critical: true, phase: learn}
+      - {match: design-patterns/, critical: true, phase: learn}
       - {match: hld/, critical: true, phase: learn}
       - {match: lld/, phase: practise}
       - {match: ai/, critical: true, phase: learn}
@@ -147,6 +152,7 @@ plans:
       - {match: kubernetes/, phase: learn}
       - {match: aws/, phase: learn}
       - {match: jvm-performance/, phase: learn}
+      - {match: design-patterns/, phase: learn}
       - {match: hld/, phase: learn}
       - {match: ai/, phase: learn}
       - {match: leadership/, phase: learn}

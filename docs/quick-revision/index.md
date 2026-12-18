@@ -89,6 +89,12 @@ Short, self-contained refreshers for the day before an interview or a design rev
 |---|---|---|
 | [JVM performance](jvm-performance/jvm-performance.md) | 10 | percentiles, coordinated omission, JMH, JIT, GC choice with observed pauses, JFR, leaks, NMT, pinning, startup |
 
+## Design Patterns
+
+| Sheet | Minutes | Focus |
+|---|---|---|
+| [Design patterns](design-patterns/design-patterns.md) | 10 | modern Java shapes, creational, structural, behavioural, Spring proxies, enterprise patterns, anti-patterns |
+
 ## SQL and Databases
 
 | Sheet | Minutes | Focus |

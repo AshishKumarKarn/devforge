@@ -736,3 +736,13 @@ flame-graphs: {title: "Brendan Gregg: Flame Graphs", url: "https://www.brendangr
 hdrhistogram: {title: "HdrHistogram", url: "https://github.com/HdrHistogram/HdrHistogram", kind: supplementary}
 crac: {title: "OpenJDK Project CRaC", url: "https://openjdk.org/projects/crac/", kind: official}
 graal-native-image: {title: "GraalVM Native Image reference manual", url: "https://www.graalvm.org/latest/reference-manual/native-image/", kind: official}
+
+# Design patterns course
+gof-book: {title: "Gamma, Helm, Johnson, Vlissides: Design Patterns, Elements of Reusable Object-Oriented Software", url: "https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780201633610", kind: supplementary}
+fowler-eaa: {title: "Martin Fowler: Catalog of Patterns of Enterprise Application Architecture", url: "https://martinfowler.com/eaaCatalog/", kind: supplementary}
+fowler-repository: {title: "Martin Fowler: Repository", url: "https://martinfowler.com/eaaCatalog/repository.html", kind: supplementary}
+fowler-uow: {title: "Martin Fowler: Unit of Work", url: "https://martinfowler.com/eaaCatalog/unitOfWork.html", kind: supplementary}
+fowler-spec: {title: "Evans and Fowler: Specifications", url: "https://martinfowler.com/apsupp/spec.pdf", kind: paper}
+refactoring-catalog: {title: "Martin Fowler: Refactoring catalog", url: "https://refactoring.com/catalog/", kind: supplementary}
+fowler-anemic: {title: "Martin Fowler: Anemic Domain Model", url: "https://martinfowler.com/bliki/AnemicDomainModel.html", kind: supplementary}
+java-proxy: {title: "Java SE API: java.lang.reflect.Proxy", url: "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/reflect/Proxy.html", kind: official}

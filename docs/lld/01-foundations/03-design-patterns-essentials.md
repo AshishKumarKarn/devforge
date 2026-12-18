@@ -11,6 +11,9 @@ refs: [gof-refactoring-guru, effective-java]
 ---
 # Design patterns essentials
 
+!!! tip "Go deeper"
+    The [Design Patterns course](../../design-patterns/index.md) covers each pattern as a runnable modern-Java program, the patterns inside Spring and the JDK, enterprise patterns and refactoring.
+
 A pattern is a named solution to a recurring design problem. Naming it in an interview ("the pricing rules are a strategy") communicates a whole design in one word. Use patterns to solve problems you have, not to decorate code.
 
 ## The ones that matter most

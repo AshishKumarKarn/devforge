@@ -16,6 +16,7 @@ by GitHub Actions. No proprietary tools are needed.
 | Docker and Kubernetes | active | containers from namespaces and cgroups, layered Java images, the JVM under container limits (observed), reconciliation, rollouts, probes and graceful shutdown, Services and networking, scheduling and QoS, config, secrets and StatefulSets, autoscaling, debugging, interview questions |
 | AWS and Cloud Architecture | active | Regions, AZs and static stability, IAM policy evaluation, compute choices and Lambda, VPC networking, S3 and SigV4 presigned URLs, Aurora and DynamoDB, SQS, SNS and EventBridge, resilience and multi-region, the Java SDK, cost and Well-Architected, interview questions |
 | JVM Performance Engineering | active | methodology and tail latency, coordinated omission, JMH, the JIT and escape analysis, allocation and GC pressure, collectors compared on one workload, JFR, leaks and native memory, scalability, false sharing and pinning, startup with the AOT cache, interview questions |
+| Design Patterns | active | patterns in modern Java, creational, structural and behavioural GoF patterns as runnable programs, patterns inside Spring and the JDK observed, enterprise patterns, anti-patterns and refactoring, interview questions |
 | SQL and Database Engineering | active | SQL fundamentals, window functions and CTEs, schema design, indexing, query plans, isolation and MVCC, locking, PostgreSQL and InnoDB internals, scaling and operations, interview questions, MySQL behaviour verified on a live server |
 | Data Structures and Algorithms | active | complexity, arrays and hashing, two pointers, binary search, stacks, linked lists, trees, heaps, graphs, union-find, backtracking, dynamic programming, greedy, tries and bits, strategy and mocks, all solutions runnable |
 | Java Concurrency | active | ConcurrentHashMap and queue internals, fork/join, lock-free structures, design patterns, structured concurrency and scoped values, reactive streams, jcstress and JMH testing, scalability, interview questions |
@@ -25,7 +26,7 @@ by GitHub Actions. No proprietary tools are needed.
 | Behavioural Interviews | active | what is scored, STAR, story bank, conflict, failure, leadership, question bank |
 | Engineering and Technical Leadership | active | staff role, design docs, decisions and ADRs, strategy, large projects, influence, growing engineers, DORA and incidents, leadership interviews |
 | Quick Revision Academy | active | 22 standalone refreshers (11 Java, 11 HLD) |
-| 3 further courses | planned | listed on the roadmap only; no placeholder lessons |
+| 2 further courses | planned | listed on the roadmap only; no placeholder lessons |
 
 ## Repository structure
 
@@ -56,6 +57,7 @@ by GitHub Actions. No proprietary tools are needed.
 │   ├── kubernetes/             Docker and Kubernetes (auto-generated nav)
 │   ├── aws/                    AWS and Cloud Architecture (auto-generated nav)
 │   ├── jvm-performance/        JVM Performance Engineering (auto-generated nav)
+│   ├── design-patterns/        Design Patterns (auto-generated nav)
 │   ├── databases/              SQL and Database Engineering (auto-generated nav)
 │   ├── dsa/                    Data Structures and Algorithms (auto-generated nav)
 │   ├── java-concurrency/       Java Concurrency (auto-generated nav)

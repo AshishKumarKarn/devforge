@@ -47,6 +47,11 @@ active:
     tagline: Measure honestly, then fix the real bottleneck, with JIT, GC, JFR, pinning and startup numbers observed on real JVMs.
     accent: plum
     highlights: [Tail latency, JMH, JIT and escape analysis, GC choice, JFR, Leaks and NMT]
+  - slug: design-patterns
+    title: Design Patterns
+    tagline: GoF and enterprise patterns in modern Java, every one a runnable program, plus the patterns inside Spring observed.
+    accent: mint
+    highlights: [Patterns in modern Java, Builder and proxy, State machines, Spring internals, Repository and UoW, Refactoring]
   - slug: microservices
     title: Microservices
     tagline: Build, connect, secure, observe and deploy services in Java, with library defaults read from the jars and failure behaviour measured.
@@ -98,6 +103,5 @@ active:
     accent: orange
     highlights: [Staff archetypes, Design docs and ADRs, Technical strategy, Critical path and migrations, DORA and incidents]
 planned:
-  - {slug: design-patterns, title: Design Patterns, scope: "GoF and enterprise patterns in modern Java", covered: [lld/01-foundations/03-design-patterns-essentials.md, spring-boot/02-aop-and-proxies.md]}
   - {slug: devops, title: DevOps and CI/CD, scope: "Pipelines, release strategies, infrastructure as code", covered: [leadership/08-engineering-excellence-and-operations.md]}
   - {slug: frontend, title: "JavaScript, React and Angular", scope: "Language internals, rendering models, state and performance"}
