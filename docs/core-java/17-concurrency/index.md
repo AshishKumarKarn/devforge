@@ -20,6 +20,10 @@ The [Java Memory Model](../13-java-memory-model/index.md) chapter explains what 
 | [CompletableFuture](completablefuture.md) | composing asynchronous work, error handling, timeouts, executors |
 | [Concurrency bugs](concurrency-bugs.md) | deadlock, livelock, starvation, check-then-act, and how to diagnose them |
 
+
+!!! tip "Going further"
+    The [Java Concurrency course](../../java-concurrency/index.md) continues from here: ConcurrentHashMap internals, fork/join, lock-free structures, design patterns, structured concurrency, reactive streams, testing with jcstress and JMH, and scalability.
+
 ## Why executors, not threads
 
 `new Thread(task).start()` for every request means unbounded thread creation (each platform thread reserves a stack, typically 1 MB of address space, and costs a kernel thread), no reuse, no back-pressure and no way to wait for results. An **executor** separates *submitting* work from *running* it.

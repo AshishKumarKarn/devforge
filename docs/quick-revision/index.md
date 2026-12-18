@@ -41,6 +41,12 @@ Short, self-contained refreshers for the day before an interview or a design rev
 | [Reliability](hld/reliability.md) | 9 | timeouts, retries, breakers, SLOs |
 | [24 designs on one page](hld/famous-designs.md) | 20 | the core idea of each famous design |
 
+## Java Concurrency
+
+| Sheet | Minutes | Focus |
+|---|---|---|
+| [Java Concurrency](java-concurrency/java-concurrency.md) | 10 | ConcurrentHashMap, fork/join, lock-free, patterns, structured concurrency, reactive streams, testing, scalability |
+
 ## Spring Boot
 
 | Sheet | Minutes | Focus |

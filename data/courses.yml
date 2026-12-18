@@ -17,6 +17,11 @@ active:
     tagline: Self-contained 5 to 20 minute refreshers for the days before an interview.
     accent: cyan
     highlights: [Cheat sheets, Comparison tables, Common traps, Rapid-fire questions]
+  - slug: java-concurrency
+    title: Java Concurrency
+    tagline: Beyond the basics, how concurrent collections, fork/join and lock-free code work, and how to design, test and tune them.
+    accent: red
+    highlights: [ConcurrentHashMap internals, Fork/join, Lock-free structures, Structured concurrency, jcstress and JMH]
   - slug: spring-boot
     title: Spring Framework and Spring Boot
     tagline: Spring Boot 4 and Framework 7 from the inside, with a runnable plain-Java model of every mechanism.
@@ -43,7 +48,6 @@ active:
     accent: orange
     highlights: [Staff archetypes, Design docs and ADRs, Technical strategy, Critical path and migrations, DORA and incidents]
 planned:
-  - {slug: java-concurrency, title: Java Concurrency, scope: "Beyond the Core Java chapter: fork/join internals, lock-free structures, JMH and jcstress testing, reactive streams"}
   - {slug: jvm-performance, title: JVM Performance Engineering, scope: "Profiling, JMH, JFR, JIT analysis, allocation tuning"}
   - {slug: spring-security, title: Spring Security, scope: "Filter chain, OAuth2 resource server, method security"}
   - {slug: hibernate-jpa, title: Hibernate and JPA, scope: "Persistence context, fetching, locking, batching"}

@@ -530,3 +530,12 @@ boot-actuator-endpoints: {title: "Spring Boot: Actuator endpoints", url: "https:
 boot-graceful-shutdown: {title: "Spring Boot: Graceful shutdown", url: "https://docs.spring.io/spring-boot/reference/web/graceful-shutdown.html", kind: official}
 boot-efficient-packaging: {title: "Spring Boot: Efficient deployments", url: "https://docs.spring.io/spring-boot/reference/packaging/efficient.html", kind: official}
 micrometer: {title: "Micrometer documentation", url: "https://docs.micrometer.io/micrometer/reference/", kind: official}
+# Java Concurrency course
+api-concurrent: {title: "Java SE API: java.util.concurrent package", url: "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/concurrent/package-summary.html", kind: official}
+api-chm: {title: "Java SE API: ConcurrentHashMap", url: "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html", kind: official}
+api-forkjoinpool: {title: "Java SE API: ForkJoinPool", url: "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/concurrent/ForkJoinPool.html", kind: official}
+api-flow: {title: "Java SE API: Flow (Reactive Streams interfaces)", url: "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/concurrent/Flow.html", kind: official}
+ms-queue: {title: "Michael and Scott: Simple, Fast, and Practical Non-Blocking and Blocking Concurrent Queue Algorithms (1996)", url: "https://www.cs.rochester.edu/u/scott/papers/1996_PODC_queues.pdf", kind: paper}
+fj-paper: {title: "Doug Lea: A Java Fork/Join Framework", url: "https://gee.cs.oswego.edu/dl/papers/fj.pdf", kind: paper}
+usl: {title: "Neil Gunther: The Universal Scalability Law", url: "https://www.perfdynamics.com/Manifesto/USLscalability.html", kind: supplementary}
+async-profiler: {title: "async-profiler", url: "https://github.com/async-profiler/async-profiler", kind: supplementary}
