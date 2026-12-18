@@ -188,6 +188,7 @@ nav:
   - AWS: auto:aws
   - JVM Performance: auto:jvm-performance
   - Design Patterns: auto:design-patterns
+  - DevOps and CI/CD: auto:devops
   - Data Structures and Algorithms: auto:dsa
   - Java Concurrency: auto:java-concurrency
   - Spring Boot: auto:spring-boot
@@ -321,6 +322,8 @@ nav:
           - quick-revision/jvm-performance/jvm-performance.md
       - Design patterns revision:
           - quick-revision/design-patterns/design-patterns.md
+      - DevOps revision:
+          - quick-revision/devops/devops.md
       - Databases revision:
           - quick-revision/databases/databases.md
       - DSA revision:

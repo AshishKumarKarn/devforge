@@ -95,6 +95,12 @@ Short, self-contained refreshers for the day before an interview or a design rev
 |---|---|---|
 | [Design patterns](design-patterns/design-patterns.md) | 10 | modern Java shapes, creational, structural, behavioural, Spring proxies, enterprise patterns, anti-patterns |
 
+## DevOps and CI/CD
+
+| Sheet | Minutes | Focus |
+|---|---|---|
+| [DevOps](devops/devops.md) | 10 | DORA, trunk-based CI, pipeline security, supply chain, flags and canaries, IaC, SLOs and incidents |
+
 ## SQL and Databases
 
 | Sheet | Minutes | Focus |

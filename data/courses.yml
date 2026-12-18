@@ -52,6 +52,11 @@ active:
     tagline: GoF and enterprise patterns in modern Java, every one a runnable program, plus the patterns inside Spring observed.
     accent: mint
     highlights: [Patterns in modern Java, Builder and proxy, State machines, Spring internals, Repository and UoW, Refactoring]
+  - slug: devops
+    title: DevOps and CI/CD
+    tagline: From commit to production many times a day, measured with DORA, released with flags and canaries, run with SLOs.
+    accent: ice
+    highlights: [DORA metrics, Trunk-based CI, Pipeline security, Supply chain, Flags and canaries, IaC and GitOps, SLOs and incidents]
   - slug: microservices
     title: Microservices
     tagline: Build, connect, secure, observe and deploy services in Java, with library defaults read from the jars and failure behaviour measured.
@@ -103,5 +108,4 @@ active:
     accent: orange
     highlights: [Staff archetypes, Design docs and ADRs, Technical strategy, Critical path and migrations, DORA and incidents]
 planned:
-  - {slug: devops, title: DevOps and CI/CD, scope: "Pipelines, release strategies, infrastructure as code", covered: [leadership/08-engineering-excellence-and-operations.md]}
   - {slug: frontend, title: "JavaScript, React and Angular", scope: "Language internals, rendering models, state and performance"}

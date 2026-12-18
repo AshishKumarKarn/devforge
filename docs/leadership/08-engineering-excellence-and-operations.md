@@ -11,6 +11,9 @@ refs: [dora-metrics, sre-postmortem, sre-incident, pagerduty-response, staffeng-
 ---
 # Engineering excellence and operations
 
+!!! tip "Go deeper"
+    The [DevOps and CI/CD course](../devops/index.md) covers DORA metrics, secure pipelines, feature flags and canaries, infrastructure as code, and SLO-based alerting with runnable models.
+
 Staff engineers are accountable for the **health of systems and of the way teams build them**, not only for new features. This page covers how to measure delivery, how to lead when things break, and how to learn from it.
 
 ## Measuring delivery: the DORA metrics

@@ -132,7 +132,7 @@ html{scroll-behavior:smooth}
 .df-cta--course{--a:var(--df-blue);display:inline-flex;align-items:center;gap:.45rem}
 .df-cta--course::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--a);flex:none}
 .df-cta--course:hover{border-color:var(--a)}
-.df-cta--violet{--a:var(--df-violet)}.df-cta--cyan{--a:var(--df-cyan)}.df-cta--amber{--a:var(--df-amber)}.df-cta--green{--a:var(--df-green)}.df-cta--rose{--a:#f472b6}.df-cta--orange{--a:#fb923c}.df-cta--lime{--a:#a3e635}.df-cta--red{--a:#f87171}.df-cta--yellow{--a:#facc15}.df-cta--teal{--a:#2dd4bf}.df-cta--indigo{--a:#818cf8}.df-cta--fuchsia{--a:#e879f9}.df-cta--sky{--a:#38bdf8}.df-cta--coral{--a:#ff7a6b}.df-cta--emerald{--a:#34d399}.df-cta--slate{--a:#94a3b8}.df-cta--sand{--a:#d6b98c}.df-cta--plum{--a:#c084fc}.df-cta--mint{--a:#86efac}
+.df-cta--violet{--a:var(--df-violet)}.df-cta--cyan{--a:var(--df-cyan)}.df-cta--amber{--a:var(--df-amber)}.df-cta--green{--a:var(--df-green)}.df-cta--rose{--a:#f472b6}.df-cta--orange{--a:#fb923c}.df-cta--lime{--a:#a3e635}.df-cta--red{--a:#f87171}.df-cta--yellow{--a:#facc15}.df-cta--teal{--a:#2dd4bf}.df-cta--indigo{--a:#818cf8}.df-cta--fuchsia{--a:#e879f9}.df-cta--sky{--a:#38bdf8}.df-cta--coral{--a:#ff7a6b}.df-cta--emerald{--a:#34d399}.df-cta--slate{--a:#94a3b8}.df-cta--sand{--a:#d6b98c}.df-cta--plum{--a:#c084fc}.df-cta--mint{--a:#86efac}.df-cta--ice{--a:#7dd3fc}
 .df-cta--main.df-cta--course::before{background:#fff}
 .df-graph{position:relative;height:25rem}
 .df-graph canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
@@ -143,7 +143,7 @@ html{scroll-behavior:smooth}
 .df-tracks{display:grid;grid-template-columns:1.25fr 1.25fr 1fr;gap:1rem}
 .df-track{--a:var(--df-blue);display:flex;flex-direction:column;border:1px solid var(--df-line);border-radius:16px;padding:1.4rem;background:linear-gradient(160deg,color-mix(in srgb,var(--a) 11%,var(--df-surface)),var(--df-surface) 45%);transition:transform .25s var(--df-ease),border-color .25s}
 .df-track:hover{border-color:var(--a)}
-.df-track--violet{--a:var(--df-violet)}.df-track--cyan{--a:var(--df-cyan)}.df-track--amber{--a:var(--df-amber)}.df-track--green{--a:var(--df-green)}.df-track--rose{--a:#f472b6}.df-track--orange{--a:#fb923c}.df-track--lime{--a:#a3e635}.df-track--red{--a:#f87171}.df-track--yellow{--a:#facc15}.df-track--teal{--a:#2dd4bf}.df-track--indigo{--a:#818cf8}.df-track--fuchsia{--a:#e879f9}.df-track--sky{--a:#38bdf8}.df-track--coral{--a:#ff7a6b}.df-track--emerald{--a:#34d399}.df-track--slate{--a:#94a3b8}.df-track--sand{--a:#d6b98c}.df-track--plum{--a:#c084fc}.df-track--mint{--a:#86efac}
+.df-track--violet{--a:var(--df-violet)}.df-track--cyan{--a:var(--df-cyan)}.df-track--amber{--a:var(--df-amber)}.df-track--green{--a:var(--df-green)}.df-track--rose{--a:#f472b6}.df-track--orange{--a:#fb923c}.df-track--lime{--a:#a3e635}.df-track--red{--a:#f87171}.df-track--yellow{--a:#facc15}.df-track--teal{--a:#2dd4bf}.df-track--indigo{--a:#818cf8}.df-track--fuchsia{--a:#e879f9}.df-track--sky{--a:#38bdf8}.df-track--coral{--a:#ff7a6b}.df-track--emerald{--a:#34d399}.df-track--slate{--a:#94a3b8}.df-track--sand{--a:#d6b98c}.df-track--plum{--a:#c084fc}.df-track--mint{--a:#86efac}.df-track--ice{--a:#7dd3fc}
 .df-track h3{font-size:1.1rem;font-weight:700;letter-spacing:-.02em;margin:0 0 .4rem;color:var(--md-default-fg-color)}
 .df-track p{font-size:.75rem;line-height:1.55;color:var(--md-default-fg-color--light);margin:0 0 1rem}
 .df-track ul{list-style:none;margin:auto 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}
