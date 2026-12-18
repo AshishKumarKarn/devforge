@@ -17,6 +17,11 @@ active:
     tagline: Self-contained 5 to 20 minute refreshers for the days before an interview.
     accent: cyan
     highlights: [Cheat sheets, Comparison tables, Common traps, Rapid-fire questions]
+  - slug: spring-boot
+    title: Spring Framework and Spring Boot
+    tagline: Spring Boot 4 and Framework 7 from the inside, with a runnable plain-Java model of every mechanism.
+    accent: lime
+    highlights: [Container and proxies, Auto-configuration, Transactions, Virtual threads, Testing and Actuator]
   - slug: lld
     title: Low-Level Design
     tagline: Object-oriented design and machine coding, with every solution a runnable Java program.
@@ -40,7 +45,6 @@ active:
 planned:
   - {slug: java-concurrency, title: Java Concurrency, scope: "Beyond the Core Java chapter: fork/join internals, lock-free structures, JMH and jcstress testing, reactive streams"}
   - {slug: jvm-performance, title: JVM Performance Engineering, scope: "Profiling, JMH, JFR, JIT analysis, allocation tuning"}
-  - {slug: spring-boot, title: Spring Framework and Spring Boot, scope: "Container internals, auto-configuration, MVC and WebFlux, testing"}
   - {slug: spring-security, title: Spring Security, scope: "Filter chain, OAuth2 resource server, method security"}
   - {slug: hibernate-jpa, title: Hibernate and JPA, scope: "Persistence context, fetching, locking, batching"}
   - {slug: design-patterns, title: Design Patterns, scope: "GoF and enterprise patterns in modern Java"}

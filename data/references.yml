@@ -502,3 +502,31 @@ building-effective-agents: {title: "Anthropic: Building effective agents", url: 
 context-engineering: {title: "Anthropic: Effective context engineering for AI agents", url: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents", kind: article}
 multi-agent-research: {title: "Anthropic: How we built our multi-agent research system", url: "https://www.anthropic.com/engineering/multi-agent-research-system", kind: article}
 otel-genai: {title: "OpenTelemetry: Semantic conventions for generative AI systems", url: "https://opentelemetry.io/docs/specs/semconv/gen-ai/", kind: official}
+# Spring Framework and Spring Boot
+boot-docs: {title: "Spring Boot reference documentation", url: "https://docs.spring.io/spring-boot/index.html", kind: official}
+framework-docs: {title: "Spring Framework reference documentation", url: "https://docs.spring.io/spring-framework/reference/index.html", kind: official}
+boot-system-req: {title: "Spring Boot: System requirements", url: "https://docs.spring.io/spring-boot/system-requirements.html", kind: official}
+framework-beans: {title: "Spring Framework: The IoC container", url: "https://docs.spring.io/spring-framework/reference/core/beans.html", kind: official}
+framework-aop-proxying: {title: "Spring Framework: Proxying mechanisms", url: "https://docs.spring.io/spring-framework/reference/core/aop/proxying.html", kind: official}
+framework-tx-annotations: {title: "Spring Framework: Using @Transactional", url: "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html", kind: official}
+framework-tx-propagation: {title: "Spring Framework: Transaction propagation", url: "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/tx-propagation.html", kind: official}
+framework-resilience: {title: "Spring Framework: Resilience features (@Retryable, @ConcurrencyLimit)", url: "https://docs.spring.io/spring-framework/reference/core/resilience.html", kind: official}
+boot-autoconfig: {title: "Spring Boot: Auto-configuration", url: "https://docs.spring.io/spring-boot/reference/using/auto-configuration.html", kind: official}
+boot-dev-autoconfig: {title: "Spring Boot: Creating your own auto-configuration", url: "https://docs.spring.io/spring-boot/reference/features/developing-auto-configuration.html", kind: official}
+boot-build-systems: {title: "Spring Boot: Build systems and starters", url: "https://docs.spring.io/spring-boot/reference/using/build-systems.html", kind: official}
+boot-external-config: {title: "Spring Boot: Externalized configuration", url: "https://docs.spring.io/spring-boot/reference/features/external-config.html", kind: official}
+twelve-factor-config: {title: "The Twelve-Factor App: Config", url: "https://12factor.net/config", kind: supplementary}
+framework-mvc: {title: "Spring Framework: Spring Web MVC", url: "https://docs.spring.io/spring-framework/reference/web/webmvc.html", kind: official}
+boot-servlet-web: {title: "Spring Boot: Servlet web applications", url: "https://docs.spring.io/spring-boot/reference/web/servlet.html", kind: official}
+framework-api-versioning: {title: "Spring Framework: API versioning", url: "https://docs.spring.io/spring-framework/reference/web/webmvc-versioning.html", kind: official}
+boot-rest-client: {title: "Spring Boot: Calling REST services", url: "https://docs.spring.io/spring-boot/reference/io/rest-client.html", kind: official}
+boot-data-sql: {title: "Spring Boot: SQL databases", url: "https://docs.spring.io/spring-boot/reference/data/sql.html", kind: official}
+boot-spring-application: {title: "Spring Boot: SpringApplication (virtual threads, startup)", url: "https://docs.spring.io/spring-boot/reference/features/spring-application.html", kind: official}
+framework-webflux: {title: "Spring Framework: Spring WebFlux", url: "https://docs.spring.io/spring-framework/reference/web/webflux.html", kind: official}
+boot-testing: {title: "Spring Boot: Testing Spring Boot applications", url: "https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html", kind: official}
+boot-testcontainers: {title: "Spring Boot: Testcontainers", url: "https://docs.spring.io/spring-boot/reference/testing/testcontainers.html", kind: official}
+framework-testing: {title: "Spring Framework: Testing", url: "https://docs.spring.io/spring-framework/reference/testing.html", kind: official}
+boot-actuator-endpoints: {title: "Spring Boot: Actuator endpoints", url: "https://docs.spring.io/spring-boot/reference/actuator/endpoints.html", kind: official}
+boot-graceful-shutdown: {title: "Spring Boot: Graceful shutdown", url: "https://docs.spring.io/spring-boot/reference/web/graceful-shutdown.html", kind: official}
+boot-efficient-packaging: {title: "Spring Boot: Efficient deployments", url: "https://docs.spring.io/spring-boot/reference/packaging/efficient.html", kind: official}
+micrometer: {title: "Micrometer documentation", url: "https://docs.micrometer.io/micrometer/reference/", kind: official}

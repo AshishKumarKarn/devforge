@@ -8,6 +8,7 @@ by GitHub Actions. No proprietary tools are needed.
 |---|---|---|
 | Core Java Masterclass | active | 17 chapters, 56 lessons, including concurrency in practice |
 | High-Level Design Masterclass | active | Foundations (20 groups, 93 concept pages, including security building blocks and operating at scale) plus 16 chapters including 24 system designs |
+| Spring Framework and Spring Boot | active | container and lifecycle, proxies, auto-configuration, configuration, MVC and REST, transactions, virtual threads and WebFlux, testing, production, interview questions |
 | Low-Level Design | active | SOLID, modelling, patterns, concurrency-safe design, 7 machine-coding problems solved as runnable Java |
 | AI Engineering | active | LLM internals, prompting, vector search, RAG, agents and MCP, evaluation, serving, safety, fine-tuning, inference internals, agent architectures, LLMOps, AI system design interviews, mock interviews and drills |
 | Behavioural Interviews | active | what is scored, STAR, story bank, conflict, failure, leadership, question bank |
@@ -36,6 +37,7 @@ by GitHub Actions. No proprietary tools are needed.
 │   ├── core-java/              Core Java Masterclass
 │   ├── hld/                    High-Level Design Masterclass
 │   │   └── 00-foundations/     concept deep dives, one folder per group (auto-generated nav)
+│   ├── spring-boot/            Spring Framework and Spring Boot (auto-generated nav)
 │   ├── lld/                    Low-Level Design (auto-generated nav: 01-foundations, 02-problems)
 │   ├── ai/                     AI Engineering (auto-generated nav)
 │   ├── behavioural/            Behavioural Interviews (auto-generated nav)

@@ -41,6 +41,12 @@ Short, self-contained refreshers for the day before an interview or a design rev
 | [Reliability](hld/reliability.md) | 9 | timeouts, retries, breakers, SLOs |
 | [24 designs on one page](hld/famous-designs.md) | 20 | the core idea of each famous design |
 
+## Spring Boot
+
+| Sheet | Minutes | Focus |
+|---|---|---|
+| [Spring Boot](spring-boot/spring-boot.md) | 10 | container, proxies, auto-configuration, properties, transactions, virtual threads, testing, Actuator |
+
 ## AI Engineering
 
 | Sheet | Minutes | Focus |

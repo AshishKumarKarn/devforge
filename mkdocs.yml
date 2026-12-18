@@ -177,6 +177,7 @@ nav:
           - core-java/16-exercises/index.md
           - core-java/16-exercises/debugging.md
           - core-java/16-exercises/projects.md
+  - Spring Boot: auto:spring-boot
   - High-Level Design:
       - hld/index.md
       # Generated from the folder: add a page by dropping NN-name.md into a group folder.
@@ -289,6 +290,8 @@ nav:
           - quick-revision/hld/microservices.md
           - quick-revision/hld/reliability.md
           - quick-revision/hld/famous-designs.md
+      - Spring Boot revision:
+          - quick-revision/spring-boot/spring-boot.md
       - AI revision:
           - quick-revision/ai/ai.md
       - Leadership revision:
