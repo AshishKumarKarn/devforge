@@ -11,7 +11,7 @@
       </nav>
     </div>
     <div class="df-graph">
-      <canvas role="img" aria-label="Rotating knowledge graph connecting topics from every course: Core Java, system design, low-level design, SQL and databases, Hibernate and JPA, microservices, Kafka, Redis, Spring Security, Docker and Kubernetes, AWS, JVM performance, design patterns, DevOps, data structures and algorithms, Java concurrency, Spring Boot, AI engineering, behavioural interviews, technical leadership and revision. The same courses are linked in the learning tracks below."></canvas>
+      <canvas role="img" aria-label="Rotating knowledge graph connecting topics from every course: Core Java, system design, low-level design, SQL and databases, Hibernate and JPA, microservices, Kafka, Redis, Spring Security, Docker and Kubernetes, AWS, JVM performance, design patterns, DevOps, front end, data structures and algorithms, Java concurrency, Spring Boot, AI engineering, behavioural interviews, technical leadership and revision. The same courses are linked in the learning tracks below."></canvas>
       <div class="df-graph__label" data-hint="Drag to rotate. Select a topic to open it.">Drag to rotate. Select a topic to open it.</div>
       <script type="application/json">[
         {"id":"jvm","t":"JVM","c":"java","u":"core-java/11-jvm/","to":["gc","jmm","evo"]},
@@ -88,6 +88,11 @@
         {"id":"dvpipe","t":"Secure CI/CD pipelines","c":"dv","u":"devops/03-pipelines-in-practice/","to":["dvflags"]},
         {"id":"dvflags","t":"Feature flags and canaries","c":"dv","u":"devops/05-release-strategies-and-feature-flags/","to":["dvslo"]},
         {"id":"dvslo","t":"SLOs and burn-rate alerts","c":"dv","u":"devops/07-slos-alerting-and-incidents/","to":[]},
+        {"id":"feloop","t":"The JavaScript event loop","c":"fe","u":"frontend/02-the-event-loop-and-async-javascript/","to":["fereact","feng"]},
+        {"id":"fereact","t":"React rendering and effects","c":"fe","u":"frontend/05-react-rendering-and-state/","to":["fessr"]},
+        {"id":"feng","t":"Angular signals and RxJS","c":"fe","u":"frontend/07-angular-signals-components-and-di/","to":["fessr"]},
+        {"id":"fessr","t":"SSR and hydration","c":"fe","u":"frontend/08-rendering-strategies-ssr-and-hydration/","to":["fesec"]},
+        {"id":"fesec","t":"CORS, CSRF and the BFF","c":"fe","u":"frontend/09-frontend-security-and-java-backends/","to":[]},
         {"id":"msdeploy","t":"Zero-downtime deploys","c":"ms","u":"microservices/11-deployment-and-operations/","to":["obs"]},
         {"id":"sqlwin","t":"Window functions","c":"sql","u":"databases/02-window-functions-and-ctes/","to":["sqlidx"]},
         {"id":"sqlidx","t":"Indexes and EXPLAIN","c":"sql","u":"databases/04-indexing-in-practice/","to":["db","sqliso"]},
@@ -154,11 +159,11 @@
       <li><a href="{{ 'leadership/09-leadership-interviews/' | url }}">Leadership interviews</a></li></ol></div>
   </div>
 </section>
-<section class="df-sect">
+{% if df_courses.planned %}<section class="df-sect">
   <h2>Planned courses</h2>
   <p>Dedicated courses still to come. Many of these topics already have chapters in the live courses: the <a href="{{ 'planned/' | url }}" style="color:var(--md-typeset-a-color)">roadmap</a> links them.</p>
   <div class="df-soon">{% for c in df_courses.planned %}<a href="{{ ('planned/#' ~ c.slug) | url }}">{{ c.title }}{% if c.covered_links %} <small>· {{ c.covered_links | length }} related</small>{% endif %}</a>{% endfor %}</div>
-</section>
+</section>{% endif %}
 <section class="df-sect df-planner-sect" id="interview-planner">
   <h2>Interview planner</h2>
   <p>Tell DevForge how long you have until your interview. It suggests a roadmap from these courses; remove or add topics, save it, and tick topics off as you go. Your plan is stored only in this browser and also appears in <a href="{{ 'library/' | url }}" style="color:var(--md-typeset-a-color)">My library</a>.</p>

@@ -57,6 +57,7 @@ plans:
       - {match: jvm-performance/10-jvm-performance-interview-questions/, phase: practise}
       - {match: design-patterns/09-design-patterns-interview-questions/, phase: practise}
       - {match: devops/08-devops-interview-questions/, phase: practise}
+      - {match: frontend/10-frontend-interview-questions/, phase: practise}
       - {match: lld/02-problems/, phase: practise}
       - {match: ai/, critical: true, phase: learn}
   - max_days: 31         # one month: the critical core of every course, then drills and revision
@@ -83,6 +84,7 @@ plans:
       - {match: jvm-performance/10-jvm-performance-interview-questions/, phase: practise}
       - {match: design-patterns/09-design-patterns-interview-questions/, phase: practise}
       - {match: devops/08-devops-interview-questions/, phase: practise}
+      - {match: frontend/10-frontend-interview-questions/, phase: practise}
       - {match: hld/01-system-design-fundamentals/, phase: learn}
       - {match: core-java/, critical: true, phase: learn}
       - {match: spring-boot/, critical: true, phase: learn}
@@ -99,6 +101,7 @@ plans:
       - {match: jvm-performance/, critical: true, phase: learn}
       - {match: design-patterns/, critical: true, phase: learn}
       - {match: devops/, critical: true, phase: learn}
+      - {match: frontend/, critical: true, phase: learn}
       - {match: hld/0, critical: true, phase: learn}
       - {match: hld/1, critical: true, phase: learn}
       - {match: lld/, critical: true, phase: practise}
@@ -126,6 +129,7 @@ plans:
       - {match: jvm-performance/10-jvm-performance-interview-questions/, phase: practise}
       - {match: design-patterns/09-design-patterns-interview-questions/, phase: practise}
       - {match: devops/08-devops-interview-questions/, phase: practise}
+      - {match: frontend/10-frontend-interview-questions/, phase: practise}
       - {match: core-java/, critical: true, phase: learn}
       - {match: spring-boot/, critical: true, phase: learn}
       - {match: java-concurrency/, critical: true, phase: learn}
@@ -141,6 +145,7 @@ plans:
       - {match: jvm-performance/, critical: true, phase: learn}
       - {match: design-patterns/, critical: true, phase: learn}
       - {match: devops/, critical: true, phase: learn}
+      - {match: frontend/, critical: true, phase: learn}
       - {match: hld/, critical: true, phase: learn}
       - {match: lld/, phase: practise}
       - {match: ai/, critical: true, phase: learn}
@@ -159,6 +164,7 @@ plans:
       - {match: jvm-performance/, phase: learn}
       - {match: design-patterns/, phase: learn}
       - {match: devops/, phase: learn}
+      - {match: frontend/, phase: learn}
       - {match: hld/, phase: learn}
       - {match: ai/, phase: learn}
       - {match: leadership/, phase: learn}

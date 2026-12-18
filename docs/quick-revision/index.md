@@ -101,6 +101,12 @@ Short, self-contained refreshers for the day before an interview or a design rev
 |---|---|---|
 | [DevOps](devops/devops.md) | 10 | DORA, trunk-based CI, pipeline security, supply chain, flags and canaries, IaC, SLOs and incidents |
 
+## JavaScript, React and Angular
+
+| Sheet | Minutes | Focus |
+|---|---|---|
+| [Frontend](frontend/frontend.md) | 12 | JavaScript traps, event loop, TypeScript, Web Vitals, React, Angular signals and RxJS, SSR, CORS and CSRF |
+
 ## SQL and Databases
 
 | Sheet | Minutes | Focus |

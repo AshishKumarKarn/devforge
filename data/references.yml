@@ -762,3 +762,34 @@ terraform-state: {title: "Terraform: State", url: "https://developer.hashicorp.c
 opentofu: {title: "OpenTofu documentation", url: "https://opentofu.org/docs/", kind: official}
 argo-cd: {title: "Argo CD documentation", url: "https://argo-cd.readthedocs.io/en/stable/", kind: official}
 openfeature: {title: "OpenFeature", url: "https://openfeature.dev/", kind: official}
+
+# Frontend course
+mdn-execution-model: {title: "MDN: JavaScript execution model (event loop, jobs and tasks)", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model", kind: official}
+html-event-loop: {title: "HTML Living Standard: Event loops", url: "https://html.spec.whatwg.org/multipage/webappapis.html#event-loops", kind: official}
+mdn-microtasks: {title: "MDN: Using microtasks in JavaScript", url: "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide", kind: official}
+mdn-safe-integer: {title: "MDN: Number.MAX_SAFE_INTEGER", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/MAX_SAFE_INTEGER", kind: official}
+mdn-this: {title: "MDN: this", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this", kind: official}
+mdn-abort-timeout: {title: "MDN: AbortSignal.timeout()", url: "https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal/timeout_static", kind: official}
+ts-narrowing: {title: "TypeScript Handbook: Narrowing", url: "https://www.typescriptlang.org/docs/handbook/2/narrowing.html", kind: official}
+ts-compat: {title: "TypeScript Handbook: Type compatibility (structural typing)", url: "https://www.typescriptlang.org/docs/handbook/type-compatibility.html", kind: official}
+react-render-commit: {title: "React docs: Render and commit", url: "https://react.dev/learn/render-and-commit", kind: official}
+react-state-identity: {title: "React docs: Preserving and resetting state", url: "https://react.dev/learn/preserving-and-resetting-state", kind: official}
+react-memo: {title: "React docs: memo", url: "https://react.dev/reference/react/memo", kind: official}
+react-use-effect: {title: "React docs: useEffect", url: "https://react.dev/reference/react/useEffect", kind: official}
+react-no-effect: {title: "React docs: You might not need an effect", url: "https://react.dev/learn/you-might-not-need-an-effect", kind: official}
+react-strict-mode: {title: "React docs: StrictMode", url: "https://react.dev/reference/react/StrictMode", kind: official}
+react-hydrate: {title: "React docs: hydrateRoot", url: "https://react.dev/reference/react-dom/client/hydrateRoot", kind: official}
+angular-signals: {title: "Angular docs: Signals", url: "https://angular.dev/guide/signals", kind: official}
+angular-inputs: {title: "Angular docs: Accepting data with input properties", url: "https://angular.dev/guide/components/inputs", kind: official}
+angular-control-flow: {title: "Angular docs: Control flow", url: "https://angular.dev/guide/templates/control-flow", kind: official}
+angular-di: {title: "Angular docs: Dependency injection", url: "https://angular.dev/guide/di", kind: official}
+angular-zoneless: {title: "Angular docs: Zoneless", url: "https://angular.dev/guide/zoneless", kind: official}
+angular-ssr: {title: "Angular docs: Server-side and hybrid rendering", url: "https://angular.dev/guide/ssr", kind: official}
+rxjs-switchmap: {title: "RxJS: switchMap", url: "https://rxjs.dev/api/operators/switchMap", kind: official}
+web-vitals: {title: "web.dev: Web Vitals", url: "https://web.dev/articles/vitals", kind: official}
+web-inp: {title: "web.dev: Interaction to Next Paint (INP)", url: "https://web.dev/articles/inp", kind: official}
+web-crp: {title: "web.dev: Understand the critical path", url: "https://web.dev/articles/critical-rendering-path", kind: official}
+web-rendering: {title: "web.dev: Rendering on the Web", url: "https://web.dev/articles/rendering-on-the-web", kind: official}
+mdn-cors: {title: "MDN: Cross-Origin Resource Sharing (CORS)", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS", kind: official}
+mdn-csp: {title: "MDN: Content Security Policy (CSP)", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP", kind: official}
+owasp-xss: {title: "OWASP Cross Site Scripting Prevention Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html", kind: official}

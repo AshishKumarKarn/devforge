@@ -57,6 +57,11 @@ active:
     tagline: From commit to production many times a day, measured with DORA, released with flags and canaries, run with SLOs.
     accent: ice
     highlights: [DORA metrics, Trunk-based CI, Pipeline security, Supply chain, Flags and canaries, IaC and GitOps, SLOs and incidents]
+  - slug: frontend
+    title: JavaScript, React and Angular
+    tagline: Front-end engineering for Java developers, with every JavaScript, React 19 and Angular 22 example run and its output shown.
+    accent: peach
+    highlights: [JS traps for Java devs, Event loop, TypeScript 7, Web Vitals, React rendering and effects, Angular signals, SSR and hydration, CORS and BFF]
   - slug: microservices
     title: Microservices
     tagline: Build, connect, secure, observe and deploy services in Java, with library defaults read from the jars and failure behaviour measured.
@@ -107,5 +112,4 @@ active:
     tagline: The staff-level work beyond code, from design docs and decisions to strategy, large projects and growing engineers.
     accent: orange
     highlights: [Staff archetypes, Design docs and ADRs, Technical strategy, Critical path and migrations, DORA and incidents]
-planned:
-  - {slug: frontend, title: "JavaScript, React and Angular", scope: "Language internals, rendering models, state and performance"}
+planned: []

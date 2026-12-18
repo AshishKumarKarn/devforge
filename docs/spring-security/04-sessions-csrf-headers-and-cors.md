@@ -10,6 +10,9 @@ refs: [ss-csrf, ss-headers, ss-cors, owasp-csrf, rfc6265]
 ---
 # Sessions, CSRF, headers and CORS
 
+!!! tip "Go deeper"
+    The [JavaScript, React and Angular course](../frontend/index.md) shows the browser side: a CORS preflight run against a JDK server, XSS and CSP, and the backend-for-frontend pattern with Spring.
+
 ## Why CSRF protection exists
 
 A browser attaches cookies to every request to a site, including requests triggered by **another** site. If you are logged in to your bank, a malicious page can submit a hidden form to `bank.example/transfer` and your session cookie goes with it. CSRF protection requires a secret token that the malicious page cannot read.
