@@ -610,3 +610,9 @@ fowler-cdc: {title: "Ian Robinson: Consumer-Driven Contracts", url: "https://mar
 ms-testing: {title: "Toby Clemson: Testing Strategies in a Microservice Architecture", url: "https://martinfowler.com/articles/microservice-testing/", kind: article}
 conway: {title: "Melvin Conway: How Do Committees Invent?", url: "https://www.melconway.com/Home/Committees_Paper.html", kind: paper}
 p2c: {title: "Mitzenmacher: The Power of Two Choices in Randomized Load Balancing", url: "https://www.eecs.harvard.edu/~michaelm/postscripts/tpds2001.pdf", kind: paper}
+anthropic-java-sdk: {title: "Anthropic Java SDK (anthropic-sdk-java)", url: "https://github.com/anthropics/anthropic-sdk-java", kind: official}
+claude-structured-outputs: {title: "Claude docs: Structured outputs", url: "https://platform.claude.com/docs/en/build-with-claude/structured-outputs", kind: official}
+claude-strict-tools: {title: "Claude docs: Strict tool use", url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use", kind: official}
+claude-handle-tool-calls: {title: "Claude docs: Handle tool calls", url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls", kind: official}
+claude-prompt-caching: {title: "Claude docs: Prompt caching", url: "https://platform.claude.com/docs/en/build-with-claude/prompt-caching", kind: official}
+claude-mitigate-jailbreaks: {title: "Claude docs: Mitigate jailbreaks and prompt injections", url: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks", kind: official}
