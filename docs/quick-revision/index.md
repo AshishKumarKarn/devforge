@@ -40,3 +40,9 @@ Short, self-contained refreshers for the day before an interview or a design rev
 | [Microservices](hld/microservices.md) | 8 | boundaries, communication, deployment |
 | [Reliability](hld/reliability.md) | 9 | timeouts, retries, breakers, SLOs |
 | [24 designs on one page](hld/famous-designs.md) | 20 | the core idea of each famous design |
+
+## Technical Leadership
+
+| Sheet | Minutes | Focus |
+|---|---|---|
+| [Technical leadership](leadership/leadership.md) | 10 | role, design docs, decisions, strategy, projects, influence, operations, interview answers |

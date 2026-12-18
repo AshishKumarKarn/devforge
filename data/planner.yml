@@ -37,6 +37,7 @@ plans:
       - {match: hld/15-interview-preparation/, phase: practise, share: 0.15}
       - {match: behavioural/03-building-a-story-bank/, phase: practise}
       - {match: behavioural/07-question-bank/, phase: practise}
+      - {match: leadership/09-leadership-interviews/, phase: practise}
       - {match: hld/15-interview-preparation/, phase: practise}
       - {match: core-java/14-interview-preparation/, phase: practise}
       - {match: lld/02-problems/, phase: practise}
@@ -45,6 +46,7 @@ plans:
     pick:
       - {match: quick-revision/, phase: revise}
       - {match: behavioural/, critical: true, phase: practise}
+      - {match: leadership/09-leadership-interviews/, phase: practise}
       - {match: hld/15-interview-preparation/, phase: practise}
       - {match: core-java/14-interview-preparation/, phase: practise}
       - {match: hld/01-system-design-fundamentals/, phase: learn}
@@ -53,11 +55,13 @@ plans:
       - {match: hld/1, critical: true, phase: learn}
       - {match: lld/, critical: true, phase: practise}
       - {match: ai/, critical: true, phase: learn}
+      - {match: leadership/, critical: true, phase: learn}
       - {match: hld/14-famous-system-designs/, phase: practise}
   - max_days: 100000     # two months or more: everything, foundations first, drills and revision last
     pick:
       - {match: quick-revision/, phase: revise}
       - {match: behavioural/, phase: practise}
+      - {match: leadership/09-leadership-interviews/, phase: practise}
       - {match: hld/15-interview-preparation/, phase: practise}
       - {match: core-java/14-interview-preparation/, phase: practise}
       - {match: core-java/, critical: true, phase: learn}
@@ -67,3 +71,4 @@ plans:
       - {match: core-java/, phase: learn}
       - {match: hld/, phase: learn}
       - {match: ai/, phase: learn}
+      - {match: leadership/, phase: learn}

@@ -469,3 +469,23 @@ rfc6797: {title: "RFC 6797: HTTP Strict Transport Security (HSTS)", url: "https:
 rfc8996: {title: "RFC 8996: Deprecating TLS 1.0 and TLS 1.1", url: "https://www.rfc-editor.org/rfc/rfc8996.html", kind: official}
 cabforum-sc081: {title: "CA/Browser Forum Ballot SC-081: schedule for reducing certificate validity to 47 days", url: "https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/", kind: official}
 letsencrypt-ocsp: {title: "Let's Encrypt: Ending OCSP support in 2025", url: "https://letsencrypt.org/2024/12/05/ending-ocsp/", kind: official}
+# Technical leadership
+staffeng-work-on-what-matters: {title: "StaffEng: Work on what matters", url: "https://staffeng.com/guides/work-on-what-matters/", kind: supplementary}
+staffeng-aligned: {title: "StaffEng: Staying aligned with authority", url: "https://staffeng.com/guides/staying-aligned-with-authority/", kind: supplementary}
+staffeng-tech-quality: {title: "StaffEng: Managing technical quality", url: "https://staffeng.com/guides/manage-technical-quality/", kind: supplementary}
+lethain-strategy: {title: "Will Larson: Writing an engineering strategy", url: "https://lethain.com/eng-strategies/", kind: article}
+lethain-migrations: {title: "Will Larson: Migrations, the sole scalable fix to tech debt", url: "https://lethain.com/migrations/", kind: article}
+nygard-adr: {title: "Michael Nygard: Documenting Architecture Decisions", url: "https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions", kind: article}
+adr-org: {title: "Architectural Decision Records (adr.github.io)", url: "https://adr.github.io/", kind: supplementary}
+design-docs-google: {title: "Malte Ubl: Design Docs at Google", url: "https://www.industrialempathy.com/posts/design-docs-at-google/", kind: article}
+k8s-keps: {title: "Kubernetes Enhancement Proposals (KEPs)", url: "https://github.com/kubernetes/enhancements/tree/master/keps", kind: official}
+amazon-2016-letter: {title: "Amazon 2016 letter to shareholders (two-way doors, 70% information, disagree and commit)", url: "https://www.aboutamazon.com/news/company-news/2016-letter-to-shareholders", kind: official}
+fowler-debt-quadrant: {title: "Martin Fowler: Technical Debt Quadrant", url: "https://martinfowler.com/bliki/TechnicalDebtQuadrant.html", kind: article}
+being-glue: {title: "Tanya Reilly: Being Glue", url: "https://www.noidea.dog/glue", kind: article}
+hogan-sponsorship: {title: "Lara Hogan: What does sponsorship look like?", url: "https://larahogan.me/blog/what-sponsorship-looks-like/", kind: article}
+google-code-review: {title: "Google Engineering Practices: Code Review", url: "https://google.github.io/eng-practices/review/", kind: official}
+google-team-effectiveness: {title: "Google re:Work: Understanding team effectiveness (Project Aristotle)", url: "https://rework.withgoogle.com/en/guides/understanding-team-effectiveness", kind: official}
+ship-show-ask: {title: "Rouan Wilsenach: Ship / Show / Ask", url: "https://martinfowler.com/articles/ship-show-ask.html", kind: article}
+dora-metrics: {title: "DORA: Software delivery performance metrics", url: "https://dora.dev/guides/dora-metrics-four-keys/", kind: official}
+sre-postmortem: {title: "Google SRE Book: Postmortem Culture", url: "https://sre.google/sre-book/postmortem-culture/", kind: official}
+pagerduty-response: {title: "PagerDuty Incident Response documentation", url: "https://response.pagerduty.com/", kind: supplementary}

@@ -11,6 +11,7 @@ by GitHub Actions. No proprietary tools are needed.
 | Low-Level Design | active | SOLID, modelling, patterns, concurrency-safe design, 7 machine-coding problems solved as runnable Java |
 | AI Engineering | active | LLM internals, prompting, vector search, RAG, agents and MCP, evaluation, serving, safety, fine-tuning |
 | Behavioural Interviews | active | what is scored, STAR, story bank, conflict, failure, leadership, question bank |
+| Engineering and Technical Leadership | active | staff role, design docs, decisions and ADRs, strategy, large projects, influence, growing engineers, DORA and incidents, leadership interviews |
 | Quick Revision Academy | active | 22 standalone refreshers (11 Java, 11 HLD) |
 | 16 further courses | planned | listed on the roadmap only; no placeholder lessons |
 
@@ -38,6 +39,7 @@ by GitHub Actions. No proprietary tools are needed.
 │   ├── lld/                    Low-Level Design (auto-generated nav: 01-foundations, 02-problems)
 │   ├── ai/                     AI Engineering (auto-generated nav)
 │   ├── behavioural/            Behavioural Interviews (auto-generated nav)
+│   ├── leadership/             Engineering and Technical Leadership (auto-generated nav)
 │   ├── quick-revision/         Quick Revision Academy
 │   ├── planned/                roadmap page for planned courses
 │   ├── library.md              bookmarks and progress (stored in the browser)

@@ -11,7 +11,7 @@
       </nav>
     </div>
     <div class="df-graph">
-      <canvas role="img" aria-label="Rotating knowledge graph connecting topics from every course: Core Java, system design, low-level design, AI engineering, behavioural interviews and revision. The same courses are linked in the learning tracks below."></canvas>
+      <canvas role="img" aria-label="Rotating knowledge graph connecting topics from every course: Core Java, system design, low-level design, AI engineering, behavioural interviews, technical leadership and revision. The same courses are linked in the learning tracks below."></canvas>
       <div class="df-graph__label" data-hint="Drag to rotate. Select a topic to open it.">Drag to rotate. Select a topic to open it.</div>
       <script type="application/json">[
         {"id":"jvm","t":"JVM","c":"java","u":"core-java/11-jvm/","to":["gc","jmm","evo"]},
@@ -48,6 +48,10 @@
         {"id":"star","t":"STAR answers","c":"beh","u":"behavioural/02-star-method/","to":["story"]},
         {"id":"story","t":"Story bank","c":"beh","u":"behavioural/03-building-a-story-bank/","to":["infl"]},
         {"id":"infl","t":"Influence","c":"beh","u":"behavioural/04-conflict-and-influence/","to":["micro"]},
+        {"id":"ddoc","t":"Design docs","c":"lead","u":"leadership/02-design-docs-and-rfcs/","to":["adr"]},
+        {"id":"adr","t":"Decisions and ADRs","c":"lead","u":"leadership/03-technical-decisions/","to":["strat","infl"]},
+        {"id":"strat","t":"Tech strategy","c":"lead","u":"leadership/04-technical-strategy-and-roadmaps/","to":["proj"]},
+        {"id":"proj","t":"Large projects","c":"lead","u":"leadership/05-leading-large-projects/","to":["micro"]},
         {"id":"rev","t":"Revision sheets","c":"rev","u":"quick-revision/","to":["jvm","star"]}
       ]</script>
     </div>
@@ -83,6 +87,10 @@
       <li><a href="{{ 'hld/01-system-design-fundamentals/' | url }}">Design methodology</a></li>
       <li><a href="{{ 'hld/07-distributed-systems/' | url }}">Distributed systems</a></li>
       <li><a href="{{ 'hld/14-famous-system-designs/' | url }}">24 case studies</a></li></ol></div>
+    <div><h3>Lead at staff level</h3><ol>
+      <li><a href="{{ 'leadership/01-the-staff-engineer-role/' | url }}">The staff engineer role</a></li>
+      <li><a href="{{ 'leadership/03-technical-decisions/' | url }}">Technical decisions</a></li>
+      <li><a href="{{ 'leadership/09-leadership-interviews/' | url }}">Leadership interviews</a></li></ol></div>
   </div>
 </section>
 <section class="df-sect">

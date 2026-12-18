@@ -261,6 +261,7 @@ nav:
   - Low-Level Design: auto:lld
   - AI Engineering: auto:ai
   - Behavioural Interviews: auto:behavioural
+  - Technical Leadership: auto:leadership
   - Quick Revision:
       - quick-revision/index.md
       - Core Java revision:
@@ -288,6 +289,8 @@ nav:
           - quick-revision/hld/microservices.md
           - quick-revision/hld/reliability.md
           - quick-revision/hld/famous-designs.md
+      - Leadership revision:
+          - quick-revision/leadership/leadership.md
   - Planned courses:
       - planned/index.md
   - My library: library.md

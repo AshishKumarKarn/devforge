@@ -32,6 +32,11 @@ active:
     tagline: What interviewers score, how to structure answers, and a story bank that covers every theme.
     accent: rose
     highlights: [STAR method, Story bank, Conflict and influence, Failure, Staff-level signals]
+  - slug: leadership
+    title: Engineering and Technical Leadership
+    tagline: The staff-level work beyond code, from design docs and decisions to strategy, large projects and growing engineers.
+    accent: orange
+    highlights: [Staff archetypes, Design docs and ADRs, Technical strategy, Critical path and migrations, DORA and incidents]
 planned:
   - {slug: java-concurrency, title: Java Concurrency, scope: "Beyond the Core Java chapter: fork/join internals, lock-free structures, JMH and jcstress testing, reactive streams"}
   - {slug: jvm-performance, title: JVM Performance Engineering, scope: "Profiling, JMH, JFR, JIT analysis, allocation tuning"}
@@ -48,4 +53,3 @@ planned:
   - {slug: devops, title: DevOps and CI/CD, scope: "Pipelines, release strategies, infrastructure as code"}
   - {slug: frontend, title: "JavaScript, React and Angular", scope: "Language internals, rendering models, state and performance"}
   - {slug: dsa, title: Data Structures and Algorithms, scope: "Pattern-driven problem solving and contest technique"}
-  - {slug: leadership, title: Software Engineering and Technical Leadership, scope: "Design docs, influence, staff-level scope and execution"}
