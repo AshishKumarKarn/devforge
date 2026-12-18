@@ -691,3 +691,32 @@ boot-dockerfiles: {title: "Spring Boot: Dockerfiles and layered jars", url: "htt
 oci-image: {title: "OCI Image Format Specification", url: "https://github.com/opencontainers/image-spec/blob/main/spec.md", kind: official}
 cgroup-v2: {title: "Linux kernel: Control Group v2", url: "https://docs.kernel.org/admin-guide/cgroup-v2.html", kind: official}
 linux-namespaces: {title: "Linux man page: namespaces(7)", url: "https://man7.org/linux/man-pages/man7/namespaces.7.html", kind: official}
+
+# AWS course
+aws-iam-eval: {title: "AWS IAM: Policy evaluation logic", url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html", kind: official}
+aws-sigv4-query: {title: "Amazon S3: Authenticating requests with query parameters (SigV4)", url: "https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html", kind: official}
+aws-wa: {title: "AWS Well-Architected Framework", url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html", kind: official}
+aws-static-stability: {title: "Amazon Builders' Library: Static stability using Availability Zones", url: "https://aws.amazon.com/builders-library/static-stability-using-availability-zones/", kind: official}
+aws-sg: {title: "Amazon VPC: Security groups", url: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html", kind: official}
+aws-nacl: {title: "Amazon VPC: Network ACLs", url: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html", kind: official}
+aws-gateway-endpoints: {title: "AWS PrivateLink: Gateway endpoints", url: "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html", kind: official}
+aws-ddb-keys: {title: "Amazon DynamoDB: Partition key design", url: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html", kind: official}
+aws-ddb-capacity: {title: "Amazon DynamoDB: Read and write operations and capacity", url: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html", kind: official}
+aws-sqs-visibility: {title: "Amazon SQS: Visibility timeout", url: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html", kind: official}
+aws-lambda-concurrency: {title: "AWS Lambda: Understanding concurrency", url: "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html", kind: official}
+aws-snapstart: {title: "AWS Lambda: SnapStart", url: "https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html", kind: official}
+aws-sdk-java: {title: "AWS SDK for Java 2.x developer guide", url: "https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/home.html", kind: official}
+aws-credentials-chain: {title: "AWS SDK for Java 2.x: Default credentials provider chain", url: "https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/credentials-chain.html", kind: official}
+aws-s3: {title: "Amazon S3 user guide", url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html", kind: official}
+aws-fault-isolation: {title: "AWS whitepaper: AWS Fault Isolation Boundaries", url: "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/abstract-and-introduction.html", kind: official}
+aws-shared-responsibility: {title: "AWS Shared Responsibility Model", url: "https://aws.amazon.com/compliance/shared-responsibility-model/", kind: official}
+aws-scp: {title: "AWS Organizations: Service control policies", url: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html", kind: official}
+aws-route53-routing: {title: "Amazon Route 53: Routing policies", url: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html", kind: official}
+aws-elb: {title: "Elastic Load Balancing: How it works", url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html", kind: official}
+aws-lambda-pricing: {title: "AWS Lambda pricing", url: "https://aws.amazon.com/lambda/pricing/", kind: official}
+aws-fargate-pricing: {title: "AWS Fargate pricing", url: "https://aws.amazon.com/fargate/pricing/", kind: official}
+aws-vpc-pricing: {title: "Amazon VPC pricing (NAT gateway, endpoints)", url: "https://aws.amazon.com/vpc/pricing/", kind: official}
+aws-aurora: {title: "Amazon Aurora overview", url: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.html", kind: official}
+aws-eks-pod-identity: {title: "Amazon EKS Pod Identity", url: "https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html", kind: official}
+aws-sns-sqs: {title: "Amazon SNS: Fanout to SQS queues", url: "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html", kind: official}
+aws-eventbridge: {title: "Amazon EventBridge: What is EventBridge?", url: "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html", kind: official}

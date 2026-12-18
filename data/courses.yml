@@ -37,6 +37,11 @@ active:
     tagline: Containers to clusters for Java engineers, with JVM limits observed and every manifest validated against the Kubernetes 1.38 schema.
     accent: slate
     highlights: [JVM in containers, Layered images, Rollouts and probes, Networking, Scheduling and QoS, Autoscaling]
+  - slug: aws
+    title: AWS and Cloud Architecture
+    tagline: The AWS services a Java engineer uses daily, with SigV4 reproduced, SDK code compiled and prices from the AWS price list.
+    accent: sand
+    highlights: [Static stability, IAM evaluation, DynamoDB keys, SQS semantics, Presigned URLs, Cost traps]
   - slug: microservices
     title: Microservices
     tagline: Build, connect, secure, observe and deploy services in Java, with library defaults read from the jars and failure behaviour measured.
@@ -90,6 +95,5 @@ active:
 planned:
   - {slug: jvm-performance, title: JVM Performance Engineering, scope: "Profiling, JMH, JFR, JIT analysis, allocation tuning", covered: [core-java/11-jvm/troubleshooting.md, core-java/12-garbage-collection/tuning.md, java-concurrency/08-performance-and-scalability.md]}
   - {slug: design-patterns, title: Design Patterns, scope: "GoF and enterprise patterns in modern Java", covered: [lld/01-foundations/03-design-patterns-essentials.md, spring-boot/02-aop-and-proxies.md]}
-  - {slug: aws, title: AWS and Cloud Architecture, scope: "Compute, storage, networking and well-architected design", covered: [hld/06-databases/dynamodb.md, hld/00-foundations/04-building-blocks/09-object-storage.md]}
   - {slug: devops, title: DevOps and CI/CD, scope: "Pipelines, release strategies, infrastructure as code", covered: [leadership/08-engineering-excellence-and-operations.md]}
   - {slug: frontend, title: "JavaScript, React and Angular", scope: "Language internals, rendering models, state and performance"}

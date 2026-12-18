@@ -77,6 +77,12 @@ Short, self-contained refreshers for the day before an interview or a design rev
 |---|---|---|
 | [Docker and Kubernetes](kubernetes/kubernetes.md) | 10 | images, JVM heap and CPU in containers, rollouts, probes and shutdown, Services, QoS, secrets, autoscaling, debugging |
 
+## AWS
+
+| Sheet | Minutes | Focus |
+|---|---|---|
+| [AWS](aws/aws.md) | 10 | AZs and static stability, IAM, Lambda and Fargate, VPC, S3 and SigV4, DynamoDB, SQS, DR, SDK, cost |
+
 ## SQL and Databases
 
 | Sheet | Minutes | Focus |

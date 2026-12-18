@@ -14,6 +14,7 @@ by GitHub Actions. No proprietary tools are needed.
 | Redis and Caching | active | data structures and encodings observed on Redis 8.8, the event loop and pipelining, caching patterns and stampedes, expiry and eviction, RDB and AOF, replication and Sentinel, cluster slots, transactions and Lua, rate limiting and fenced locks, streams, Spring Data Redis defaults, operations, interview questions |
 | Spring Security | active | the filter chain observed, authentication and the security context, password storage costs, sessions, CSRF, headers and CORS, JWT resource servers, OAuth2 login and clients with PKCE, URL, method and object authorization, multiple chains, testing, production hardening, interview questions |
 | Docker and Kubernetes | active | containers from namespaces and cgroups, layered Java images, the JVM under container limits (observed), reconciliation, rollouts, probes and graceful shutdown, Services and networking, scheduling and QoS, config, secrets and StatefulSets, autoscaling, debugging, interview questions |
+| AWS and Cloud Architecture | active | Regions, AZs and static stability, IAM policy evaluation, compute choices and Lambda, VPC networking, S3 and SigV4 presigned URLs, Aurora and DynamoDB, SQS, SNS and EventBridge, resilience and multi-region, the Java SDK, cost and Well-Architected, interview questions |
 | SQL and Database Engineering | active | SQL fundamentals, window functions and CTEs, schema design, indexing, query plans, isolation and MVCC, locking, PostgreSQL and InnoDB internals, scaling and operations, interview questions, MySQL behaviour verified on a live server |
 | Data Structures and Algorithms | active | complexity, arrays and hashing, two pointers, binary search, stacks, linked lists, trees, heaps, graphs, union-find, backtracking, dynamic programming, greedy, tries and bits, strategy and mocks, all solutions runnable |
 | Java Concurrency | active | ConcurrentHashMap and queue internals, fork/join, lock-free structures, design patterns, structured concurrency and scoped values, reactive streams, jcstress and JMH testing, scalability, interview questions |
@@ -23,7 +24,7 @@ by GitHub Actions. No proprietary tools are needed.
 | Behavioural Interviews | active | what is scored, STAR, story bank, conflict, failure, leadership, question bank |
 | Engineering and Technical Leadership | active | staff role, design docs, decisions and ADRs, strategy, large projects, influence, growing engineers, DORA and incidents, leadership interviews |
 | Quick Revision Academy | active | 22 standalone refreshers (11 Java, 11 HLD) |
-| 5 further courses | planned | listed on the roadmap only; no placeholder lessons |
+| 4 further courses | planned | listed on the roadmap only; no placeholder lessons |
 
 ## Repository structure
 
@@ -52,6 +53,7 @@ by GitHub Actions. No proprietary tools are needed.
 │   ├── redis/                  Redis and Caching (auto-generated nav)
 │   ├── spring-security/        Spring Security (auto-generated nav)
 │   ├── kubernetes/             Docker and Kubernetes (auto-generated nav)
+│   ├── aws/                    AWS and Cloud Architecture (auto-generated nav)
 │   ├── databases/              SQL and Database Engineering (auto-generated nav)
 │   ├── dsa/                    Data Structures and Algorithms (auto-generated nav)
 │   ├── java-concurrency/       Java Concurrency (auto-generated nav)

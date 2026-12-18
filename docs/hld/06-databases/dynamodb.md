@@ -10,6 +10,9 @@ refs: [ddb-core, ddb-pk, ddb-cons, ddb-gsi, ddb-limits, ddb-paper, dynamo]
 ---
 # DynamoDB architecture
 
+!!! tip "Go deeper"
+    The [AWS course](../../aws/index.md) applies this on AWS: [DynamoDB capacity, hot partitions and conditional writes](../../aws/06-databases-aurora-and-dynamodb.md), plus IAM, S3, SQS, resilience and cost.
+
 ## Why it exists
 
 Amazon found that many critical services needed only access by key, but always at the same low latency, at any size, and without operational effort. DynamoDB sells **predictability**: it offers few operations, and all of them scale.
