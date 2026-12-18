@@ -33,6 +33,118 @@ Record per model call: model and version, prompt template **version**, input and
 
 Storing full prompts and responses is invaluable for debugging and evaluation but is sensitive data: apply retention limits, redaction and access control, and respect tenant agreements.
 
+### Build it: spans for one request
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as User
+    participant App as Service
+    participant M as Model API
+    participant OT as Trace collector
+    participant DB as Secure prompt store
+    U->>App: question
+    App->>App: open root span with tenant, feature, prompt version
+    App->>M: rewrite call inside a child span
+    M-->>App: text, token usage, stop reason
+    App->>App: child spans for retrieval, answer call, guardrails
+    App->>DB: full prompt and response, access controlled, short retention
+    App->>OT: spans with token counts, cost, prompt fingerprints, no raw text
+    Note over OT: dashboards slice cost and latency by tenant, feature, model and prompt version
+    App-->>U: answer
+```
+
+- Step 2 puts the **business dimensions** on the root span; without them you can say the bill went up but not which feature did it.
+- Steps 6 and 7 split the data by sensitivity: the trace system gets numbers and a fingerprint, the prompt text goes to a store with stricter access and retention.
+
+```java title="TracedRequest.java"
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.util.*;
+
+/** One RAG request as a trace: nested spans with GenAI-style attributes, cost per call, and prompts stored as hashes. */
+public class TracedRequest {
+    static final class Span {
+        final String name, id, parentId; final long start; long end;
+        final Map<String, Object> attrs = new LinkedHashMap<>();
+        Span(String name, String id, String parentId, long start) { this.name = name; this.id = id; this.parentId = parentId; this.start = start; }
+    }
+
+    final List<Span> spans = new ArrayList<>();
+    final Deque<Span> stack = new ArrayDeque<>();
+    long clockMs = 0;                       // a fake clock keeps the example deterministic
+    int nextId = 1;
+
+    Span start(String name) {
+        Span s = new Span(name, "s" + nextId++, stack.isEmpty() ? null : stack.peek().id, clockMs);
+        spans.add(s); stack.push(s); return s;
+    }
+    void end(long durationMs) { clockMs += durationMs; stack.pop().end = clockMs; }
+
+    static String fingerprint(String text) {   // enough to group identical prompts and join to a secure store, not enough to read them
+        try {
+            byte[] d = MessageDigest.getInstance("SHA-256").digest(text.getBytes(StandardCharsets.UTF_8));
+            return HexFormat.of().formatHex(d, 0, 6) + " (" + text.length() + " chars)";
+        } catch (Exception e) { throw new IllegalStateException(e); }
+    }
+
+    void modelCall(String op, String model, String prompt, int in, int out, String finish, long ms, double inPrice, double outPrice) {
+        Span s = start(op + " " + model);
+        s.attrs.put("gen_ai.operation.name", op);
+        s.attrs.put("gen_ai.request.model", model);
+        s.attrs.put("gen_ai.usage.input_tokens", in);
+        s.attrs.put("gen_ai.usage.output_tokens", out);
+        s.attrs.put("gen_ai.response.finish_reasons", List.of(finish));
+        s.attrs.put("app.prompt.fingerprint", fingerprint(prompt));
+        s.attrs.put("app.cost_usd", String.format("%.5f", (in * inPrice + out * outPrice) / 1e6));
+        end(ms);
+    }
+
+    public static void main(String[] args) {
+        TracedRequest t = new TracedRequest();
+        Span root = t.start("POST /ask");
+        root.attrs.put("app.tenant", "t42");
+        root.attrs.put("app.feature", "support-assistant");
+        root.attrs.put("app.prompt.version", "answer-v7");
+
+        t.modelCall("chat", "small-model", "rewrite: why E1042 on refund", 120, 18, "end_turn", 180, 0.10, 0.50);
+        Span r = t.start("retrieve hybrid");
+        r.attrs.put("app.retrieval.top_k", 20);
+        r.attrs.put("app.retrieval.doc_ids", List.of("errors/E1042#0", "refunds/limits#1"));
+        t.end(45);
+        t.modelCall("chat", "large-model", "answer with sources ... E1042 ...", 3_200, 210, "end_turn", 2_400, 4.0, 20.0);
+        Span g = t.start("guardrail output");
+        g.attrs.put("app.guard.findings", List.of());
+        t.end(12);
+        t.end(0);
+
+        Map<String, Integer> depth = new HashMap<>();
+        double cost = 0; int tokens = 0;
+        for (Span s : t.spans) {
+            int d = s.parentId == null ? 0 : depth.get(s.parentId) + 1;
+            depth.put(s.id, d);
+            System.out.printf("%s%-22s %5d ms  %s%n", "  ".repeat(d), s.name, s.end - s.start, s.attrs);
+            if (s.attrs.containsKey("app.cost_usd")) cost += Double.parseDouble((String) s.attrs.get("app.cost_usd"));
+            if (s.attrs.containsKey("gen_ai.usage.input_tokens"))
+                tokens += (int) s.attrs.get("gen_ai.usage.input_tokens") + (int) s.attrs.get("gen_ai.usage.output_tokens");
+        }
+        System.out.printf("request total: %d ms, %d tokens, %.5f USD, slowest span: %s%n", root.end - root.start, tokens, cost,
+            t.spans.stream().filter(s -> s != root).max(Comparator.comparingLong(s -> s.end - s.start)).orElseThrow().name);
+    }
+}
+```
+
+```text title="Output"
+POST /ask               2637 ms  {app.tenant=t42, app.feature=support-assistant, app.prompt.version=answer-v7}
+  chat small-model         180 ms  {gen_ai.operation.name=chat, gen_ai.request.model=small-model, gen_ai.usage.input_tokens=120, gen_ai.usage.output_tokens=18, gen_ai.response.finish_reasons=[end_turn], app.prompt.fingerprint=2d5b4020beac (28 chars), app.cost_usd=0.00002}
+  retrieve hybrid           45 ms  {app.retrieval.top_k=20, app.retrieval.doc_ids=[errors/E1042#0, refunds/limits#1]}
+  chat large-model        2400 ms  {gen_ai.operation.name=chat, gen_ai.request.model=large-model, gen_ai.usage.input_tokens=3200, gen_ai.usage.output_tokens=210, gen_ai.response.finish_reasons=[end_turn], app.prompt.fingerprint=619b12cb6edc (33 chars), app.cost_usd=0.01700}
+  guardrail output          12 ms  {app.guard.findings=[]}
+request total: 2637 ms, 3548 tokens, 0.01702 USD, slowest span: chat large-model
+```
+
+The trace answers the usual questions straight away: the large-model call is 91% of the latency and nearly all the cost; the retrieved document ids show what the answer was based on. In a real service you would create these spans with the OpenTelemetry API, using the `gen_ai.*` attribute names shown. The Anthropic Java SDK can also emit its own spans for each API call through an `openTelemetry(...)` option on the client builder, nested under yours.
+
 ## Metrics that matter
 
 | Group | Metrics |

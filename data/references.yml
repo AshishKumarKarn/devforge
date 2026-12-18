@@ -616,3 +616,5 @@ claude-strict-tools: {title: "Claude docs: Strict tool use", url: "https://platf
 claude-handle-tool-calls: {title: "Claude docs: Handle tool calls", url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls", kind: official}
 claude-prompt-caching: {title: "Claude docs: Prompt caching", url: "https://platform.claude.com/docs/en/build-with-claude/prompt-caching", kind: official}
 claude-mitigate-jailbreaks: {title: "Claude docs: Mitigate jailbreaks and prompt injections", url: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks", kind: official}
+claude-citations: {title: "Claude docs: Citations", url: "https://platform.claude.com/docs/en/build-with-claude/citations", kind: official}
+mcp-java-sdk: {title: "MCP Java SDK", url: "https://github.com/modelcontextprotocol/java-sdk", kind: official}

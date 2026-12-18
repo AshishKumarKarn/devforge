@@ -7,7 +7,7 @@ objectives:
   - Choose between a fixed workflow and an autonomous agent
   - Describe MCP's hosts, clients and servers and what servers expose
 related: [ai/11-agent-architectures.md, ai/08-safety-and-guardrails.md, ai/02-prompt-engineering.md, ai/07-llm-system-design.md]
-refs: [react-paper, mcp, building-agents]
+refs: [react-paper, mcp, building-agents, mcp-java-sdk, claude-handle-tool-calls]
 ---
 # Agents, tools and MCP
 
@@ -120,6 +120,127 @@ flowchart LR
 - Transports: standard input and output for local servers, HTTP (with streaming) for remote ones; remote servers use OAuth for authorization.
 
 MCP solves integration, not trust: a server's tool descriptions and results are text the model reads, so a malicious or compromised server can inject instructions. Install servers from trusted sources, scope their permissions, and require confirmation for consequential actions.
+
+### Build it: an MCP server's core
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant H as Host and model
+    participant C as MCP client
+    participant S as MCP server
+    participant API as Orders API
+    C->>S: initialize, protocol version and client capabilities
+    S-->>C: server capabilities, tools supported
+    C-)S: notifications initialized
+    Note over C,S: handshake done, from here both sides know what the other supports
+    C->>S: tools list
+    S-->>C: name, description and input schema per tool
+    C-->>H: tool definitions added to the model request
+    H->>C: model proposes get_order with order_id A-1001
+    Note over H,C: the host decides whether to run it, approval rules live here
+    C->>S: tools call get_order
+    S->>S: validate arguments
+    S->>API: GET order A-1001 with the server's scoped credentials
+    API-->>S: shipped
+    S-->>C: content text, isError false
+    C-->>H: tool result for the model
+```
+
+- Steps 1 to 3 negotiate the protocol version and capabilities; a server that only offers tools says so, and the client never asks it for resources.
+- Step 7 is why tool **descriptions are an attack surface**: they are pasted into the model's context, so a malicious server can hide instructions in them.
+- Step 11: validation belongs in the server, the only component that knows what a valid order id is.
+
+The protocol is JSON-RPC 2.0, so the heart of a server is one dispatch method. This version keeps the wire format visible:
+
+```java title="TinyMcpServer.java"
+import java.util.*;
+import java.util.function.Function;
+
+/** The core of an MCP server: JSON-RPC 2.0 requests in, results out. Transport (stdio lines or HTTP) is a thin layer around handle(). */
+public class TinyMcpServer {
+    record Request(Object id, String method, Map<String, Object> params) {}
+    record ToolDef(String name, String description, String inputSchema, Function<Map<String, Object>, String> impl) {}
+
+    final Map<String, ToolDef> tools = new LinkedHashMap<>();
+    boolean initialized = false;
+
+    static String q(String s) { return "\"" + s.replace("\\", "\\\\").replace("\"", "\\\"") + "\""; }
+
+    String handle(Request r) {
+        if (r.id() == null) {                                      // a notification: no response
+            if (r.method().equals("notifications/initialized")) initialized = true;
+            return null;
+        }
+        String result;
+        switch (r.method()) {
+            case "initialize" -> result = """
+                {"protocolVersion":"2025-06-18","capabilities":{"tools":{"listChanged":false}},"serverInfo":{"name":"orders-mcp","version":"1.0.0"}}""";
+            case "tools/list" -> {
+                if (!initialized) return error(r.id(), -32002, "server not initialized");
+                StringJoiner list = new StringJoiner(",", "{\"tools\":[", "]}");
+                tools.values().forEach(t -> list.add("{\"name\":" + q(t.name()) + ",\"description\":" + q(t.description()) + ",\"inputSchema\":" + t.inputSchema() + "}"));
+                result = list.toString();
+            }
+            case "tools/call" -> {
+                ToolDef t = tools.get((String) r.params().get("name"));
+                if (t == null) return error(r.id(), -32602, "unknown tool " + r.params().get("name"));
+                @SuppressWarnings("unchecked") Map<String, Object> args = (Map<String, Object>) r.params().getOrDefault("arguments", Map.of());
+                String text; boolean isError = false;
+                try { text = t.impl().apply(args); } catch (RuntimeException e) { text = e.getMessage(); isError = true; }   // tool failures are results, not protocol errors
+                result = "{\"content\":[{\"type\":\"text\",\"text\":" + q(text) + "}],\"isError\":" + isError + "}";
+            }
+            default -> { return error(r.id(), -32601, "method not found " + r.method()); }
+        }
+        return "{\"jsonrpc\":\"2.0\",\"id\":" + r.id() + ",\"result\":" + result.strip() + "}";
+    }
+
+    static String error(Object id, int code, String msg) {
+        return "{\"jsonrpc\":\"2.0\",\"id\":" + id + ",\"error\":{\"code\":" + code + ",\"message\":" + q(msg) + "}}";
+    }
+
+    public static void main(String[] args) {
+        TinyMcpServer server = new TinyMcpServer();
+        Map<String, String> orders = Map.of("A-1001", "SHIPPED via BlueDart, tracking ZX9");
+        server.tools.put("get_order", new ToolDef("get_order", "Look up an order's status by id",
+            "{\"type\":\"object\",\"properties\":{\"order_id\":{\"type\":\"string\"}},\"required\":[\"order_id\"]}",
+            a -> {
+                String id = String.valueOf(a.get("order_id"));
+                if (!id.matches("A-\\d+")) throw new IllegalArgumentException("order_id must look like A-1234");
+                return orders.getOrDefault(id, "no such order");
+            }));
+
+        List<Request> session = List.of(
+            new Request(1, "initialize", Map.of("protocolVersion", "2025-06-18")),
+            new Request(null, "notifications/initialized", Map.of()),
+            new Request(2, "tools/list", Map.of()),
+            new Request(3, "tools/call", Map.of("name", "get_order", "arguments", Map.of("order_id", "A-1001"))),
+            new Request(4, "tools/call", Map.of("name", "get_order", "arguments", Map.of("order_id", "1001; rm -rf /"))),
+            new Request(5, "resources/read", Map.of()));
+        for (Request r : session) {
+            System.out.println("-> " + r.method() + (r.id() == null ? " (notification)" : " id=" + r.id()));
+            String resp = server.handle(r);
+            if (resp != null) System.out.println("<- " + resp);
+        }
+    }
+}
+```
+
+```text title="Output"
+-> initialize id=1
+<- {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-06-18","capabilities":{"tools":{"listChanged":false}},"serverInfo":{"name":"orders-mcp","version":"1.0.0"}}}
+-> notifications/initialized (notification)
+-> tools/list id=2
+<- {"jsonrpc":"2.0","id":2,"result":{"tools":[{"name":"get_order","description":"Look up an order's status by id","inputSchema":{"type":"object","properties":{"order_id":{"type":"string"}},"required":["order_id"]}}]}}
+-> tools/call id=3
+<- {"jsonrpc":"2.0","id":3,"result":{"content":[{"type":"text","text":"SHIPPED via BlueDart, tracking ZX9"}],"isError":false}}
+-> tools/call id=4
+<- {"jsonrpc":"2.0","id":4,"result":{"content":[{"type":"text","text":"order_id must look like A-1234"}],"isError":true}}
+-> resources/read id=5
+<- {"jsonrpc":"2.0","id":5,"error":{"code":-32601,"message":"method not found resources/read"}}
+```
+
+Note the two kinds of failure: a bad argument is a **tool result** with `isError: true` (the model reads it and can correct itself), while an unknown method is a **protocol error** for the client. For production use the official MCP Java SDK (`io.modelcontextprotocol.sdk`), which adds the stdio and streamable HTTP transports, OAuth for remote servers and the full schema; Spring AI builds its MCP server starter on it. Your tool functions and their validation stay the same.
 
 ## Memory
 

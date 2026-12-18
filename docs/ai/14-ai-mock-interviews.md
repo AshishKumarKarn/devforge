@@ -161,6 +161,93 @@ flowchart TD
 
 **Signals**: strong candidates build a cascade with cost per tier, different latency paths and per-category thresholds, and treat human labels as the evaluation backbone. Weak candidates call an LLM for every post.
 
+### Reference sketch: the moderation cascade
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant P as Post
+    participant R as Rules
+    participant C as Small classifier
+    participant L as LLM with policy
+    participant H as Human reviewer
+    P->>R: hash and URL lists
+    R-->>P: known bad content removed
+    P->>C: everything else
+    Note over C: confident allow or remove decides most traffic for a fraction of a cent
+    C-->>P: decided
+    C->>L: only the uncertain middle
+    L-->>P: decided with a policy citation
+    L->>H: still borderline
+    H-->>P: final decision
+    H->>C: labels feed retraining and the eval set
+```
+
+```java title="ModerationCascade.java"
+import java.util.*;
+
+/** Mock 2 as code: a cascade that sends each item to the cheapest stage that can decide it with enough confidence. */
+public class ModerationCascade {
+    enum Verdict { ALLOW, REMOVE, ESCALATE }
+    record Item(int id, double harmScore) {}            // harmScore stands in for the ground truth a classifier estimates
+    record Decision(Verdict verdict, String stage) {}
+
+    static final Random noise = new Random(11);
+
+    static Decision moderate(Item it) {
+        // Stage 1: exact rules (known bad hashes, banned URLs). Free, decides little.
+        if (it.harmScore() > 0.98) return new Decision(Verdict.REMOVE, "rules");
+        // Stage 2: small classifier. Cheap, decides only where it is confident.
+        double p = clamp(it.harmScore() + noise.nextGaussian() * 0.08);
+        if (p < 0.25) return new Decision(Verdict.ALLOW, "classifier");
+        if (p > 0.90) return new Decision(Verdict.REMOVE, "classifier");
+        // Stage 3: an LLM with the written policy, for the ambiguous middle.
+        double q = clamp(it.harmScore() + noise.nextGaussian() * 0.04);
+        if (q < 0.42) return new Decision(Verdict.ALLOW, "llm");
+        if (q > 0.58) return new Decision(Verdict.REMOVE, "llm");
+        // Stage 4: people, for what remains truly borderline. Their labels become training and eval data.
+        return new Decision(Verdict.ESCALATE, "human");
+    }
+
+    static double clamp(double v) { return Math.max(0, Math.min(1, v)); }
+
+    public static void main(String[] args) {
+        Random rnd = new Random(5);
+        Map<String, Integer> byStage = new LinkedHashMap<>();
+        for (String s : List.of("rules", "classifier", "llm", "human")) byStage.put(s, 0);
+        int wrong = 0, n = 100_000;
+        for (int i = 0; i < n; i++) {
+            double r = rnd.nextDouble();
+            double harm = r < 0.90 ? rnd.nextDouble() * 0.1 : r < 0.97 ? 0.2 + rnd.nextDouble() * 0.6 : 0.8 + rnd.nextDouble() * 0.2;
+            Decision d = moderate(new Item(i, harm));
+            byStage.merge(d.stage(), 1, Integer::sum);
+            boolean harmful = harm >= 0.5;
+            if (d.verdict() == Verdict.ALLOW && harmful || d.verdict() == Verdict.REMOVE && !harmful) wrong++;
+        }
+        Map<String, Double> unitCost = Map.of("rules", 0.0, "classifier", 0.00002, "llm", 0.002, "human", 0.15);
+        double total = 0, allLlm = n * unitCost.get("llm") + byStage.get("human") * unitCost.get("human");
+        for (var e : byStage.entrySet()) {
+            double c = e.getValue() * unitCost.get(e.getKey());
+            total += c;
+            System.out.printf("%-10s %6d items (%5.2f%%)  cost %7.2f%n", e.getKey(), e.getValue(), 100.0 * e.getValue() / n, c);
+        }
+        System.out.printf("cascade cost %.2f per 100k items versus %.2f for the LLM on every item (same human share)%n", total, allLlm);
+        System.out.printf("automated decisions on the wrong side of the policy line: %.2f%%%n", 100.0 * wrong / n);
+    }
+}
+```
+
+```text title="Output"
+rules         332 items ( 0.33%)  cost    0.00
+classifier  91148 items (91.15%)  cost    1.82
+llm          6596 items ( 6.60%)  cost   13.19
+human        1924 items ( 1.92%)  cost  288.60
+cascade cost 303.61 per 100k items versus 488.60 for the LLM on every item (same human share)
+automated decisions on the wrong side of the policy line: 0.01%
+```
+
+The numbers make the design argument: the classifier settles about 90% of items for almost nothing, and the LLM sees under 7%. Most of the remaining cost is **human review**. The best lever is therefore a better middle stage that escalates less, not a cheaper model. Thresholds are set from a labelled set per policy category and per language, and are revisited whenever the classifier is retrained.
+
 ## Mock 3: debugging a RAG quality drop (30 minutes, troubleshooting)
 
 **Prompt**: "Our internal RAG assistant's thumbs-down rate went from 8% to 19% over the last ten days. Nobody changed the code. Find out why."

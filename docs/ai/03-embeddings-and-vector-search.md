@@ -108,6 +108,93 @@ Real queries combine meaning with constraints: "documents similar to X **for ten
 - **Post-filtering** (search, then drop) may return too few results.
 - Good engines integrate filters into the traversal, or partition by the most common filter (per tenant indexes). For multi-tenant systems, the tenant filter is a **security** boundary, not just relevance.
 
+### Build it: post-filtering versus pre-filtering
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant App as Application
+    participant E as Embedding model
+    participant V as Vector store
+    App->>E: embed the question
+    E-->>App: query vector
+    App->>V: top 10 similar, tenant 42 only
+    alt filter applied after the search
+        V->>V: find the 100 nearest overall
+        V->>V: drop other tenants
+        V-->>App: 1 result, the other 99 belonged to someone else
+    else filter applied during or before the search
+        V->>V: search only tenant 42 vectors
+        V-->>App: 10 results
+    end
+    Note over App,V: per-tenant partitions or filter-aware traversal give the second path at full speed
+```
+
+```java title="FilteredSearch.java"
+import java.util.*;
+import java.util.stream.*;
+
+/** Why post-filtering fails for selective filters, and what pre-filtering costs. Brute force stands in for an ANN index. */
+public class FilteredSearch {
+    record Doc(int id, int tenant, float[] vec) {}
+    record Hit(Doc doc, double score) {}
+
+    static double cosine(float[] a, float[] b) {
+        double dot = 0, na = 0, nb = 0;
+        for (int i = 0; i < a.length; i++) { dot += a[i] * b[i]; na += a[i] * a[i]; nb += b[i] * b[i]; }
+        return dot / Math.sqrt(na * nb);
+    }
+
+    static List<Hit> topK(Stream<Doc> docs, float[] q, int k) {
+        return docs.map(d -> new Hit(d, cosine(d.vec(), q)))
+            .sorted(Comparator.comparingDouble(Hit::score).reversed()).limit(k).toList();
+    }
+
+    public static void main(String[] args) {
+        Random rnd = new Random(7);
+        int dims = 64;
+        List<Doc> corpus = new ArrayList<>();
+        for (int i = 0; i < 20_000; i++) {
+            int tenant = rnd.nextInt(100) == 0 ? 42 : 1 + rnd.nextInt(40);   // tenant 42 owns about 1% of documents
+            float[] v = new float[dims];
+            for (int d = 0; d < dims; d++) v[d] = (float) rnd.nextGaussian();
+            corpus.add(new Doc(i, tenant, v));
+        }
+        float[] query = new float[dims];
+        for (int d = 0; d < dims; d++) query[d] = (float) rnd.nextGaussian();
+        int k = 10;
+
+        // Post-filter: ask the index for the top 100 overall, then drop other tenants.
+        List<Hit> post = topK(corpus.stream(), query, 100).stream().filter(h -> h.doc().tenant() == 42).limit(k).toList();
+        // Pre-filter: restrict to the tenant first, then rank. Exact, and the tenant boundary is never crossed.
+        List<Hit> pre = topK(corpus.stream().filter(d -> d.tenant() == 42), query, k);
+        // Partitioned: one index per large tenant makes pre-filtering free.
+        Map<Integer, List<Doc>> byTenant = corpus.stream().collect(Collectors.groupingBy(Doc::tenant, TreeMap::new, Collectors.toList()));
+
+        System.out.println("tenant 42 documents: " + byTenant.get(42).size() + " of " + corpus.size());
+        System.out.println("post-filter (top 100, then filter): " + post.size() + " results, wanted " + k);
+        System.out.println("pre-filter: " + pre.size() + " results, best score " + String.format("%.3f", pre.get(0).score()));
+        Set<Integer> preIds = pre.stream().map(h -> h.doc().id()).collect(Collectors.toSet());
+        long overlap = post.stream().filter(h -> preIds.contains(h.doc().id())).count();
+        System.out.println("post-filter results that are in the true top " + k + ": " + overlap);
+        int needed = 0;   // how deep must post-filtering go to fill k results?
+        List<Hit> all = topK(corpus.stream(), query, corpus.size());
+        for (int found = 0; found < k; needed++) if (all.get(needed).doc().tenant() == 42) found++;
+        System.out.println("candidates needed to fill " + k + " by post-filtering: " + needed);
+    }
+}
+```
+
+```text title="Output"
+tenant 42 documents: 193 of 20000
+post-filter (top 100, then filter): 1 results, wanted 10
+pre-filter: 10 results, best score 0.352
+post-filter results that are in the true top 10: 1
+candidates needed to fill 10 by post-filtering: 837
+```
+
+With a tenant that owns 1% of the data, post-filtering a top-100 candidate list returns almost nothing; it would have to scan hundreds of candidates to fill ten slots. Pre-filtering is exact and, more importantly, can never hand another tenant's text to the next stage. In `pgvector` that is a `WHERE tenant_id = ?` on the same query (with iterative index scans enabled for selective filters); in dedicated stores it is a filter parameter or a namespace per tenant.
+
 ## Choosing a store
 
 | Option | Fits |

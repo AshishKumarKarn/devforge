@@ -118,6 +118,89 @@ What the numbers show:
 - **Chunked prefill** splits a long prompt's prefill into pieces mixed with decode steps, so one 100k-token prompt does not freeze every other user's token stream.
 - **Disaggregated prefill and decode** (DistServe, and production systems since) run the two phases on different GPU pools, because they have different bottlenecks and different latency targets (TTFT versus TPOT).
 
+### Build it: simulate static and continuous batching
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Q as Request queue
+    participant S as Scheduler
+    participant G as GPU
+    loop every decode step
+        S->>Q: free slots? admit waiting requests
+        Q-->>S: new sequences
+        Note over S: new arrivals get a prefill, possibly in chunks mixed into this step
+        S->>G: one forward pass for every running sequence
+        G-->>S: one new token per sequence
+        S->>S: sequences that emitted a stop token leave, their KV cache pages are freed
+    end
+    Note over Q,G: static batching runs step 4 until the longest sequence ends before step 1 can admit anyone
+```
+
+```java title="BatchingSim.java"
+import java.util.*;
+
+/** Static versus continuous batching on the same workload: one decode step produces one token for every running sequence. */
+public class BatchingSim {
+    record Req(int id, int arrivalStep, int outputTokens) {}
+
+    static void report(String name, Map<Integer, Integer> finish, List<Req> reqs, int steps, int slotSteps) {
+        double meanLatency = reqs.stream().mapToInt(r -> finish.get(r.id()) - r.arrivalStep()).average().orElse(0);
+        int tokens = reqs.stream().mapToInt(Req::outputTokens).sum();
+        System.out.printf("%-11s steps %4d, tokens per step %.2f, slot utilisation %3.0f%%, mean latency %5.1f steps%n",
+            name, steps, tokens / (double) steps, 100.0 * tokens / slotSteps, meanLatency);
+    }
+
+    public static void main(String[] args) {
+        Random rnd = new Random(3);
+        List<Req> reqs = new ArrayList<>();
+        for (int i = 0; i < 64; i++)   // mostly short answers, a few long ones: the realistic mix
+            reqs.add(new Req(i, i * 2, rnd.nextInt(10) == 0 ? 400 + rnd.nextInt(200) : 20 + rnd.nextInt(60)));
+        int slots = 8;
+
+        // Static: take up to 8 waiting requests, run until the LONGEST finishes, only then admit more.
+        Map<Integer, Integer> finishS = new HashMap<>();
+        Deque<Req> queue = new ArrayDeque<>(reqs);
+        int step = 0;
+        while (!queue.isEmpty()) {
+            if (queue.peek().arrivalStep() > step) { step = queue.peek().arrivalStep(); continue; }
+            List<Req> batch = new ArrayList<>();
+            while (!queue.isEmpty() && batch.size() < slots && queue.peek().arrivalStep() <= step) batch.add(queue.poll());
+            int longest = batch.stream().mapToInt(Req::outputTokens).max().orElse(0);
+            for (Req r : batch) finishS.put(r.id(), step + r.outputTokens());
+            step += longest;
+        }
+        report("static", finishS, reqs, step, step * slots);
+
+        // Continuous: every step, finished sequences leave and waiting ones take their slot immediately.
+        Map<Integer, Integer> finishC = new HashMap<>();
+        Map<Integer, Integer> running = new LinkedHashMap<>();   // id -> tokens left
+        queue = new ArrayDeque<>(reqs);
+        step = 0;
+        while (!queue.isEmpty() || !running.isEmpty()) {
+            while (running.size() < slots && !queue.isEmpty() && queue.peek().arrivalStep() <= step) {
+                Req r = queue.poll(); running.put(r.id(), r.outputTokens());
+            }
+            step++;
+            Iterator<Map.Entry<Integer, Integer>> it = running.entrySet().iterator();
+            while (it.hasNext()) {
+                var e = it.next();
+                e.setValue(e.getValue() - 1);
+                if (e.getValue() == 0) { finishC.put(e.getKey(), step); it.remove(); }
+            }
+        }
+        report("continuous", finishC, reqs, step, step * slots);
+    }
+}
+```
+
+```text title="Output"
+static      steps 2884, tokens per step 2.25, slot utilisation  28%, mean latency 1499.3 steps
+continuous  steps  945, tokens per step 6.86, slot utilisation  86%, mean latency 335.8 steps
+```
+
+The workload is ordinary: most answers are short, one in ten is long. Under static batching each long answer holds seven slots hostage, so utilisation collapses and short requests queue behind it. Continuous batching refills a slot the step after it frees. Same GPU, same requests, roughly three times the throughput and a fraction of the latency. That is the main reason self-hosting with a modern engine (vLLM, SGLang, TensorRT-LLM) beats a naive serving loop.
+
 ## Memory management and caching
 
 - **PagedAttention** (vLLM) stores the KV cache in fixed-size blocks, like virtual memory pages, instead of one contiguous buffer per sequence sized for the maximum length. Waste falls from large fractions to a few percent, so far more sequences fit.

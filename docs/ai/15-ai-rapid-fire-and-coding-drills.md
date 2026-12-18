@@ -78,7 +78,7 @@ Cover the answers, answer aloud in under a minute each, then compare. Mark each 
 
 ## Round 2: coding drills
 
-AI engineering coding rounds rarely ask you to train models; they ask you to build the plumbing around them. Two common tasks, with solutions you can run.
+AI engineering coding rounds rarely ask you to train models; they ask you to build the plumbing around them. Four common tasks, with solutions you can run.
 
 ### Drill 1: top-k vector search with a metadata filter
 
@@ -235,6 +235,186 @@ Gift cards and vouchers cannot be refunded.
 ```
 
 Every chunk carries its heading; the numbered steps stay together even though they exceed the limit on their own; and the overlap repeats the previous block (the damaged-items rule) when it fits, so context is not lost at the boundary. Overlap is skipped when repeating a block would break the size limit. Follow-ups: "How would you handle tables?" (keep a table as one block, or convert rows to sentences that repeat the column headers); "How do you choose the size?" (evaluate retrieval recall on real questions for several sizes; there is no universal best).
+
+### Drill 3: parse a streamed response
+
+**Task** (25 minutes): "The model API streams Server-Sent Events. Rebuild the text and any tool call arguments. Network reads can split an event anywhere."
+
+```mermaid
+sequenceDiagram
+    participant API as Model API
+    participant P as Your parser
+    participant UI as Browser
+    API-->>P: message start
+    API-->>P: content block start, index 0, text
+    API-->>P: text delta, Checking order
+    P-->>UI: render text as it arrives
+    API-->>P: content block start, index 1, tool use get_order
+    API-->>P: input json delta, partial arguments
+    Note over P: buffer tool arguments, they are not valid JSON until the block stops
+    API-->>P: message delta, stop reason tool use
+    API-->>P: message stop
+    P->>P: parse complete arguments, validate, then run the tool
+```
+
+Talk through: buffer bytes until a blank line ends an event; route deltas by block **index**; text can be shown immediately, but tool arguments are only parseable once the block is complete. In production use the SDK's streaming helpers and a JSON library; the event names below are the Anthropic Messages API stream events.
+
+```java title="SseStreamParser.java"
+import java.util.*;
+import java.util.regex.*;
+
+/** Drill: rebuild text and tool calls from a streamed model response whose bytes arrive in arbitrary network chunks. */
+public class SseStreamParser {
+    private final StringBuilder buffer = new StringBuilder();
+    private final Map<Integer, StringBuilder> blocks = new TreeMap<>();
+    private final Map<Integer, String> blockKind = new TreeMap<>();
+    private String stopReason = "(none)";
+    private static final Pattern FIELD = Pattern.compile("\"(type|text|partial_json|stop_reason|name)\":\"((?:[^\"\\\\]|\\\\.)*)\"");
+    private static final Pattern INDEX = Pattern.compile("\"index\":(\\d+)");
+
+    /** Network chunks can split a line, or an event, anywhere. Only complete events (ending in a blank line) are parsed. */
+    void feed(String chunk) {
+        buffer.append(chunk);
+        int end;
+        while ((end = buffer.indexOf("\n\n")) >= 0) {
+            String event = buffer.substring(0, end);
+            buffer.delete(0, end + 2);
+            for (String line : event.split("\n")) if (line.startsWith("data: ")) onData(line.substring(6));
+        }
+    }
+
+    private void onData(String json) {
+        Map<String, String> f = new LinkedHashMap<>();
+        Matcher m = FIELD.matcher(json);
+        while (m.find()) f.putIfAbsent(m.group(1) + (f.containsKey(m.group(1)) ? "2" : ""), unescape(m.group(2)));
+        Matcher im = INDEX.matcher(json);
+        int index = im.find() ? Integer.parseInt(im.group(1)) : -1;
+        switch (f.getOrDefault("type", "")) {
+            case "content_block_start" -> {
+                blocks.put(index, new StringBuilder());
+                blockKind.put(index, "tool_use".equals(f.get("type2")) ? "tool " + f.get("name") : "text");
+            }
+            case "content_block_delta" -> blocks.get(index).append(f.containsKey("text") ? f.get("text") : f.getOrDefault("partial_json", ""));
+            case "message_delta" -> stopReason = f.getOrDefault("stop_reason", stopReason);
+            default -> { }   // message_start, content_block_stop, ping, message_stop
+        }
+    }
+
+    private static String unescape(String s) { return s.replace("\\\"", "\"").replace("\\n", "\n").replace("\\\\", "\\"); }
+
+    public static void main(String[] args) {
+        String wire = """
+            event: message_start
+            data: {"type":"message_start","message":{"id":"msg_1","role":"assistant"}}
+
+            event: content_block_start
+            data: {"type":"content_block_start","index":0,"content_block":{"type":"text","text":""}}
+
+            event: content_block_delta
+            data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"Checking order "}}
+
+            event: content_block_delta
+            data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"A-1001 now."}}
+
+            event: content_block_stop
+            data: {"type":"content_block_stop","index":0}
+
+            event: content_block_start
+            data: {"type":"content_block_start","index":1,"content_block":{"type":"tool_use","id":"toolu_1","name":"get_order","input":{}}}
+
+            event: content_block_delta
+            data: {"type":"content_block_delta","index":1,"delta":{"type":"input_json_delta","partial_json":"{\\"order_id\\": "}}
+
+            event: content_block_delta
+            data: {"type":"content_block_delta","index":1,"delta":{"type":"input_json_delta","partial_json":"\\"A-1001\\"}"}}
+
+            event: message_delta
+            data: {"type":"message_delta","delta":{"stop_reason":"tool_use"}}
+
+            event: message_stop
+            data: {"type":"message_stop"}
+
+            """;
+        SseStreamParser p = new SseStreamParser();
+        Random rnd = new Random(1);
+        int chunks = 0;
+        for (int i = 0; i < wire.length(); ) {          // deliver in random 1 to 40 character pieces, like a real socket
+            int n = 1 + rnd.nextInt(40);
+            p.feed(wire.substring(i, Math.min(wire.length(), i + n)));
+            i += n; chunks++;
+        }
+        System.out.println("network chunks: " + chunks);
+        p.blocks.forEach((i, b) -> System.out.println("block " + i + " [" + p.blockKind.get(i) + "]: " + b));
+        System.out.println("stop reason: " + p.stopReason);
+    }
+}
+```
+
+```text title="Output"
+network chunks: 48
+block 0 [text]: Checking order A-1001 now.
+block 1 [tool get_order]: {"order_id": "A-1001"}
+stop reason: tool_use
+```
+
+### Drill 4: retries with backoff and jitter
+
+**Task** (15 minutes): "Wrap a model call so overload and rate-limit errors are retried safely."
+
+Talk through: retry only retryable statuses (a 400 will fail the same way forever); exponential growth with a cap; **full jitter** so thousands of clients that failed together do not retry together; honour `retry-after`; a total attempt limit. Official SDKs already retry a couple of times by default, so do not stack another loop on top without accounting for it.
+
+```java title="RetryWithBackoff.java"
+import java.util.*;
+import java.util.function.IntFunction;
+
+/** Drill: retry a model call on 429 and 5xx with capped exponential backoff, full jitter, and the server's retry-after. */
+public class RetryWithBackoff {
+    record Response(int status, OptionalLong retryAfterMs, String body) {}
+
+    static final Set<Integer> RETRYABLE = Set.of(408, 429, 500, 502, 503, 529);
+
+    static Response call(IntFunction<Response> attemptFn, int maxAttempts, long baseMs, long capMs, Random rnd, List<String> log) {
+        for (int attempt = 1; ; attempt++) {
+            Response r = attemptFn.apply(attempt);
+            if (r.status() < 400) return r;
+            if (!RETRYABLE.contains(r.status()) || attempt == maxAttempts) {
+                log.add("attempt " + attempt + ": " + r.status() + ", giving up");
+                return r;                               // 400 (bad request) or 401 will not get better by waiting
+            }
+            long backoff = (long) (rnd.nextDouble() * Math.min(capMs, baseMs << (attempt - 1)));   // full jitter spreads synchronised clients
+            long wait = Math.max(backoff, r.retryAfterMs().orElse(0));                            // never retry earlier than the server asked
+            log.add("attempt " + attempt + ": " + r.status() + ", waiting " + wait + " ms");
+        }
+    }
+
+    public static void main(String[] args) {
+        Random rnd = new Random(9);
+        List<String> log = new ArrayList<>();
+        Response ok = call(a -> switch (a) {
+            case 1 -> new Response(529, OptionalLong.empty(), "overloaded");
+            case 2 -> new Response(429, OptionalLong.of(2_000), "rate limited");
+            case 3 -> new Response(503, OptionalLong.empty(), "unavailable");
+            default -> new Response(200, OptionalLong.empty(), "answer");
+        }, 5, 500, 8_000, rnd, log);
+        log.forEach(System.out::println);
+        System.out.println("result: " + ok.status() + " " + ok.body());
+
+        log.clear();
+        Response bad = call(a -> new Response(400, OptionalLong.empty(), "max_tokens too large"), 5, 500, 8_000, rnd, log);
+        log.forEach(System.out::println);
+        System.out.println("result: " + bad.status() + " " + bad.body());
+    }
+}
+```
+
+```text title="Output"
+attempt 1: 529, waiting 365 ms
+attempt 2: 429, waiting 2000 ms
+attempt 3: 503, waiting 1540 ms
+result: 200 answer
+attempt 1: 400, giving up
+result: 400 max_tokens too large
+```
 
 ## Practise with an AI interviewer
 

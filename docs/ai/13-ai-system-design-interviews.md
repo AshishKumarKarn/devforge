@@ -38,6 +38,56 @@ Say early: "I'll start with the simplest design that could work, a single call w
 
 Example: 20,000 employees, 5 questions each per working day = 100,000 requests/day: about 3.5 per second averaged over an 8-hour working day, about 7 per second at a 2x peak. Each request: 3,000 input tokens (instructions and 5 chunks), 300 output tokens, about 8 seconds including streaming. Peak concurrency ≈ 7 × 8 = about 56 sequences. Monthly tokens ≈ 22 working days × 100,000 = 2.2 million requests × 3,300 = about 7.3 billion tokens; multiply by your provider's prices, and note that output tokens usually cost several times more per token.
 
+### Build it: the estimate as a script
+
+Interviewers care less about the exact figures than about a method you can rerun when an assumption changes. The example above, as code:
+
+```java title="CapacityPlan.java"
+/** The estimating table as code: load, concurrency, tokens, cost with and without prompt caching, and self-hosted KV memory. */
+public class CapacityPlan {
+    public static void main(String[] args) {
+        int users = 20_000, questionsPerDay = 5, workingDays = 22;
+        double workingHours = 8, peakFactor = 2;
+        int inputTokens = 3_000, outputTokens = 300, cachedPrefix = 1_500;   // instructions and tool definitions repeat on every call
+        double secondsPerRequest = 8;
+        double inPrice = 2.0, outPrice = 10.0, cacheReadPrice = 0.2;         // per million tokens, illustrative: use your provider's prices
+
+        long perDay = (long) users * questionsPerDay;
+        double avgRps = perDay / (workingHours * 3600);
+        double peakRps = avgRps * peakFactor;
+        double concurrency = peakRps * secondsPerRequest;                     // Little's law: L = lambda x W
+        long perMonth = perDay * workingDays;
+        double monthlyTokens = perMonth * (double) (inputTokens + outputTokens);
+
+        double costPlain = perMonth * (inputTokens * inPrice + outputTokens * outPrice) / 1e6;
+        double costCached = perMonth * ((inputTokens - cachedPrefix) * inPrice + cachedPrefix * cacheReadPrice + outputTokens * outPrice) / 1e6;
+
+        System.out.printf("requests/day %,d, average %.1f/s, peak %.1f/s, peak concurrency %.0f%n", perDay, avgRps, peakRps, concurrency);
+        System.out.printf("requests/month %,d, tokens/month %.1f billion%n", perMonth, monthlyTokens / 1e9);
+        System.out.printf("monthly cost %,.0f; with the %,d-token prefix cached %,.0f (%.0f%% less)%n",
+            costPlain, cachedPrefix, costCached, 100 * (1 - costCached / costPlain));
+        System.out.printf("output tokens are %.0f%% of tokens but %.0f%% of the uncached bill%n",
+            100.0 * outputTokens / (inputTokens + outputTokens), 100 * (outputTokens * outPrice) / (inputTokens * inPrice + outputTokens * outPrice));
+
+        // Self-hosting check: KV cache for the peak concurrency, on a 70B-class model with grouped-query attention.
+        int layers = 80, kvHeads = 8, headDim = 128, bytesPerValue = 2;
+        long kvPerToken = 2L * layers * kvHeads * headDim * bytesPerValue;    // keys and values
+        double kvGb = concurrency * (inputTokens + outputTokens) * kvPerToken / 1e9;
+        System.out.printf("KV cache: %,d bytes per token, %.0f GB at peak, plus about 140 GB of fp16 weights%n", kvPerToken, kvGb);
+    }
+}
+```
+
+```text title="Output"
+requests/day 100,000, average 3.5/s, peak 6.9/s, peak concurrency 56
+requests/month 2,200,000, tokens/month 7.3 billion
+monthly cost 19,800; with the 1,500-token prefix cached 13,860 (30% less)
+output tokens are 9% of tokens but 33% of the uncached bill
+KV cache: 327,680 bytes per token, 60 GB at peak, plus about 140 GB of fp16 weights
+```
+
+Three things to say aloud: concurrency comes from Little's law, not from user counts; **output tokens are a small share of volume but a large share of cost**; and caching the repeated prefix is the cheapest saving available, before any model change. The KV line is the self-hosting sanity check: at this load, the cache alone needs most of one large GPU on top of the weights.
+
 ## Design 1: enterprise knowledge assistant
 
 "Employees ask questions over Confluence, Google Drive and Jira, with answers that cite sources and respect permissions."

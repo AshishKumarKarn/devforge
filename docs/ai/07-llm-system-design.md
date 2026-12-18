@@ -95,6 +95,156 @@ flowchart LR
 - **Observability**: log prompt and model versions, token counts, cost, TTFT, total latency, tool calls and user feedback, with privacy controls on stored prompts.
 - **Asynchronous work**: long tasks (reports, batch summarisation) go through a queue and batch APIs, which are cheaper and not latency-bound.
 
+### Build it: the gateway's request path
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant S as Service
+    participant G as Gateway
+    participant C as Cache
+    participant A as Primary model
+    participant F as Fallback model
+    S->>G: team, task, prompt
+    G->>G: team budget left?
+    G->>C: exact key, then semantic match if not personalised
+    alt cache hit
+        C-->>G: stored reply
+    else miss
+        G->>A: prompt, if its circuit breaker is closed
+        alt overloaded or timed out
+            A-->>G: error, breaker counts the failure
+            G->>F: same prompt
+            F-->>G: reply
+        else success
+            A-->>G: reply
+        end
+        G->>C: store, semantic entry only for shared answers
+    end
+    G->>G: record tokens, cost, model, latency per team
+    G-->>S: reply
+```
+
+- Step 3's **semantic cache** is skipped for personalised prompts: two users asking "explain my refund delay" must never share an answer.
+- Steps 5 to 7: retries and fallbacks belong here, once, rather than in every calling service. The breaker stops hammering a provider that is already overloaded.
+- Step 12 makes cost attributable, which is what makes budgets enforceable.
+
+```java title="LlmGateway.java"
+import java.util.*;
+
+/** An LLM gateway's request path: budget check, exact and semantic cache, routing, fallback with a circuit breaker, cost log. */
+public class LlmGateway {
+    record Request(String team, String task, String prompt, boolean personalised) {}
+    record Reply(String text, String model, int inTokens, int outTokens, String via) {}
+    interface Provider { String name(); double inPrice(); double outPrice(); Reply call(String prompt); }
+
+    static final class FakeProvider implements Provider {
+        final String name; final double in, out; int failuresLeft;
+        FakeProvider(String name, double in, double out, int failuresLeft) { this.name = name; this.in = in; this.out = out; this.failuresLeft = failuresLeft; }
+        public String name() { return name; }
+        public double inPrice() { return in; }
+        public double outPrice() { return out; }
+        public Reply call(String prompt) {
+            if (failuresLeft-- > 0) throw new IllegalStateException(name + " 529 overloaded");
+            return new Reply("[" + name + "] answer to: " + prompt, name, prompt.length() / 4 + 200, 150, "provider");
+        }
+    }
+
+    static final class Breaker {               // open after 3 consecutive failures, skip the provider for 5 requests
+        int consecutiveFailures = 0, skipRemaining = 0;
+        boolean allow() { if (skipRemaining > 0) { skipRemaining--; return false; } return true; }
+        void success() { consecutiveFailures = 0; }
+        void failure() { if (++consecutiveFailures >= 3) { skipRemaining = 5; consecutiveFailures = 0; } }
+    }
+
+    final Map<String, List<Provider>> routes = new LinkedHashMap<>();   // task -> preferred provider, then fallbacks
+    final Map<String, Breaker> breakers = new HashMap<>();
+    final Map<String, Reply> exactCache = new HashMap<>();
+    final List<Map.Entry<double[], Reply>> semanticCache = new ArrayList<>();
+    final Map<String, Double> spent = new TreeMap<>(), budget = new TreeMap<>();
+
+    static double[] embed(String s) {           // stand-in embedding: hashed bag of words, unit length
+        double[] v = new double[128];
+        for (String w : s.toLowerCase().split("[^a-z0-9]+")) if (w.length() > 2) v[Math.floorMod(w.hashCode(), 128)]++;
+        double n = Math.sqrt(Arrays.stream(v).map(x -> x * x).sum());
+        for (int i = 0; i < v.length; i++) v[i] /= n == 0 ? 1 : n;
+        return v;
+    }
+    static double cos(double[] a, double[] b) { double s = 0; for (int i = 0; i < a.length; i++) s += a[i] * b[i]; return s; }
+
+    Reply handle(Request r) {
+        if (spent.getOrDefault(r.team(), 0.0) >= budget.getOrDefault(r.team(), 0.0))
+            return new Reply("budget exhausted for " + r.team(), "-", 0, 0, "rejected");
+        String key = r.task() + "|" + r.prompt();
+        if (exactCache.containsKey(key)) return withVia(exactCache.get(key), "exact cache");
+        double[] q = embed(r.prompt());
+        if (!r.personalised())                  // never serve one user's personalised answer to another
+            for (var e : semanticCache) if (cos(q, e.getKey()) > 0.85) return withVia(e.getValue(), "semantic cache");
+
+        for (Provider p : routes.get(r.task())) {
+            Breaker b = breakers.computeIfAbsent(p.name(), n -> new Breaker());
+            if (!b.allow()) continue;
+            try {
+                Reply reply = p.call(r.prompt());
+                b.success();
+                double cost = (reply.inTokens() * p.inPrice() + reply.outTokens() * p.outPrice()) / 1e6;
+                spent.merge(r.team(), cost, Double::sum);
+                exactCache.put(key, reply);
+                if (!r.personalised()) semanticCache.add(Map.entry(q, reply));
+                return reply;
+            } catch (IllegalStateException e) {
+                b.failure();                    // fall through to the next provider in the route
+            }
+        }
+        return new Reply("all providers unavailable, try later", "-", 0, 0, "failed");
+    }
+
+    static Reply withVia(Reply r, String via) { return new Reply(r.text(), r.model(), r.inTokens(), r.outTokens(), via); }
+
+    public static void main(String[] args) {
+        LlmGateway gw = new LlmGateway();
+        Provider small = new FakeProvider("small-model", 0.10, 0.50, 0);
+        Provider large = new FakeProvider("large-model", 4.00, 20.00, 3);          // overloaded for its first 3 calls
+        Provider backup = new FakeProvider("backup-region", 4.00, 20.00, 0);
+        gw.routes.put("classify", List.of(small, large));
+        gw.routes.put("reason", List.of(large, backup));
+        gw.budget.put("support", 0.02);
+        gw.budget.put("growth", 0.000_01);
+
+        List<Request> traffic = List.of(
+            new Request("support", "classify", "Is this ticket about billing or delivery?", false),
+            new Request("support", "classify", "Is this ticket about billing or delivery?", false),
+            new Request("support", "classify", "Is this ticket about delivery or billing", false),
+            new Request("support", "reason", "Draft a reply explaining the refund delay for order A-1", true),
+            new Request("support", "reason", "Draft a reply explaining the refund delay for order A-2", true),
+            new Request("support", "reason", "Summarise this week's escalations", false),
+            new Request("growth", "classify", "Tag this review", false),
+            new Request("growth", "classify", "Tag this other review", false));
+        for (Request r : traffic) {
+            Reply out = gw.handle(r);
+            System.out.printf("%-8s %-8s %-15s %-14s %s%n", r.team(), r.task(), out.via(), out.model(),
+                out.text().length() > 48 ? out.text().substring(0, 48) + "..." : out.text());
+        }
+        gw.spent.forEach((team, cost) -> System.out.printf("spent %-8s %.5f of %.5f%n", team, cost, gw.budget.get(team)));
+    }
+}
+```
+
+```text title="Output"
+support  classify provider        small-model    [small-model] answer to: Is this ticket about bi...
+support  classify exact cache     small-model    [small-model] answer to: Is this ticket about bi...
+support  classify semantic cache  small-model    [small-model] answer to: Is this ticket about bi...
+support  reason   provider        backup-region  [backup-region] answer to: Draft a reply explain...
+support  reason   provider        backup-region  [backup-region] answer to: Draft a reply explain...
+support  reason   provider        backup-region  [backup-region] answer to: Summarise this week's...
+growth   classify provider        small-model    [small-model] answer to: Tag this review
+growth   classify rejected        -              budget exhausted for growth
+spent growth   0.00010 of 0.00001
+spent support  0.01163 of 0.02000
+```
+
+Two details to notice. The third classify request is worded differently but still hits the semantic cache. The `growth` team overspent once, because the budget check happens before the cost is known: production gateways **reserve** an estimated cost (input tokens plus `max_tokens`) before the call and settle afterwards.
+
 ## Interview questions
 
 ??? question "Your chatbot's responses take 12 seconds. How do you make it feel faster?"

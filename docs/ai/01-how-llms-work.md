@@ -31,6 +31,81 @@ Why engineers care:
 - **Character-level tasks are hard** (counting letters, reversing strings), because the model never sees letters directly.
 - Numbers split into arbitrary chunks, one reason arithmetic is unreliable without tools.
 
+### Build it: a tiny BPE tokenizer
+
+Training a BPE vocabulary is a loop: count adjacent symbol pairs, merge the most frequent, repeat. Encoding replays the learned merges in order.
+
+```java title="BpeTokenizer.java"
+import java.util.*;
+
+/** Byte-pair encoding in miniature: learn merges from a corpus, then tokenize new text with them. */
+public class BpeTokenizer {
+    record Pair(String a, String b) { String merged() { return a + b; } }
+
+    final List<Pair> merges = new ArrayList<>();
+
+    /** Training: start from single characters, repeatedly merge the most frequent adjacent pair. */
+    void train(String corpus, int numMerges) {
+        Map<List<String>, Integer> words = new LinkedHashMap<>();
+        for (String w : corpus.split("\\s+")) words.merge(chars("_" + w), 1, Integer::sum);   // '_' marks a word start, like the space in real tokenizers
+        for (int step = 0; step < numMerges; step++) {
+            Map<Pair, Integer> counts = new LinkedHashMap<>();
+            words.forEach((symbols, freq) -> {
+                for (int i = 0; i + 1 < symbols.size(); i++) counts.merge(new Pair(symbols.get(i), symbols.get(i + 1)), freq, Integer::sum);
+            });
+            Pair best = counts.entrySet().stream()
+                .max(Map.Entry.<Pair, Integer>comparingByValue().thenComparing(e -> e.getKey().merged(), Comparator.reverseOrder()))
+                .orElseThrow().getKey();
+            merges.add(best);
+            Map<List<String>, Integer> next = new LinkedHashMap<>();
+            words.forEach((symbols, freq) -> next.merge(apply(symbols, best), freq, Integer::sum));
+            words = next;
+        }
+    }
+
+    static List<String> chars(String w) { List<String> l = new ArrayList<>(); for (char c : w.toCharArray()) l.add(String.valueOf(c)); return l; }
+
+    static List<String> apply(List<String> symbols, Pair p) {
+        List<String> out = new ArrayList<>();
+        for (int i = 0; i < symbols.size(); i++) {
+            if (i + 1 < symbols.size() && symbols.get(i).equals(p.a()) && symbols.get(i + 1).equals(p.b())) { out.add(p.merged()); i++; }
+            else out.add(symbols.get(i));
+        }
+        return out;
+    }
+
+    /** Encoding: replay the merges in the order they were learned. */
+    List<String> encode(String text) {
+        List<String> tokens = new ArrayList<>();
+        for (String w : text.split("\\s+")) {
+            List<String> symbols = chars("_" + w);
+            for (Pair p : merges) symbols = apply(symbols, p);
+            tokens.addAll(symbols);
+        }
+        return tokens;
+    }
+
+    public static void main(String[] args) {
+        String corpus = "low lower lowest low low newer newest new new wider widest wide slow slower slowest";
+        BpeTokenizer bpe = new BpeTokenizer();
+        bpe.train(corpus, 12);
+        System.out.println("first merges: " + bpe.merges.subList(0, 6).stream().map(Pair::merged).toList());
+        for (String text : List.of("lowest", "slowest newer", "widen", "blowfish"))
+            System.out.println(text + " -> " + bpe.encode(text) + " (" + bpe.encode(text).size() + " tokens)");
+    }
+}
+```
+
+```text title="Output"
+first merges: [lo, low, _low, _n, _ne, _new]
+lowest -> [_low, est] (2 tokens)
+slowest newer -> [_slow, est, _new, er] (4 tokens)
+widen -> [_w, i, d, e, n] (5 tokens)
+blowfish -> [_, b, low, f, i, s, h] (7 tokens)
+```
+
+Words like the training data compress to a few tokens; an unseen word ("blowfish") falls back to near-character pieces. Real tokenizers work on bytes rather than characters and learn 50,000 to 200,000 merges, but the consequence is the same: text unlike the training corpus (code, rare languages, long numbers) costs more tokens and more money.
+
 ## From tokens to predictions: the transformer
 
 ```mermaid
@@ -128,6 +203,33 @@ top-p 0.95 at T=1.0 keeps: [Paris, the, a]
 ```
 
 Use low temperature for extraction, classification and code; moderate temperature for writing and brainstorming. Even at temperature 0, outputs may vary slightly between runs because of batching and floating-point non-determinism on GPUs, so do not rely on exact repeatability.
+
+## One request, end to end
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as Client
+    participant API as Model API
+    participant TK as Tokenizer
+    participant G as GPU model
+    C->>API: system prompt and messages
+    API->>TK: encode text
+    TK-->>API: token ids, counted against the context window and the bill
+    API->>G: prefill, all prompt tokens in parallel
+    Note over G: builds the key and value cache, time to first token is spent here
+    loop until a stop token or max tokens
+        G->>G: one forward pass, probabilities for the next token
+        G->>G: sample one token with temperature and top-p
+        G-->>API: token id
+        API-->>C: streamed text fragment
+    end
+    API-->>C: stop reason and usage, input and output token counts
+```
+
+- Steps 2 and 3 are where **price and limits** are decided: both are counted in tokens, not characters.
+- Step 4 (prefill) is parallel and compute-bound; the loop (steps 6 to 9) produces **one token per forward pass** and is memory-bound. That is why output tokens cost more and why long answers take longer than long prompts. [Inference internals](10-llm-inference-internals.md) goes deeper.
+- Step 10: always read the stop reason. `max_tokens` means the answer was cut off, not finished.
 
 ## Context window
 

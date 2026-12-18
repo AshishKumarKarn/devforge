@@ -148,6 +148,129 @@ Long-running agents fail midway: timeouts, rate limits, crashes, deployments. Pr
 - **Human approval** before irreversible or high-impact actions (payments, emails to customers, deletes, production changes), with the proposed action shown clearly.
 - **Escalation** to a human when confidence is low or the agent loops.
 
+### Build it: a run that survives crashes and waits for people
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant W as Worker
+    participant DB as Run store
+    participant M as Model and tools
+    participant H as Reviewer
+    participant P as Payments API
+    W->>DB: load run state, next step 0
+    loop each step
+        W->>M: execute step
+        M-->>W: result
+        W->>DB: save result and next step
+    end
+    Note over W: the worker is killed mid-run
+    W->>DB: new worker loads run, resumes at the saved step
+    W->>DB: refund needs approval, park the run
+    Note over W,H: nothing is held in memory while a person decides, it may take hours
+    H->>DB: approve
+    DB-->>W: resume event
+    W->>P: refund with idempotency key run and step
+    P-->>W: done, or already done for a repeated key
+    W->>DB: status done
+```
+
+- Step 5 writes the checkpoint **after** storing the result, so a crash repeats at most one step.
+- Step 8 parks the run as data; an agent waiting on a person must not hold a thread, a connection or a GPU slot.
+- Step 12: a step that may repeat must be safe to repeat. The idempotency key (run id plus step name) turns a retried payment into a no-op at the payment provider.
+
+```java title="DurableAgent.java"
+import java.util.*;
+
+/** A checkpointed agent run: survives a crash, never repeats a side effect, and pauses for human approval. */
+public class DurableAgent {
+    enum Status { RUNNING, WAITING_APPROVAL, DONE }
+    record Step(String name, boolean sideEffect, boolean needsApproval) {}
+
+    /** Stands in for a database table: run id -> state. In production, a row per run plus a row per completed step. */
+    static final Map<String, Map<String, String>> store = new LinkedHashMap<>();
+    /** The external system remembers idempotency keys, so a retried call is a no-op. */
+    static final Set<String> paymentsProcessed = new LinkedHashSet<>();
+    static int crashAtStep = 2;
+
+    static final List<Step> PLAN = List.of(
+        new Step("load_order", false, false),
+        new Step("check_policy", false, false),
+        new Step("draft_reply", false, false),
+        new Step("issue_refund", true, true),
+        new Step("send_reply", true, false));
+
+    static Status run(String runId) {
+        Map<String, String> state = store.computeIfAbsent(runId, k -> new LinkedHashMap<>(Map.of("next", "0")));
+        int next = Integer.parseInt(state.get("next"));
+        while (next < PLAN.size()) {
+            Step s = PLAN.get(next);
+            if (s.needsApproval() && !"approved".equals(state.get("approval:" + s.name()))) {
+                state.put("status", Status.WAITING_APPROVAL.name());
+                System.out.println("  pause: " + s.name() + " needs approval, run parked (no thread, no memory held)");
+                return Status.WAITING_APPROVAL;
+            }
+            if (next == crashAtStep) { crashAtStep = -1; throw new IllegalStateException("pod killed during " + s.name()); }
+            String result = execute(runId, s);
+            state.put("result:" + s.name(), result);
+            state.put("next", String.valueOf(next + 1));          // checkpoint AFTER the step's result is stored
+            System.out.println("  done: " + s.name() + " -> " + result);
+            next++;
+        }
+        state.put("status", Status.DONE.name());
+        return Status.DONE;
+    }
+
+    static String execute(String runId, Step s) {
+        if (!s.sideEffect()) return "ok";
+        String key = runId + ":" + s.name();                      // same run and step -> same key on every retry
+        boolean fresh = paymentsProcessed.add(key);
+        return fresh ? "executed (key " + key + ")" : "skipped duplicate (key " + key + ")";
+    }
+
+    public static void main(String[] args) {
+        String run = "run-77";
+        System.out.println("attempt 1");
+        try { run(run); } catch (IllegalStateException e) { System.out.println("  crash: " + e.getMessage()); }
+
+        System.out.println("attempt 2 (worker restarted, resumes from checkpoint " + store.get(run).get("next") + ")");
+        System.out.println("  status " + run(run));
+
+        System.out.println("reviewer approves issue_refund");
+        store.get(run).put("approval:issue_refund", "approved");
+        System.out.println("attempt 3");
+        System.out.println("  status " + run(run));
+
+        System.out.println("a duplicate delivery of the resume event runs the same step again:");
+        store.get(run).put("next", "3");
+        run(run);
+        System.out.println("side effects recorded: " + paymentsProcessed);
+    }
+}
+```
+
+```text title="Output"
+attempt 1
+  done: load_order -> ok
+  done: check_policy -> ok
+  crash: pod killed during draft_reply
+attempt 2 (worker restarted, resumes from checkpoint 2)
+  done: draft_reply -> ok
+  pause: issue_refund needs approval, run parked (no thread, no memory held)
+  status WAITING_APPROVAL
+reviewer approves issue_refund
+attempt 3
+  done: issue_refund -> executed (key run-77:issue_refund)
+  done: send_reply -> executed (key run-77:send_reply)
+  status DONE
+a duplicate delivery of the resume event runs the same step again:
+  done: issue_refund -> skipped duplicate (key run-77:issue_refund)
+  done: send_reply -> skipped duplicate (key run-77:send_reply)
+side effects recorded: [run-77:issue_refund, run-77:send_reply]
+```
+
+Workflow engines such as Temporal, and durable-execution libraries, provide the store, the resume events and the retries; the two rules in this example (checkpoint after each step, idempotent side effects) are what you still have to get right in your own steps.
+
 ## Failure modes
 
 | Failure | Mitigation |
