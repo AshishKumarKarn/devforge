@@ -57,6 +57,9 @@ jobs:
       - name: Build, edit and save a plan (interview planner)
         run: python tools/check_planner.py
 
+      - name: Write, quote, export and import notes (My Notes)
+        run: python tools/check_notes.py
+
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5

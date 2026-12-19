@@ -42,8 +42,8 @@ plugins:
 hooks:
   - hooks/devforge.py
 
-extra_css: [assets/css/devforge.css, assets/css/reader.css]
-extra_javascript: [assets/js/devforge.js, assets/js/reader.js, assets/js/planner.js]
+extra_css: [assets/css/devforge.css, assets/css/reader.css, assets/css/notes.css]
+extra_javascript: [assets/js/devforge.js, assets/js/reader.js, assets/js/planner.js, assets/js/notes.js]
 extra:
   generator: false
   # Page reader (docs/assets/js/reader.js). Everything here is data; no code change needed.

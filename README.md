@@ -155,6 +155,21 @@ list of the pages below its folder, with each page's title, `level` and `summary
 - **New references**: add a key to `data/references.yml`, then cite it in `refs:`.
 - The same `auto:` mechanism works for any other folder, so a future course can use it too.
 
+## My Notes
+
+Every lesson and chapter has a **My Notes** tab on the right edge (`docs/assets/js/notes.js`,
+`docs/assets/css/notes.css`). It opens a panel that collapses again with its close button or Esc.
+
+- **This page**: one note per page, saved as you type. **Quote selection** adds the text selected in
+  the lesson as a `>` quote. Deleting needs a second click.
+- **All notes**: every note, newest first, searchable, each linking back to its page. Export as JSON
+  (to back up or move) or Markdown (to read elsewhere); import merges and keeps the newer copy of each note.
+- Pages with a note get a small amber mark in the left navigation, and **My library** lists all notes.
+- Storage: this browser only, in localStorage `devforge.notes`, keyed by the page path (the same key
+  bookmarks use). All access goes through one asynchronous store (`all`, `get`, `put`, `remove`,
+  `merge`); `window.dfNotes.useStore(store)` swaps in a backend-backed one without touching the UI.
+- Checked in CI by `tools/check_notes.py` (headless Chrome).
+
 ## Page reader
 
 Every page has a **Listen** bar above the title (`docs/assets/js/reader.js`, `docs/assets/css/reader.css`).
