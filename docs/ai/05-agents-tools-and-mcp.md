@@ -242,6 +242,8 @@ public class TinyMcpServer {
 
 Note the two kinds of failure: a bad argument is a **tool result** with `isError: true` (the model reads it and can correct itself), while an unknown method is a **protocol error** for the client. For production use the official MCP Java SDK (`io.modelcontextprotocol.sdk`), which adds the stdio and streamable HTTP transports, OAuth for remote servers and the full schema; Spring AI builds its MCP server starter on it. Your tool functions and their validation stay the same.
 
+The version string `2025-06-18` is just one published revision of the MCP specification, used here as a sample; newer revisions exist and more will follow. In `initialize` the client proposes the latest version it supports and the server answers with the one it will use, so a real server should take the version from the request when it supports it, rather than hard-coding one. Check the specification's changelog for the current revision.
+
 ## Memory
 
 - **Short-term**: the conversation in the context window; summarise or trim old turns as it grows.

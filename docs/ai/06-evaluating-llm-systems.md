@@ -1,7 +1,7 @@
 ---
 level: Senior
 priority: critical
-summary: Building evaluation sets, code-based and model-graded metrics, LLM-as-judge and its biases, retrieval metrics (recall@k and MRR, runnable), online evaluation and regression testing in CI.
+summary: Building evaluation sets, code-based and model-graded metrics, LLM-as-judge and its biases, retrieval metrics (hit rate@k, recall@k and MRR, runnable), online evaluation and regression testing in CI.
 objectives:
   - Build an evaluation set and choose metrics for a task
   - Use LLM-as-judge responsibly
@@ -47,8 +47,11 @@ A capable model grades outputs against a rubric ("Is every claim supported by th
 
 For RAG, measure retrieval separately. With a set of questions whose relevant documents are known:
 
-- **recall@k**: share of questions with at least one relevant document in the top k.
+- **hit rate@k**: share of questions with at least one relevant document in the top k. This is what most RAG dashboards track, often under the name "recall@k".
+- **recall@k**: share of *all* the relevant documents that appear in the top k, averaged over questions. It differs from hit rate when a question has more than one relevant document: finding one of two scores a full hit but only 0.5 recall.
 - **MRR** (mean reciprocal rank): average of 1 / rank of the first relevant document.
+
+Say which one you mean in an interview. Hit rate fits questions answered by a single passage; recall matters when the answer needs several documents together, such as a policy and its exception.
 
 ```java title="RetrievalMetrics.java"
 import java.util.*;
@@ -60,12 +63,15 @@ public class RetrievalMetrics {
         List<Case> cases = List.of(
                 new Case("refund time",        Set.of("refunds/limits"), List.of("refunds/limits", "refunds/how-to", "cards/declines")),
                 new Case("error E1042",        Set.of("errors/E1042"),   List.of("refunds/how-to", "errors/E1042", "api/changelog")),
-                new Case("reset 2FA device",   Set.of("auth/2fa-reset"), List.of("auth/password", "auth/sessions", "cards/pin", "auth/2fa-reset")),
+                new Case("reset 2FA device",   Set.of("auth/2fa-reset", "auth/recovery-codes"), List.of("auth/password", "auth/sessions", "cards/pin", "auth/2fa-reset")),
                 new Case("close my account",   Set.of("account/close"),  List.of("account/export", "billing/plans", "auth/password", "cards/pin")));
 
         for (int k : new int[]{1, 3, 5}) {
             long hits = cases.stream().filter(c -> c.retrieved().stream().limit(k).anyMatch(c.relevant()::contains)).count();
-            System.out.printf("recall@%d = %.2f%n", k, (double) hits / cases.size());
+            double recall = cases.stream()
+                    .mapToDouble(c -> (double) c.retrieved().stream().limit(k).filter(c.relevant()::contains).count() / c.relevant().size())
+                    .average().orElse(0);
+            System.out.printf("hit rate@%d = %.2f   recall@%d = %.3f%n", k, (double) hits / cases.size(), k, recall);
         }
         double mrr = 0;
         for (Case c : cases) {
@@ -80,9 +86,9 @@ public class RetrievalMetrics {
 ```
 
 ```text title="Output"
-recall@1 = 0.25
-recall@3 = 0.50
-recall@5 = 0.75
+hit rate@1 = 0.25   recall@1 = 0.250
+hit rate@3 = 0.50   recall@3 = 0.500
+hit rate@5 = 0.75   recall@5 = 0.625
 MRR      = 0.438
 retrieval miss: "close my account" -> fix retrieval before blaming the model
 ```
@@ -252,8 +258,8 @@ The candidate prompt made answers "friendlier" and broke a policy fact and a saf
     Run the offline evaluation set with both, compare per category with code-based checks and a calibrated judge, check cost and latency, inspect the regressions, then canary it on live traffic with online metrics (feedback, task success, escalations) before switching fully. **Follow-up:** "The judge prefers the new model but users don't." The judge may be biased (verbosity, self-preference) or measuring the wrong thing; recalibrate against human labels and online outcomes.
 
 ??? question "How do you evaluate a RAG system?"
-    Retrieval with recall@k and MRR on questions with known relevant chunks; generation with faithfulness to the retrieved context and correctness against reference answers; end to end with user feedback and resolution rate.
+    Retrieval with hit rate@k, recall@k and MRR on questions with known relevant chunks; generation with faithfulness to the retrieved context and correctness against reference answers; end to end with user feedback and resolution rate.
 
 ## Summary
 
-Build an evaluation set from real cases and grow it with every failure. Prefer code-based metrics, use LLM judges with specific rubrics and calibration, measure retrieval separately with recall@k and MRR, and run evaluations in CI and on live traffic, tracking cost and latency with quality.
+Build an evaluation set from real cases and grow it with every failure. Prefer code-based metrics, use LLM judges with specific rubrics and calibration, measure retrieval separately with hit rate@k, recall@k and MRR, and run evaluations in CI and on live traffic, tracking cost and latency with quality.

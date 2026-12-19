@@ -305,7 +305,7 @@ public class ClaudeCitedAnswer {
 
 Evaluate **retrieval** and **generation** separately:
 
-- Retrieval: build questions with known relevant chunks; measure **recall@k** (was a relevant chunk in the top k?) and **MRR** (how high was the first one?).
+- Retrieval: build questions with known relevant chunks; measure **hit rate@k** (was a relevant chunk in the top k?), **recall@k** (what share of all the relevant chunks made the top k?) and **MRR** (how high was the first one?).
 - Generation: **faithfulness** (is every claim supported by the retrieved context?), **answer relevance**, and correctness against reference answers.
 
 Details are in [evaluating LLM systems](06-evaluating-llm-systems.md).

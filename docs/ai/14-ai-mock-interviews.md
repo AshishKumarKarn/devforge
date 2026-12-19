@@ -37,7 +37,7 @@ Use it for every mock. Each area scores 1 (weak) to 4 (strong).
 | **Operations** | not mentioned | tracing, versioning, rollout, fallbacks, cost controls |
 | **Communication** | silent or rambling | structured, checks in with the interviewer, manages time |
 
-Total 7 to 28: below 15 is a no-hire signal at senior level; 22 or more is strong for staff.
+Total 7 to 28. For practice on this site, treat below 15 as a no-hire signal at senior level and 22 or more as strong for staff. These cutoffs are this site's own, not an industry standard: each company calibrates its own rubric and bar.
 
 ## Mock 1: code-review assistant (45 minutes, design)
 

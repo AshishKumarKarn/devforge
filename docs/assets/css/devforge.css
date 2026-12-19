@@ -249,3 +249,6 @@ html{scroll-behavior:smooth}
 .df-reveal.is-in{opacity:1;translate:0 0}
 .df-sect.df-reveal{transition:opacity .8s var(--df-ease),translate .8s var(--df-ease)}
 @media(prefers-reduced-motion:reduce){.df-reveal{opacity:1;translate:none}}
+
+/* "Illustrative scenario" note under every Engineering scenario heading (added by hooks/devforge.py) */
+.md-typeset .df-illustrative{font-size:.68rem;color:var(--md-default-fg-color--light);font-style:italic;margin:-.4rem 0 .8rem}

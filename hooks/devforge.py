@@ -7,6 +7,8 @@ Front matter understood by this hook (all optional):
   prereqs:    [..]              -> prerequisites (Markdown or a docs-relative .md path)
   related:    [path.md, ..]     -> related topics (docs-relative)
   refs:       [key, ..]         -> references resolved from data/references.yml
+
+Every "## Engineering scenario" heading also gets a one-line note saying the scenario is illustrative.
 """
 import html
 import json
@@ -35,6 +37,10 @@ KINDS = {
 FENCE = re.compile(r"^( *)(`{3,})[^\n]*\n.*?^\1\2\s*$", re.S | re.M)
 FRONT = re.compile(r"\A---\n.*?\n---\n", re.S)
 _stats = {}
+SCENARIO = re.compile(r"^(## Engineering scenario\b[^\n]*\n)", re.M)
+SCENARIO_NOTE = ('<p class="df-illustrative">Illustrative scenario: a composite of situations '
+                 'that come up in practice, with realistic numbers. It is not a report from a named '
+                 'company.</p>\n\n')
 
 
 def _body(path):
@@ -280,6 +286,7 @@ def on_page_markdown(markdown, page, config, files):
         return re.sub(r"^(# .+)$", lambda m: m.group(1) + "\n\n" + bar, markdown, count=1, flags=re.M)
     if TOPIC_MAP in markdown:
         markdown = markdown.replace(TOPIC_MAP, _topic_map(page, pathlib.Path(config["docs_dir"])))
+    markdown = SCENARIO.sub(lambda m: m.group(1) + "\n" + SCENARIO_NOTE, markdown)
     if slug not in _stats.get("per_course", {}) or "/" not in src:
         return markdown
     head = _meta_bar(meta, markdown, page) + "\n\n" + _panel(meta, page, files)
