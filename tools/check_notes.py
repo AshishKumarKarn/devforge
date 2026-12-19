@@ -37,7 +37,13 @@ PROBE_LESSON = r"""<script>
   function notes() { return JSON.parse(localStorage.getItem("devforge.notes") || "{}"); }
   var KEY = decodeURI(location.pathname).replace(/^\//, "");
   function later(ms, f) { setTimeout(function () { try { f(); } catch (e) { r.error = String(e && e.stack || e); done(); } }, ms); }
-  later(800, function () {
+  // wait until notes.js has mounted (tab built and visible), not a fixed time: CI runners are slower
+  function ready(cond, f, waited) {
+    waited = waited || 0;
+    if (cond() || waited >= 15000) return later(0, f);
+    setTimeout(function () { ready(cond, f, waited + 50); }, 50);
+  }
+  ready(function () { var t = document.querySelector(".df-notes-tab"); return t && !t.hidden && window.dfNotes; }, function () {
     var tab = document.querySelector(".df-notes-tab"), panel = document.getElementById("df-notes");
     r.tabShown = !!tab && !tab.hidden && tab.textContent.indexOf("My Notes") >= 0;
     r.closedAtStart = !!panel && panel.hidden;
@@ -135,7 +141,8 @@ PROBE_LESSON = r"""<script>
 </script>"""
 
 PROBE_LIBRARY = r"""<script>
-setTimeout(function () {
+(function poll(waited) {
+  if (!document.querySelector("[data-df-notes] li a") && waited < 15000) return setTimeout(function () { poll(waited + 50); }, 50);
   var r = {
     listed: Array.prototype.map.call(document.querySelectorAll("[data-df-notes] li a"), function (a) { return a.textContent; }),
     tabHidden: !document.querySelector(".df-notes-tab") || document.querySelector(".df-notes-tab").hidden,
@@ -143,7 +150,7 @@ setTimeout(function () {
   };
   var pre = document.createElement("pre"); pre.id = "df-test-result";
   pre.textContent = JSON.stringify(r); document.body.appendChild(pre);
-}, 800);
+})(0);
 </script>"""
 
 
@@ -160,7 +167,18 @@ def run(rel, probe, port, tmp):
     finally:
         test.unlink()
     m = re.search(r'<pre id="df-test-result">(.*?)</pre>', out, re.S)
-    return json.loads(html.unescape(m.group(1))) if m else {"error": "no result from browser"}
+    return json.loads(html.unescape(m.group(1))) if m else None
+
+
+def run_page(rel, probe, port, tmp):
+    """Headless Chrome on a busy CI runner now and then dumps the page before the probe has
+    finished. Retry that case once; a probe that reports a wrong value is never retried."""
+    for attempt in (1, 2):
+        r = run(rel, probe, port, tmp + f"/try{attempt}")
+        if r is not None:
+            return r
+        print(f"note {rel}: no result from browser on attempt {attempt}")
+    return {"error": "no result from browser"}
 
 
 def check_lesson(r):
@@ -218,7 +236,7 @@ def main():
     try:
         with tempfile.TemporaryDirectory() as tmp:
             for rel, probe, check in ((LESSON, PROBE_LESSON, check_lesson), (LIBRARY, PROBE_LIBRARY, check_library)):
-                errors = check(run(rel, probe, server.server_address[1], tmp))
+                errors = check(run_page(rel, probe, server.server_address[1], tmp))
                 failures += bool(errors)
                 print(("FAIL " if errors else "ok   ") + rel)
                 for e in errors:
