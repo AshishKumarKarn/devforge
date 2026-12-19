@@ -162,6 +162,10 @@ It uses the browser's built-in speech (Web Speech API), so nothing is sent to a 
 
 - Controls: play, pause, resume, restart from the top, stop, previous and next block; speed, volume,
   accent (American, British, Australian), female or male voice, a specific voice, and auto-scroll. Settings are kept in the browser.
+- **Continue to next page** (on by default): when a page has been read to the end, the reader counts
+  down three seconds, opens the next page and keeps reading. It stops at the end of a course (a
+  top-level section of the navigation, such as AI Engineering or Low-Level Design) and says so.
+  Stop or Play during the countdown cancels it.
 - **Layout**: the chevron collapses the settings row; the minimize button shrinks the bar to a
   round accent-coloured button (click or tap to open it again; drag it with the mouse, or on a phone
   touch and hold, then drag). Drag the bar by its grip to float it anywhere; the dock button, a

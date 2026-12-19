@@ -10,6 +10,10 @@ chosen speed and volume, that a sentence the engine silently drops is retried an
 continues, that the block and word highlights and auto-scroll happen, and that the reader
 finishes cleanly.
 
+It also reads the second-to-last page of a course to the end and checks that the reader counts
+down, opens the next page through instant navigation, reads it from the top, and stops with
+"End of <course>" at the end of the section instead of moving on to the next course.
+
 Run after `mkdocs build`:  python tools/check_reader.py
 """
 import functools, html, http.server, json, os, pathlib, re, shutil, subprocess, sys, tempfile, threading
@@ -77,7 +81,7 @@ MOCK = r"""<script>
   };
   // settings saved by an older version: its voice choices must give way to the new defaults
   localStorage.setItem("df-reader", JSON.stringify({rate: 1.5, volume: 0.4, lang: "hi", gender: "male",
-    accents: {en: "en-IN"}, voices: {en: "Rishi"}}));
+    accents: {en: "en-IN"}, voices: {en: "Rishi"}, autoNext: false}));   // page tests stop at the end
 })();
 </script>"""
 
@@ -233,6 +237,101 @@ PROBE = r"""<script>
 </script>"""
 
 
+# Reads a page, follows the countdown to the next page of the section, reads that one, and stops.
+PROBE_NEXT = r"""<script>
+(function () {
+  var log = {statuses: [], pages: [], playingOnArrival: null};
+  function status() { var el = document.querySelector(".df-reader__status"); return el ? el.textContent : ""; }
+  function done() {                       // kept up to date: instant navigation replaces the page body
+    var pre = document.getElementById("df-test-result");
+    if (!pre) { pre = document.createElement("pre"); pre.id = "df-test-result"; document.body.appendChild(pre); }
+    pre.textContent = JSON.stringify(log);
+  }
+  setTimeout(function () {
+    log.section = window.dfReader.section();
+    log.next = window.dfReader.next();
+    log.pages.push(location.pathname);
+    window.__auto = true;
+    document.querySelector('.df-reader [data-reader="restart"]').click();
+    var started = Date.now(), arrived = false;
+    (function wait() {
+      var s = status();
+      if (s && log.statuses[log.statuses.length - 1] !== s && !/^\d+ \/ \d+$/.test(s)) log.statuses.push(s);
+      var swapped = window.dfReader.next(), old = log.next && log.next.href;   // the new page's footer is in
+      if (!arrived && location.pathname !== log.pages[0] && window.dfReader.state() &&
+          (!swapped || swapped.href !== old) && window.dfReader.state().status !== "idle") {
+        arrived = true;
+        log.pages.push(location.pathname);
+        log.playingOnArrival = window.dfReader.state().status;
+        log.nextOnLast = window.dfReader.next();
+      }
+      done();
+      if ((arrived && /^Finished/.test(s)) || Date.now() - started > 240000) return;
+      setTimeout(wait, 50);
+    })();
+  }, 300);
+})();
+</script>"""
+
+
+def section_end_pair():
+    """The last two pages of a course: (second-to-last, last, course title), from the built footers."""
+    def footer_next(page):
+        m = re.search(r'<a href="([^"]*)" class="md-footer__link md-footer__link--next"', page.read_text("utf-8"))
+        return (page.parent / m.group(1)).resolve() / "index.html" if m else None
+    course = "lld"
+    page = SITE / course / "index.html"
+    trail = [page]
+    while True:
+        nxt = footer_next(trail[-1])
+        if not nxt or course not in nxt.relative_to(SITE.resolve()).parts[:1]:
+            break
+        trail.append(nxt)
+    return trail[-2].resolve().relative_to(SITE.resolve()), trail[-1].resolve().relative_to(SITE.resolve())
+
+
+def run_continue(port, tmp):
+    """Runs PROBE_NEXT on the page itself (not a copy), so it is found in the navigation."""
+    rel, last = section_end_pair()
+    page = SITE / rel
+    src = page.read_text("utf-8")
+    mock = MOCK.replace("autoNext: false", "autoNext: true")
+    # instant navigation only follows links listed in the sitemap, which names the build's site_url
+    sitemap = SITE / "sitemap.xml"
+    sitemap_src = sitemap.read_text("utf-8")
+    site_url = re.search(r"<loc>(https?://[^/]+/(?:[^<]*?/)?)</loc>", sitemap_src).group(1)
+    sitemap.write_text(sitemap_src.replace(site_url, f"http://127.0.0.1:{port}/"), "utf-8")
+    page.write_text(src.replace("<head>", "<head>" + mock, 1).replace("</body>", PROBE_NEXT + "</body>", 1), "utf-8")
+    try:
+        url = f"http://127.0.0.1:{port}/{rel.as_posix()}"
+        out = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox", f"--user-data-dir={tmp}/n",
+                              "--window-size=1280,900", "--virtual-time-budget=600000", "--dump-dom", url],
+                             capture_output=True, text=True, timeout=400).stdout
+    finally:
+        page.write_text(src, "utf-8")
+        sitemap.write_text(sitemap_src, "utf-8")
+    m = re.search(r'<pre id="df-test-result">(.*?)</pre>', out, re.S)
+    r = json.loads(html.unescape(m.group(1))) if m else {"error": "no result from browser"}
+    errors = []
+    if "error" in r:
+        return rel, last, [r["error"]]
+    if r.get("section") != "Low-Level Design":
+        errors.append(f"section not found in the navigation: {r.get('section')!r}")
+    if not r.get("next") or not r["next"]["href"].rstrip("/").endswith(last.parent.as_posix()):
+        errors.append(f"next page in the section not found: {r.get('next')!r}")
+    if not any(s.startswith("Next: ") and s.endswith(" in 3 s") for s in r.get("statuses", [])):
+        errors.append(f"no countdown before moving on: {r.get('statuses')}")
+    if len(r.get("pages", [])) != 2 or not r["pages"][1].rstrip("/").endswith(last.parent.as_posix()):
+        errors.append(f"did not open the next page: {r.get('pages')}")
+    if r.get("playingOnArrival") != "playing":
+        errors.append(f"reading did not continue on the next page: {r.get('playingOnArrival')!r}")
+    if r.get("nextOnLast") is not None:
+        errors.append(f"the last page of the section offers to move on to {r.get('nextOnLast')!r}")
+    if not r.get("statuses") or r["statuses"][-1] != "Finished. End of Low-Level Design":
+        errors.append(f"did not stop at the end of the section: {r.get('statuses')}")
+    return rel, last, errors
+
+
 def run_page(rel, port, tmp):
     page = SITE / rel
     src = page.read_text("utf-8")
@@ -324,9 +423,14 @@ def main():
                 print(("FAIL " if errors else "ok   ") + f"{rel}: {len(r.get('segments', []))} blocks, {n} sentences spoken")
                 for e in errors:
                     print("     " + e)
+            rel, last, errors = run_continue(server.server_address[1], tmp)
+            failures += bool(errors)
+            print(("FAIL " if errors else "ok   ") + f"continue: {rel.parent} -> {last.parent}, stops at the end of the course")
+            for e in errors:
+                print("     " + e)
     finally:
         server.shutdown()
-    print(f"{len(PAGES)} pages checked, {failures} failures")
+    print(f"{len(PAGES) + 1} checks, {failures} failures")
     sys.exit(1 if failures else 0)
 
 

@@ -11,7 +11,16 @@
  * Controls
  *   Play, pause and resume, restart from the top, stop, previous and next block, speed,
  *   volume, accent (American, British, Australian), female or male voice (female by default),
- *   a specific voice, and auto-scroll.
+ *   a specific voice, auto-scroll, and "Continue to next page".
+ *
+ * Continuing through a course
+ *   When a page has been read to the end, the reader counts down three seconds and opens the
+ *   next page (the footer's "Next" link), then reads it from the top. It stops at the end of
+ *   a top-level section of the navigation (a course such as "AI Engineering" or "Low-Level
+ *   Design"), and says so. Stop or Play during the countdown cancels it; the setting turns it
+ *   off. This relies on instant navigation: the browser lets a page speak only after the
+ *   reader has interacted with it, and instant navigation keeps that permission. If the
+ *   browser refuses anyway, the reader waits on its Play button.
  *   Select any text on the page (double-click a word, or long-press on a phone) and a
  *   "Read from here" button starts reading at that word.
  *
@@ -76,6 +85,8 @@
   };
   var SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
   var GENDERS = [["female", "Female"], ["male", "Male"], ["any", "Any voice"]];
+  var CONTINUE = "df-reader-continue";   // sessionStorage: the page the reader is moving on to
+  var COUNTDOWN = 3;                       // seconds before opening the next page
   var SETTINGS_VERSION = 2;   // bump to re-apply new defaults (language, accent, voice) to saved settings
 
   /* ---------- configuration ---------- */
@@ -123,6 +134,7 @@
       gender: ["any", "female", "male"].indexOf(s.gender) >= 0 ? s.gender : config.default_gender,
       voices: s.voices || {},          // chosen voice name per language
       follow: s.follow !== false,
+      autoNext: s.autoNext !== false,    // continue to the next page of the same section
       collapsed: s.collapsed !== false,  // settings row hidden
       minimized: s.minimized === true,   // only the round button shows
       float: s.float && typeof s.float.x === "number" ? s.float : null,  // {x, y} when dragged out
@@ -432,6 +444,11 @@
     u.onerror = function (e) {
       if (token !== state.token) return;
       if (e.error === "interrupted" || e.error === "canceled") return;
+      if (e.error === "not-allowed") {                         // no user interaction yet (a full page load)
+        pause();
+        setStatus("Press play to continue reading");
+        return;
+      }
       u.dfEnded = true;
       advance();                                               // skip what cannot be spoken
     };
@@ -489,7 +506,7 @@
     } else {
       state.seg++;
       state.chunk = 0;
-      if (state.seg >= state.segments.length) { stop(true); return; }
+      if (state.seg >= state.segments.length) { finishPage(); return; }
       markBlock();
     }
     speakCurrent();
@@ -512,6 +529,7 @@
 
   /** Play from where the reader is looking, or resume after a pause. */
   function play(fromTop) {
+    cancelCountdown();
     if (state.status === "idle") {
       state.segments = collectSegments(state.root);
       if (!state.segments.length) { setStatus("Nothing to read on this page"); return; }
@@ -555,6 +573,7 @@
 
   function stop(finished) {
     if (!state) return;
+    cancelCountdown();
     state.status = "idle";
     state.startAt = null;
     state.token++;
@@ -577,6 +596,75 @@
     synth.cancel();
     markBlock();
     if (state.status === "playing") speakCurrent();
+  }
+
+  /* ---------- continuing to the next page of a section ---------- */
+
+  function pageKey(href) {                                     // one spelling per page: no hash, no index.html
+    try {
+      var u = new URL(href, location.href);
+      return u.origin + u.pathname.replace(/index\.html$/, "");
+    } catch (e) { return ""; }
+  }
+
+  /** The top-level navigation section holding a page: {item, title}, or null when it is not in the navigation. */
+  function sectionOf(href) {
+    var key = pageKey(href);
+    var top = document.querySelector(".md-nav--primary > .md-nav__list");
+    if (!top || !key) return null;
+    var links = top.querySelectorAll("a.md-nav__link[href]");
+    for (var i = 0; i < links.length; i++) {
+      if (pageKey(links[i].href) !== key) continue;
+      var item = links[i].closest("li");
+      while (item && item.parentElement !== top) item = item.parentElement.closest("li");
+      if (!item) return null;
+      var label = item.querySelector(".md-nav__link .md-ellipsis") || item.querySelector(".md-nav__link");
+      return { item: item, title: label ? label.textContent.replace(/\s+/g, " ").trim() : "" };
+    }
+    return null;
+  }
+
+  /** The footer's "Next" link when it leads to a page of the same section, else null. */
+  function nextInSection() {
+    var link = document.querySelector("a.md-footer__link--next[href]");
+    if (!link) return null;
+    var here = sectionOf(location.href), there = sectionOf(link.href);
+    if (!here || !there || here.item !== there.item) return null;
+    var title = link.querySelector(".md-ellipsis");
+    return { link: link, title: title ? title.textContent.replace(/\s+/g, " ").trim() : "the next page" };
+  }
+
+  function cancelCountdown() {
+    if (state && state.countdown) { clearInterval(state.countdown); state.countdown = 0; }
+  }
+
+  function finishPage() {
+    stop(true);
+    if (!settings.autoNext) return;
+    var section = sectionOf(location.href);
+    var next = nextInSection();
+    if (!next) {
+      if (section && section.title) setStatus("Finished. End of " + section.title);
+      return;
+    }
+    var left = COUNTDOWN;
+    var tick = function () { setStatus("Next: " + next.title + " in " + left + " s"); };
+    tick();
+    state.countdown = setInterval(function () {
+      left--;
+      if (left > 0) { tick(); return; }
+      cancelCountdown();
+      try { sessionStorage.setItem(CONTINUE, pageKey(next.link.href)); } catch (e) { /* private mode */ }
+      setStatus("Opening " + next.title);
+      next.link.click();                                       // instant navigation picks up the click
+    }, 1000);
+  }
+
+  /** True once, on the page the reader moved on to. */
+  function arrivedByContinue() {
+    var want = null;
+    try { want = sessionStorage.getItem(CONTINUE); sessionStorage.removeItem(CONTINUE); } catch (e) { /* ignore */ }
+    return !!want && want === pageKey(location.href);
   }
 
   /* ---------- read from a selected word ---------- */
@@ -727,6 +815,8 @@
           options(GENDERS, settings.gender) + "</select></label>" +
         '<label class="df-reader__field"><select data-reader="voice" aria-label="Voice name"></select></label>' +
         '<label class="df-reader__field df-reader__check"><input type="checkbox" data-reader="follow"><span>Auto-scroll</span></label>' +
+        '<label class="df-reader__field df-reader__check" title="When a page ends, open the next page of this section and keep reading">' +
+          '<input type="checkbox" data-reader="autonext"><span>Continue to next page</span></label>' +
       "</div>";
     return bar;
   }
@@ -983,6 +1073,7 @@
   function wire(bar) {
     bar.querySelector('[data-reader="volume"]').value = String(settings.volume);
     bar.querySelector('[data-reader="follow"]').checked = settings.follow;
+    bar.querySelector('[data-reader="autonext"]').checked = settings.autoNext;
     fillLanguageControls();
 
     bar.addEventListener("click", function (e) {
@@ -1019,6 +1110,7 @@
       else if (action === "gender") { settings.gender = value; delete settings.voices[settings.lang]; }
       else if (action === "voice") settings.voices[settings.lang] = value;
       else if (action === "follow") settings.follow = e.target.checked;
+      else if (action === "autonext") { settings.autoNext = e.target.checked; if (!settings.autoNext) cancelCountdown(); saveSettings(); return; }
       else if (action === "volume") { saveSettings(); restartChunk(); return; }
       if (action === "lang" || action === "accent" || action === "gender") fillLanguageControls();
       saveSettings();
@@ -1037,6 +1129,7 @@
   function mount() {
     if (state) stop();                                         // instant navigation: leave the old page silently
     hideHere();
+    var resume = arrivedByContinue();
     document.querySelectorAll(".df-reader").forEach(function (b) { b.remove(); });
     var root = document.querySelector(".md-content article");
     // no bar where there is nothing to read (the landing page keeps its content outside the article)
@@ -1055,6 +1148,7 @@
     applyCollapsed();
     if (settings.float) floatAt(settings.float.x, settings.float.y);
     applyMinimized();
+    if (resume && settings.autoNext) play(true);              // moved on from the previous page: keep reading
   }
 
   function voicesChanged() {
@@ -1075,6 +1169,8 @@
     },
     state: function () { return state ? { status: state.status, seg: state.seg, chunk: state.chunk } : null; },
     playFromSelection: function () { playFromSelection(); },
+    section: function (href) { var s = sectionOf(href || location.href); return s ? s.title : null; },
+    next: function () { var n = nextInSection(); return n ? { href: n.link.href, title: n.title } : null; },
     stop: function () { stop(); }
   };
 
